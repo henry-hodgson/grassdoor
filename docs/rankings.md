@@ -1,0 +1,11 @@
+# Grassfloor team rankings
+The initial Oval Wednesday 7-a-side pilot is a derived snapshot of 200 rated fixtures across three 2026 seasons, 11 March through 16 December. 16 teams (14 active). The input was the previously calculated 2026 Elo and match-by-match rating history CSV; this site publishes derived ratings and last-match-of-month points, not the bulk fixture records. West Jam is a user-confirmed alias of AFC Jest Wam. Current divisions reflect the last rated division. Ratings start at 1500, K=32, W/D/L only. Peak includes the initial rating. Exclude empty slots and known administrative results; further walkover audit required. Teams with fewer than ten matches are provisional.
+
+## Before public launch
+Confirm permission or other appropriate basis for reuse of PlayFootball data; do not perform bulk automated collection without reviewing provider terms and database rights. The six-year archive has not been imported. The 2026 ratings are not definitive all-time records. This is not a live feed.
+
+## Backfill / future updates
+Use stable competition and team IDs, verified aliases, provider fixture IDs and source URLs; ingest only completed genuine matches, deduplicate, replay all results in chronological order (deterministic ordering for same-day games), and regenerate every rating and peak. Use actual date-based monthly history and current league membership from verified standings. Recalculate from the earliest available date rather than appending earlier games to existing ratings. The JSON contract is competition metadata plus teams with id, name, aliases, active, division, elo, peak, matches, lastRated and history [{month,rating}]. Update coverage copy and SEO descriptions when adding new periods or venues. Store permissioned raw fixtures separately from the public snapshot. Keep the legacy database score column and analytics session key unchanged for compatibility; user-facing brand is Grassfloor.
+
+## Smoke test
+Run python3 -m http.server 8000. Open index.html and rankings.html. Check navigation on each page, search West Jam, team profile deep links, division filters, active vs former teams, current and peak order, mobile layout and fetch failure. No new database migration is needed.

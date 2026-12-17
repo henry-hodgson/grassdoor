@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oval Wednesday team rankings | Grassfloor</title>
+<meta name="description" content="Independent small-sided football Elo rankings for Oval Wednesday 7-a-side. Current rankings, recorded peaks and team histories.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="rankings.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a href="index.html" class="logo" aria-label="Grassfloor home"><span class="logo-mark">G</span><span>Grassfloor</span></a><nav aria-label="Primary navigation"><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="pitches.html">Find pitches</a></li><li><a href="rankings.html" class="active" aria-current="page">Rankings</a></li><li><a href="review.html">Write a review</a></li></ul></nav></div></header>
+<main>
+<section class="rank-hero"><div class="container rank-hero-inner"><p class="eyebrow">Grassfloor rankings · London pilot</p><h1>Every game counts.</h1><p class="lead">One rating across both Oval Wednesday 7-a-side divisions. See who's on top today and who has reached the highest recorded rating.</p><div class="rank-hero-tags"><span>Oval · Wednesday · 7-a-side</span><span>2026 pilot</span></div></div></section>
+<section class="container section rank-section">
+<div class="rank-stats" id="rankStats" aria-live="polite"></div>
+<div class="card rank-coverage"><strong>Coverage: 2026 pilot, not six-year history.</strong><p id="rankCoverage">Earlier seasons are not yet included. Ratings are independent estimates, not official league standings.</p></div>
+<div class="rank-layout">
+<section class="card rank-table-card" aria-labelledby="rankingTitle"><p class="eyebrow">Oval Wednesday</p><h2 id="rankingTitle">Current Elo</h2>
+<div class="rank-tabs" role="group" aria-label="Ranking type"><button type="button" id="currentTab" aria-pressed="true">Current Elo</button><button type="button" id="peakTab" aria-pressed="false">Highest recorded Elo</button></div>
+<p class="muted" id="rankDescription">Active teams, ranked by current rating.</p>
+<div class="rank-filters"><label>Find a team<input id="teamSearch" type="search" placeholder="Team or former name"></label><label>Division<select id="divisionFilter"><option value="">Both divisions</option><option>Premier League</option><option>Championship</option></select></label><label class="rank-check"><input id="includeInactive" type="checkbox"> Include former teams</label></div>
+<p id="rankCount" class="muted" role="status"></p>
+<div class="rank-table-wrap"><table class="rank-table"><thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">Played</th><th scope="col" id="eloHeading">Elo</th></tr></thead><tbody id="rankRows"><tr><td colspan="4">Loading rankings…</td></tr></tbody></table></div>
+</section>
+<aside class="rank-side" id="teamProfile" aria-labelledby="profileTitle" aria-live="polite"><div class="card"><h2 id="profileTitle">Team profile</h2><p>Select a team to view its recorded rating history.</p></div></aside>
+</div>
+<section class="card rank-method" id="methodology"><p class="eyebrow">The method</p><h2>How Grassfloor Elo works</h2><p>Teams start at 1,500. Wins and losses move ratings by an amount based on opponent strength; draws with higher-rated opponents earn points. The K-factor is 32. Ratings carry across divisions and seasons. Goal margin does not affect the calculation.</p><p>Fewer than 10 rated matches means provisional. The peak includes the starting rating and every rated game in the available period. Former teams retain their last rating. We exclude identified vacant slots and an apparent forfeit; other administrative scores may need review. League strength comparisons are estimates.</p><p>Source: <a class="text-link" href="https://portal.playfootball.net/Leagues/Standings?DivisionId=16866&amp;LeagueId=3786&amp;SeasonId=192&amp;VenueId=0">PlayFootball Oval Premier League</a> and <a class="text-link" href="https://portal.playfootball.net/Leagues/Standings?DivisionId=16867&amp;LeagueId=3786&amp;SeasonId=192&amp;VenueId=0">Championship</a>. Derived pilot ratings only; historical backfill and automatic updates are not enabled.</p></section>
+</section></main>
+<footer class="site-footer"><div class="container footer-inner"><a href="index.html" class="logo"><span class="logo-mark">G</span><span>Grassfloor</span></a><p>Independent football pitch reviews and team rankings for London.</p><p>© 2026 Grassfloor</p></div></footer>
+<script type="module" src="rankings.js"></script>
+</body></html>

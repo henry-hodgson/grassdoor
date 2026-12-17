@@ -52,3 +52,7 @@
 .check-option{display:flex;align-items:center;gap:.6rem;border:1px solid var(--border);border-radius:12px;padding:.8rem .9rem;background:#fff;cursor:pointer}
 .check-option input{width:auto;margin:0}
 @media(max-width:620px){.checkbox-grid{grid-template-columns:1fr}}
+
+/* Rankings shared home styles and mobile navigation */
+@media(max-width:650px){.site-header .nav{flex-wrap:wrap;gap:.35rem}.site-header nav{width:100%}.nav-links{flex-wrap:wrap}.nav-links a{padding:.35rem .55rem}}
+.rank-home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.rank-home-grid .card{display:block}.rank-home-grid strong{display:block;font:800 2rem Manrope,sans-serif;color:var(--primary)}.rank-home-grid .card:hover{border-color:var(--primary)}.home-rankings{padding-bottom:2rem}@media(max-width:600px){.rank-home-grid{grid-template-columns:1fr}}

@@ -1,0 +1,49 @@
+// Static derived-rating snapshot; no API keys, scraping or user data.
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('en-GB');
+const date=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
+const profileLink=id=>'rankings.html?team='+encodeURIComponent(id)+'#teamProfile';
+const sort=(list,key)=>[...list].sort((a,b)=>b[key]-a[key]||a.name.localeCompare(b.name));
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function rank(list,key,id){const t=list.find(t=>t.id===id);return t?1+list.filter(x=>x[key]>t[key]).length:null;}
+function metric(label,value,cls){const d=node('div',undefined,cls);d.append(node('strong',value),node('span',label));return d;}
+function valid(d){return d&&Array.isArray(d.teams)&&d.teams.length>0&&d.teams.every(t=>typeof t.id==='string'&&typeof t.name==='string'&&Number.isFinite(t.elo)&&Number.isFinite(t.peak)&&Number.isInteger(t.matches)&&t.peak>=t.elo&&Array.isArray(t.history)&&t.history.length>0&&t.history.every(p=>Number.isFinite(p.rating)&&/^\d{4}-\d{2}$/.test(p.month)))&&new Set(d.teams.map(t=>t.id)).size===d.teams.length&&d.teams.reduce((s,t)=>s+t.matches,0)===2*d.ratedMatches;}
+function chart(history){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 350 160');svg.setAttribute('class','rank-chart');svg.setAttribute('role','img');svg.setAttribute('aria-label','Monthly last recorded Elo rating, exact values in the table below');
+ const add=(tag,attrs,text)=>{const el=document.createElementNS(svg.namespaceURI,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(text!==undefined)el.textContent=text;svg.append(el);return el;};
+ const vals=history.map(p=>p.rating),lo=Math.floor((Math.min(...vals,1500)-20)/50)*50,hi=Math.ceil((Math.max(...vals,1500)+20)/50)*50;
+ const x=i=>history.length===1?185:45+i*288/(history.length-1), y=v=>125-(v-lo)/(hi-lo)*106;
+ for(const v of [lo,1500,hi].filter((v,i,a)=>a.indexOf(v)===i)){add('line',{x1:45,y1:y(v),x2:333,y2:y(v),stroke:'#dfe7dc','stroke-dasharray':v===1500?'4 4':'0'});add('text',{x:2,y:y(v)+4,fill:'#667269','font-size':10},String(v));}
+ add('polyline',{points:vals.map((v,i)=>x(i)+','+y(v)).join(' '),fill:'none',stroke:'#137a3d','stroke-width':3,'stroke-linejoin':'round'});
+ vals.forEach((v,i)=>add('circle',{cx:x(i),cy:y(v),r:3,fill:'#137a3d'}));
+ history.forEach((p,i)=>{if(i===0||i===history.length-1||i%3===0)add('text',{x:x(i),y:145,'text-anchor':'middle',fill:'#667269','font-size':10},new Date(p.month+'-01T00:00:00Z').toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'}));});return svg;
+}
+function home(d){const h=$('homeRankings');if(!h)return;h.replaceChildren();sort(d.teams.filter(t=>t.active),'elo').slice(0,3).forEach((t,i)=>{const a=node('a',undefined,'card');a.href=profileLink(t.id);a.append(node('p','#'+(i+1)+' · '+t.division,'eyebrow'),node('h3',t.name),node('strong',fmt(t.elo)),node('span','Current Elo','muted'));h.append(a);});$('homeRankCoverage').textContent='2026 pilot · '+date(d.from)+' – '+date(d.through)+' · '+d.ratedMatches+' rated matches · Earlier seasons not yet included.';}
+function page(d){
+ if(!$('rankRows'))return;
+ const active=d.teams.filter(t=>t.active);
+ $('rankStats').replaceChildren(metric('Active teams',String(active.length),'card rank-stat'),metric('Rated matches',String(d.ratedMatches),'card rank-stat'),metric('Recorded seasons',String(d.seasons),'card rank-stat'));
+ $('rankCoverage').textContent=date(d.from)+' – '+date(d.through)+'. '+d.teams.length+' teams across both divisions; earlier seasons are not yet included. Ratings are independent estimates, not official standings.';
+ let key='elo',selected=new URLSearchParams(location.search).get('team');if(!d.teams.some(t=>t.id===selected))selected=null;
+ function showProfile(){
+  const t=d.teams.find(t=>t.id===selected);if(!t)return;
+  const card=node('div',undefined,'card'),heading=node('h2',t.name);heading.id='profileTitle';card.append(node('p',t.active?t.division:'Former team · last division '+t.division,'eyebrow'),heading);
+  if(t.aliases?.length)card.append(node('p','Formerly '+t.aliases.join(', '),'muted'));
+  const m=node('div',undefined,'rank-profile-metrics');m.append(metric(t.active?'Current rank':'Current rank',''+(t.active?'#'+rank(active,'elo',t.id):'—')),metric('Last Elo',fmt(t.elo)),metric('Recorded peak',fmt(t.peak)),metric('Peak rank','#'+rank(d.teams,'peak',t.id)),metric('Rated games',String(t.matches)),metric('Change from 1500',(t.elo>=1500?'+':'')+fmt(t.elo-1500)));card.append(m,node('p','Last rated: '+date(t.lastRated)+(t.matches<10?' · Provisional':''),'muted'),node('h3','Rating history'),node('p','Last rated match in each recorded month; not the monthly peak.','muted'),chart(t.history));
+  const details=node('details',undefined,'rank-history');details.append(node('summary','View monthly ratings'));const table=node('table',undefined,'rank-table');const body=node('tbody');t.history.forEach(p=>{const tr=node('tr');const th=node('th',p.month);th.scope='row';tr.append(th,node('td',fmt(p.rating)));body.append(tr);});table.append(body);details.append(table);card.append(details,node('p','2026 snapshot only. Earlier results will change these ratings when added.','muted'));$('teamProfile').replaceChildren(card);
+ }
+ function render(){
+  const inactive=$('includeInactive').checked,base=inactive?d.teams:active,all=sort(base,key),q=norm($('teamSearch').value.trim()),div=$('divisionFilter').value;
+  const filtered=all.filter(t=>(!div||t.division===div)&&norm([t.name,...(t.aliases||[])].join(' ')).includes(q));
+  $('rankRows').replaceChildren();$('rankCount').textContent=filtered.length+' of '+all.length+' teams';
+  filtered.forEach(t=>{const tr=node('tr');if(t.id===selected)tr.className='selected';const a=node('a',t.name,'rank-team');a.href=profileLink(t.id);a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();selected=t.id;history.replaceState(null,'',profileLink(t.id));showProfile();render();if(matchMedia('(max-width:880px)').matches)$('teamProfile').scrollIntoView({block:'start',behavior:'smooth'});});const td=node('td');td.append(a,node('span',(t.active?t.division:'Former · '+t.division)+(t.matches<10?' · Provisional':'')+(t.aliases?.length?' · Formerly '+t.aliases.join(', '):''),'rank-team-meta'));tr.append(node('td',String(rank(base,key,t.id))),td,node('td',String(t.matches)),node('td',fmt(t[key]),'rank-number'));$('rankRows').append(tr);});
+  if(!filtered.length){const tr=node('tr'),td=node('td','No matching teams. Try a different search.');td.colSpan=4;tr.append(td);$('rankRows').append(tr);}
+ }
+ function setMode(next){key=next;$('currentTab').setAttribute('aria-pressed',String(key==='elo'));$('peakTab').setAttribute('aria-pressed',String(key==='peak'));$('includeInactive').checked=key==='peak';$('rankingTitle').textContent=key==='peak'?'Highest recorded Elo':'Current Elo';$('eloHeading').textContent=key==='peak'?'Peak':'Elo';$('rankDescription').textContent=key==='peak'?'Highest rating achieved in the available 2026 history, including former teams by default.':'Active teams by default, ranked by latest rating. Filters retain overall rank within the selected team pool.';render();}
+ $('currentTab').addEventListener('click',()=>setMode('elo'));$('peakTab').addEventListener('click',()=>setMode('peak'));$('teamSearch').addEventListener('input',render);$('divisionFilter').addEventListener('change',render);$('includeInactive').addEventListener('change',render);
+ if(selected&&!active.some(t=>t.id===selected))$('includeInactive').checked=true;
+ render();showProfile();
+}
+async function main(){try{const response=await fetch('data/oval-ratings.json');if(!response.ok)throw Error('Snapshot not available');const d=await response.json();if(!valid(d))throw Error('Invalid snapshot');home(d);page(d);}catch(e){console.error(e);if($('rankRows')){$('rankRows').replaceChildren();const tr=node('tr'),td=node('td','Rankings are temporarily unavailable. Please reload or try again later.');td.colSpan=4;tr.append(td);$('rankRows').append(tr);}if($('homeRankCoverage'))$('homeRankCoverage').textContent='Ranking snapshot unavailable; please try again later.';}}
+main();

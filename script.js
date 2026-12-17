@@ -387,7 +387,7 @@ async function initPitchDetail() {
   trackEvent("pitch_view", { pitchId: pitch.id });
   const facilities = featureLabels(pitch);
   const access = accessLabels(pitch);
-  document.title = `${pitch.name} reviews | Grassdoor`;
+  document.title = `${pitch.name} reviews | Grassfloor`;
 
   const reviewRows = stats.reviews.length
     ? stats.reviews.map((review) => `

@@ -1,0 +1,766 @@
+{
+  "competition": "Oval Wednesday 7-a-side",
+  "id": "oval-wednesday-7",
+  "from": "2026-03-11",
+  "through": "2026-12-16",
+  "ratedMatches": 200,
+  "seasons": 3,
+  "startingElo": 1500,
+  "k": 32,
+  "teams": [
+    {
+      "id": "exiles-athletic",
+      "name": "Exiles Athletic",
+      "aliases": [],
+      "elo": 1661.78,
+      "matches": 30,
+      "peak": 1663.32,
+      "active": true,
+      "division": "Premier League",
+      "history": [
+        {
+          "month": "2026-03",
+          "rating": 1486.16
+        },
+        {
+          "month": "2026-04",
+          "rating": 1488.08
+        },
+        {
+          "month": "2026-05",
+          "rating": 1500.61
+        },
+        {
+          "month": "2026-06",
+          "rating": 1518.08
+        },
+        {
+          "month": "2026-07",
+          "rating": 1549.72
+        },
+        {
+          "month": "2026-08",
+          "rating": 1594.01
+        },
+        {
+          "month": "2026-09",
+          "rating": 1572.4
+        },
+        {
+          "month": "2026-10",
+          "rating": 1617.46
+        },
+        {
+          "month": "2026-11",
+          "rating": 1653.15
+        },
+        {
+          "month": "2026-12",
+          "rating": 1661.78
+        }
+      ],
+      "lastRated": "2026-12-16"
+    },
+    {
+      "id": "afc-jest-wam",
+      "name": "AFC Jest Wam",
+      "aliases": [
+        "West Jam"
+      ],
+      "elo": 1631.2,
+      "matches": 31,
+      "peak": 1631.2,
+      "active": true,
+      "division": "Premier League",
+      "history": [
+        {
+          "month": "2026-03",
+          "rating": 1500
+        },
+        {
+          "month": "2026-04",
+          "rating": 1545.14
+        },
+        {
+          "month": "2026-05",
+          "rating": 1547.86
+        },
+        {
+          "month": "2026-06",
+          "rating": 1545.2
+        },
+        {
+          "month": "2026-07",
+          "rating": 1574.1
+        },
+        {
+          "month": "2026-08",
+          "rating": 1573.28
+        },
+        {
+          "month": "2026-09",
+          "rating": 1594.05
+        },
+        {
+          "month": "2026-10",
+          "rating": 1593.37
+        },
+        {
+          "month": "2026-11",
+          "rating": 1615.35
+        },
+        {
+          "month": "2026-12",
+          "rating": 1631.2
+        }
+      ],
+      "lastRated": "2026-12-16"
+    },
+    {
+      "id": "netflix-skill",
+      "name": "Netflix & Skill",
+      "aliases": [],
+      "elo": 1590.16,
+      "matches": 30,
+      "peak": 1616.22,
+      "active": true,
+      "division": "Premier League",
+      "history": [
+        {
+          "month": "2026-03",
+          "rating": 1513.09
+        },
+        {
+          "month": "2026-04",
+          "rating": 1530.17
+        },
+        {
+          "month": "2026-05",
+          "rating": 1557.51
+        },
+        {
+          "month": "2026-06",
+          "rating": 1547.15
+        },
+        {
+          "month": "2026-07",
+          "rating": 1527.65
+        },
+        {
+          "month": "2026-08",
+          "rating": 1555.16
+        },
+        {
+          "month": "2026-09",
+          "rating": 1616.22
+        },
+        {
+          "month": "2026-10",
+          "rating": 1583.06
+        },
+        {
+          "month": "2026-11",
+          "rating": 1591.93
+        },
+        {
+          "month": "2026-12",
+          "rating": 1590.16
+        }
+      ],
+      "lastRated": "2026-12-09"
+    },
+    {
+      "id": "old-kimboltonians-fc",
+      "name": "Old Kimboltonians FC",
+      "aliases": [],
+      "elo": 1584.68,
+      "matches": 29,
+      "peak": 1584.68,
+      "active": true,
+      "division": "Premier League",
+      "history": [
+        {
+          "month": "2026-03",
+          "rating": 1483.3
+        },
+        {
+          "month": "2026-04",
+          "rating": 1513.82
+        },
+        {
+          "month": "2026-05",
+          "rating": 1468.23
+        },
+        {
+          "month": "2026-06",
+          "rating": 1521.24
+        },
+        {
+          "month": "2026-07",
+          "rating": 1568.6
+        },
+        {
+          "month": "2026-08",
+          "rating": 1552.3
+        },
+        {
+          "month": "2026-09",
+          "rating": 1548.55
+        },
+        {
+          "month": "2026-10",
+          "rating": 1547
+        },
+        {
+          "month": "2026-11",
+          "rating": 1570.13
+        },
+        {
+          "month": "2026-12",
+          "rating": 1584.68
+        }
+      ],
+      "lastRated": "2026-12-09"
+    },
+    {
+      "id": "beer-leverkusen",
+      "name": "Beer Leverkusen",
+      "aliases": [],
+      "elo": 1578.83,
+      "matches": 26,
+      "peak": 1578.83,
+      "active": true,
+      "division": "Championship",
+      "history": [
+        {
+          "month": "2026-04",
+          "rating": 1516.67
+        },
+        {
+          "month": "2026-05",
+          "rating": 1497.84
+        },
+        {
+          "month": "2026-06",
+          "rating": 1496.24
+        },
+        {
+          "month": "2026-07",
+          "rating": 1512.67
+        },
+        {
+          "month": "2026-08",
+          "rating": 1493.02
+        },
+        {
+          "month": "2026-09",
+          "rating": 1504.14
+        },
+        {
+          "month": "2026-10",
+          "rating": 1513.54
+        },
+        {
+          "month": "2026-11",
+          "rating": 1552.01
+        },
+        {
+          "month": "2026-12",
+          "rating": 1578.83
+        }
+      ],
+      "lastRated": "2026-12-16"
+    },
+    {
+      "id": "atletico-leila",
+      "name": "Atletico Leila",
+      "aliases": [],
+      "elo": 1564.24,
+      "matches": 19,
+      "peak": 1602.58,
+      "active": true,
+      "division": "Premier League",
+      "history": [
+        {
+          "month": "2026-06",
+          "rating": 1498.58
+        },
+        {
+          "month": "2026-07",
+          "rating": 1500.73
+        },
+        {
+          "month": "2026-08",
+          "rating": 1512.02
+        },
+        {
+          "month": "2026-09",
+          "rating": 1579.42
+        },
+        {
+          "month": "2026-10",
+          "rating": 1586.52
+        },
+        {
+          "month": "2026-11",
+          "rating": 1566.99
+        },
+        {
+          "month": "2026-12",
+          "rating": 1564.24
+        }
+      ],
+      "lastRated": "2026-12-09"
+    },
+    {
+      "id": "raiders-sons",
+      "name": "Raiders & Sons",
+      "aliases": [],
+      "elo": 1544.22,
+      "matches": 32,
+      "peak": 1563.45,
+      "active": true,
+      "division": "Championship",
+      "history": [
+        {
+          "month": "2026-03",
+          "rating": 1501.44
+        },
+        {
+          "month": "2026-04",
+          "rating": 1470.48
+        },
+        {
+          "month": "2026-05",
+          "rating": 1463.62
+        },
+        {
+          "month": "2026-06",
+          "rating": 1479.26
+        },
+        {
+          "month": "2026-07",
+          "rating": 1493.6
+        },
+        {
+          "month": "2026-08",
+          "rating": 1492.48
+        },
+        {
+          "month": "2026-09",
+          "rating": 1518.19
+        },
+        {
+          "month": "2026-10",
+          "rating": 1533.94
+        },
+        {
+          "month": "2026-11",
+          "rating": 1563.45
+        },
+        {
+          "month": "2026-12",
+          "rating": 1544.22
+        }
+      ],
+      "lastRated": "2026-12-16"
+    },
+    {
+      "id": "no-comment",
+      "name": "No Comment",
+      "aliases": [],
+      "elo": 1508.35,
+      "matches": 25,
+      "peak": 1576.91,
+      "active": true,
+      "division": "Premier League",
+      "history": [
+        {
+          "month": "2026-05",
+          "rating": 1514.66
+        },
+        {
+          "month": "2026-06",
+          "rating": 1556.43
+        },
+        {
+          "month": "2026-07",
+          "rating": 1563.22
+        },
+        {
+          "month": "2026-08",
+          "rating": 1565.06
+        },
+        {
+          "month": "2026-09",
+          "rating": 1554.81
+        },
+        {
+          "month": "2026-10",
+          "rating": 1546.7
+        },
+        {
+          "month": "2026-11",
+          "rating": 1506.74
+        },
+        {
+          "month": "2026-12",
+          "rating": 1508.35
+        }
+      ],
+      "lastRated": "2026-12-16"
+    },
+    {
+      "id": "ob-fc",
+      "name": "OB FC",
+      "aliases": [],
+      "elo": 1489.34,
+      "matches": 14,
+      "peak": 1536.31,
+      "active": false,
+      "division": "Premier League",
+      "history": [
+        {
+          "month": "2026-03",
+          "rating": 1529.1
+        },
+        {
+          "month": "2026-04",
+          "rating": 1524.67
+        },
+        {
+          "month": "2026-05",
+          "rating": 1535.61
+        },
+        {
+          "month": "2026-06",
+          "rating": 1503.34
+        },
+        {
+          "month": "2026-07",
+          "rating": 1489.34
+        }
+      ],
+      "lastRated": "2026-07-08"
+    },
+    {
+      "id": "atletico-softboi",
+      "name": "Atlético Softboi",
+      "aliases": [],
+      "elo": 1479.81,
+      "matches": 29,
+      "peak": 1528.32,
+      "active": true,
+      "division": "Championship",
+      "history": [
+        {
+          "month": "2026-03",
+          "rating": 1516
+        },
+        {
+          "month": "2026-04",
+          "rating": 1497.93
+        },
+        {
+          "month": "2026-05",
+          "rating": 1496.31
+        },
+        {
+          "month": "2026-06",
+          "rating": 1464.29
+        },
+        {
+          "month": "2026-07",
+          "rating": 1465.5
+        },
+        {
+          "month": "2026-08",
+          "rating": 1518.83
+        },
+        {
+          "month": "2026-09",
+          "rating": 1492.65
+        },
+        {
+          "month": "2026-10",
+          "rating": 1469.86
+        },
+        {
+          "month": "2026-11",
+          "rating": 1472.83
+        },
+        {
+          "month": "2026-12",
+          "rating": 1479.81
+        }
+      ],
+      "lastRated": "2026-12-16"
+    },
+    {
+      "id": "mamadou-ball-sakhos",
+      "name": "Mamadou Ball Sakhos",
+      "aliases": [],
+      "elo": 1472.58,
+      "matches": 8,
+      "peak": 1511.68,
+      "active": true,
+      "division": "Championship",
+      "history": [
+        {
+          "month": "2026-10",
+          "rating": 1511.68
+        },
+        {
+          "month": "2026-11",
+          "rating": 1482.3
+        },
+        {
+          "month": "2026-12",
+          "rating": 1472.58
+        }
+      ],
+      "lastRated": "2026-12-16"
+    },
+    {
+      "id": "fairmile-fc",
+      "name": "Fairmile FC",
+      "aliases": [],
+      "elo": 1432.02,
+      "matches": 28,
+      "peak": 1569.89,
+      "active": true,
+      "division": "Premier League",
+      "history": [
+        {
+          "month": "2026-03",
+          "rating": 1530.53
+        },
+        {
+          "month": "2026-04",
+          "rating": 1510.56
+        },
+        {
+          "month": "2026-05",
+          "rating": 1541.77
+        },
+        {
+          "month": "2026-06",
+          "rating": 1569.89
+        },
+        {
+          "month": "2026-07",
+          "rating": 1535.98
+        },
+        {
+          "month": "2026-08",
+          "rating": 1516.99
+        },
+        {
+          "month": "2026-09",
+          "rating": 1491.51
+        },
+        {
+          "month": "2026-10",
+          "rating": 1498.32
+        },
+        {
+          "month": "2026-11",
+          "rating": 1468.15
+        },
+        {
+          "month": "2026-12",
+          "rating": 1432.02
+        }
+      ],
+      "lastRated": "2026-12-16"
+    },
+    {
+      "id": "boka-juniors",
+      "name": "Boka Juniors",
+      "aliases": [],
+      "elo": 1417.79,
+      "matches": 12,
+      "peak": 1500,
+      "active": false,
+      "division": "Premier League",
+      "history": [
+        {
+          "month": "2026-03",
+          "rating": 1486.91
+        },
+        {
+          "month": "2026-04",
+          "rating": 1427.65
+        },
+        {
+          "month": "2026-05",
+          "rating": 1426.56
+        },
+        {
+          "month": "2026-06",
+          "rating": 1417.79
+        }
+      ],
+      "lastRated": "2026-06-10"
+    },
+    {
+      "id": "fc-santacruzense",
+      "name": "FC Santacruzense",
+      "aliases": [],
+      "elo": 1396.2,
+      "matches": 28,
+      "peak": 1530.44,
+      "active": true,
+      "division": "Championship",
+      "history": [
+        {
+          "month": "2026-03",
+          "rating": 1500.74
+        },
+        {
+          "month": "2026-04",
+          "rating": 1500.06
+        },
+        {
+          "month": "2026-05",
+          "rating": 1530.44
+        },
+        {
+          "month": "2026-06",
+          "rating": 1499.22
+        },
+        {
+          "month": "2026-07",
+          "rating": 1458.73
+        },
+        {
+          "month": "2026-08",
+          "rating": 1423.04
+        },
+        {
+          "month": "2026-09",
+          "rating": 1392.05
+        },
+        {
+          "month": "2026-10",
+          "rating": 1404.69
+        },
+        {
+          "month": "2026-11",
+          "rating": 1353.85
+        },
+        {
+          "month": "2026-12",
+          "rating": 1396.2
+        }
+      ],
+      "lastRated": "2026-12-16"
+    },
+    {
+      "id": "bh-fc",
+      "name": "BH FC",
+      "aliases": [],
+      "elo": 1336.77,
+      "matches": 30,
+      "peak": 1518.82,
+      "active": true,
+      "division": "Championship",
+      "history": [
+        {
+          "month": "2026-03",
+          "rating": 1466.63
+        },
+        {
+          "month": "2026-04",
+          "rating": 1518.82
+        },
+        {
+          "month": "2026-05",
+          "rating": 1503.06
+        },
+        {
+          "month": "2026-06",
+          "rating": 1470.42
+        },
+        {
+          "month": "2026-07",
+          "rating": 1467.59
+        },
+        {
+          "month": "2026-08",
+          "rating": 1437.87
+        },
+        {
+          "month": "2026-09",
+          "rating": 1404.83
+        },
+        {
+          "month": "2026-10",
+          "rating": 1373.98
+        },
+        {
+          "month": "2026-11",
+          "rating": 1363.33
+        },
+        {
+          "month": "2026-12",
+          "rating": 1336.77
+        }
+      ],
+      "lastRated": "2026-12-16"
+    },
+    {
+      "id": "spoffenheim",
+      "name": "Spoffenheim",
+      "aliases": [],
+      "elo": 1312.03,
+      "matches": 29,
+      "peak": 1500,
+      "active": true,
+      "division": "Championship",
+      "history": [
+        {
+          "month": "2026-03",
+          "rating": 1486.1
+        },
+        {
+          "month": "2026-04",
+          "rating": 1455.95
+        },
+        {
+          "month": "2026-05",
+          "rating": 1415.92
+        },
+        {
+          "month": "2026-06",
+          "rating": 1412.88
+        },
+        {
+          "month": "2026-07",
+          "rating": 1374.78
+        },
+        {
+          "month": "2026-08",
+          "rating": 1358.82
+        },
+        {
+          "month": "2026-09",
+          "rating": 1324.06
+        },
+        {
+          "month": "2026-10",
+          "rating": 1312.75
+        },
+        {
+          "month": "2026-11",
+          "rating": 1332.67
+        },
+        {
+          "month": "2026-12",
+          "rating": 1312.03
+        }
+      ],
+      "lastRated": "2026-12-09"
+    }
+  ]
+}

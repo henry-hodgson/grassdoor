@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grassdoor | London football pitch reviews</title>
-  <meta name="description" content="Find and review football pitches in London. Compare player ratings, format, dimensions, facilities and price." />
+  <title>Grassfloor | London football pitches and team rankings</title>
+  <meta name="description" content="Find football pitches and independent small-sided football team Elo rankings in London." />
   <meta name="theme-color" content="#0b2517" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +14,9 @@
 <body data-page="home">
   <header class="site-header">
     <div class="container nav">
-      <a href="index.html" class="logo" aria-label="Grassdoor home"><span class="logo-mark">G</span><span>Grassdoor</span></a>
+      <a href="index.html" class="logo" aria-label="Grassfloor home"><span class="logo-mark">G</span><span>Grassfloor</span></a>
       <nav aria-label="Primary navigation"><ul class="nav-links">
-        <li><a href="index.html" class="active">Home</a></li><li><a href="pitches.html">Find pitches</a></li><li><a href="review.html">Write a review</a></li>
+        <li><a href="index.html" class="active">Home</a></li><li><a href="pitches.html">Find pitches</a></li><li><a href="rankings.html">Rankings</a></li><li><a href="review.html">Write a review</a></li>
       </ul></nav>
     </div>
   </header>
@@ -25,12 +25,12 @@
       <div class="container hero hero-grid">
         <div class="hero-copy">
           <p class="eyebrow hero-eyebrow">The player-made guide to London football</p>
-          <h1>Stop booking pitches <span class="highlight">blind.</span></h1>
-          <p class="lead hero-lead">Real player ratings for the things that decide whether a game is class or chaos: surface, opposition, facilities, format and what teams actually paid.</p>
-          <div class="button-row"><a href="pitches.html" class="button button-bright">Explore London pitches</a><a href="review.html" class="button button-ghost">Rate your last game</a></div>
+          <h1>Find your pitch. <span class="highlight">Find your rank.</span></h1>
+          <p class="lead hero-lead">Real player reviews for better bookings, and independent team Elo ratings to see where you stand. Starting with Oval Wednesday 7-a-side.</p>
+          <div class="button-row"><a href="pitches.html" class="button button-bright">Explore London pitches</a><a href="rankings.html" class="button button-ghost">Explore team rankings</a></div>
           <div class="hero-proof"><span>✓ Independent reviews</span><span>✓ Price transparency</span><span>✓ Built for players</span></div>
         </div>
-        <div class="hero-scorecard" aria-label="Example Grassdoor pitch scorecard">
+        <div class="hero-scorecard" aria-label="Example Grassfloor pitch scorecard">
           <div class="scorecard-topline"><span class="live-pill">PLAYER SCORECARD</span><span class="score-badge">★ 4.7</span></div>
           <div class="mini-pitch" aria-hidden="true"><div class="mini-pitch-circle"></div><div class="mini-goal mini-goal-left"></div><div class="mini-goal mini-goal-right"></div></div>
           <div class="scorecard-copy"><p class="eyebrow">East London · 5-a-side</p><h2>Know what you're walking into.</h2>
@@ -41,21 +41,27 @@
       </div>
     </section>
     <section class="container trust-strip"><span>Surface quality</span><span>Match standard</span><span>Real prices</span><span>Facilities</span><span>Location</span></section>
+    <section class="container section home-rankings">
+      <div class="section-heading split-heading"><div><p class="eyebrow">Grassfloor rankings · Oval pilot</p><h2>Who's the team to beat?</h2><p>Independent Elo across both Oval Wednesday divisions. Track your current rank or chase the highest rating in the recorded history.</p></div><a class="text-link" href="rankings.html">See all rankings →</a></div>
+      <div id="homeRankings" class="rank-home-grid" aria-live="polite"><p class="muted">Explore the <a class="text-link" href="rankings.html">Oval Wednesday rankings</a>.</p></div>
+      <p class="data-note" id="homeRankCoverage">2026 pilot · Earlier seasons not yet included.</p>
+      <a href="rankings.html" class="button">Find your team</a>
+    </section>
     <section class="container section">
-      <div class="section-heading split-heading"><div><p class="eyebrow">Popular pitches</p><h2>Where players would book again.</h2><p>Live ratings from the Grassdoor review database, ranked by overall player experience.</p></div><a href="pitches.html" class="text-link">Browse all pitches →</a></div>
+      <div class="section-heading split-heading"><div><p class="eyebrow">Popular pitches</p><h2>Where players would book again.</h2><p>Live ratings from the Grassfloor review database, ranked by overall player experience.</p></div><a href="pitches.html" class="text-link">Browse all pitches →</a></div>
       <div id="featuredPitches" class="pitch-grid" aria-live="polite"><div class="loading-card">Loading pitches…</div></div>
     </section>
     <section class="container section how-section">
-      <div class="section-heading"><p class="eyebrow">No fluff. Just useful football data.</p><h2>Three things Grassdoor should help you do fast.</h2></div>
+      <div class="section-heading"><p class="eyebrow">No fluff. Just useful football data.</p><h2>Three things Grassfloor should help you do fast.</h2></div>
       <div class="value-grid">
         <article class="value-card"><span class="value-number">01</span><h3>Find the right game</h3><p>Filter by format, area, facilities and suitability instead of digging through generic venue listings.</p></article>
         <article class="value-card"><span class="value-number">02</span><h3>Avoid bad bookings</h3><p>See player-rated pitch quality, overall experience and typical team cost before money leaves the group chat.</p></article>
         <article class="value-card"><span class="value-number">03</span><h3>Make the next game better</h3><p>Leave a fast structured review after you play. Every rating improves the decision for the next team.</p></article>
       </div>
     </section>
-    <section class="container section"><div class="feature-banner feature-banner-upgraded"><div><p class="eyebrow">Played somewhere recently?</p><h2>Turn one match into better decisions for everyone.</h2><p>A useful review takes less than a minute and feeds directly into Grassdoor's pitch ratings.</p></div><a href="review.html" class="button button-bright">Review a pitch</a></div></section>
+    <section class="container section"><div class="feature-banner feature-banner-upgraded"><div><p class="eyebrow">Played somewhere recently?</p><h2>Turn one match into better decisions for everyone.</h2><p>A useful review takes less than a minute and feeds directly into Grassfloor's pitch ratings.</p></div><a href="review.html" class="button button-bright">Review a pitch</a></div></section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><a href="index.html" class="logo"><span class="logo-mark">G</span><span>Grassdoor</span></a><p>Independent football pitch reviews for London.</p><p>© 2026 Grassdoor</p></div></footer>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="script.js"></script>
+  <footer class="site-footer"><div class="container footer-inner"><a href="index.html" class="logo"><span class="logo-mark">G</span><span>Grassfloor</span></a><p>Independent football pitch reviews and team rankings for London.</p><p>© 2026 Grassfloor</p></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="script.js"></script><script type="module" src="rankings.js"></script>
 </body>
 </html>
