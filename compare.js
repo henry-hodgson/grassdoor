@@ -16,7 +16,8 @@ function show({leagues:L,teams:T,status:s},backup){
   const label=i=>L[i].name+' · '+i
   write('coverage',(backup?'Saved copy · ':'')+when(s.date)+' · '+s.rated.toLocaleString('en-GB')+' rated matches · '+ids.length+' leagues · '+s.tables+' tables checked. Partial historical coverage. '+(s.profilesExcluded?'Team profiles excluded by site crawl rules. ':'')+(s.pending?s.pending+' pages queued. ':'All indexed tables attempted. ')+(s.errors?s.errors+' fetch errors. ':'')+(s.unresolved?s.unresolved+' unresolved rows. ':'')+(s.halted?'Import paused.':''))
   for(const i of ids)one.add(new Option(label(i),i))
-  one.value='3786'
+  const params=new URLSearchParams(location.search)
+  one.value=ids.includes(params.get('league'))?params.get('league'):'3786'
   function aliases(t){
     return t.other.map(i=>T[i].find(r=>r.club===t.club)?.name).filter(n=>n&&n!==t.name)
   }
@@ -125,7 +126,8 @@ function show({leagues:L,teams:T,status:s},backup){
   one.onchange=()=>choose()
   two.onchange=compare
   query.oninput=render
-  choose('3792')
+  choose(one.value==='3786'?'3792':undefined)
+  if(params.has('team')){query.value=params.get('team');render()}
   el('panel').hidden=false
 }
 get(remote).then(d=>show(d,false)).catch(()=>get('data/playfootball/comparison.json?v=opp1').then(d=>show(d,true))).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))

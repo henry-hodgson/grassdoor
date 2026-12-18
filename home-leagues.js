@@ -1,0 +1,58 @@
+const el=id=>document.getElementById(id)
+const select=el('homeLeague')
+const date=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
+const fmt=x=>Math.round(x).toLocaleString('en-GB')
+function node(tag,text,style=''){
+  const e=document.createElement(tag)
+  e.className=style
+  e.textContent=text
+  return e
+}
+async function json(url){
+  const response=await fetch(url)
+  if(!response.ok)throw Error('Snapshot unavailable')
+  return response.json()
+}
+async function load(){
+  const [pf,cj]=await Promise.allSettled([json('data/playfootball/comparison.json?v=opp1'),json('data/clapham-ratings.json')])
+  const {teams,leagues}=pf.value||{teams:{},leagues:{}}
+  if(cj.value){
+    const c=cj.value
+    leagues.clapham={name:'Clapham Junction Tuesday 6-a-side',first:c.from,last:c.through,games:c.ratedMatches}
+    teams.clapham=c.teams.map(t=>({...t,games:t.matches,last:t.lastRated,date:t.peakDate}))
+  }
+  const ids=Object.keys(leagues).filter(i=>teams[i]?.length).sort((a,b)=>leagues[a].name.localeCompare(leagues[b].name))
+  if(!ids.length)throw Error('No snapshots')
+  select.replaceChildren()
+  for(const id of ids){
+    const name=leagues[id].name
+    const duplicate=ids.some(i=>i!==id&&leagues[i].name===name)
+    select.add(new Option(name+(duplicate?' · '+id:'')+(id==='3792'?' · Archive':''),id))
+  }
+  select.value=ids.includes('3786')?'3786':ids[0]
+  select.disabled=false
+  function render(){
+    const id=select.value,l=leagues[id]
+    const list=[...teams[id]].sort((a,b)=>b.elo-a.elo||a.name.localeCompare(b.name))
+    const href=id==='clapham'?'rankings.html?league=clapham':'compare.html?league='+id
+    el('openLeague').href=href
+    el('homeRankCoverage').textContent=[id==='clapham'?'Football567':'PlayFootball',date(l.first)+' – '+date(l.last),fmt(l.games)+' rated games',list.length+' teams','8–0 excluded','Partial history'].join(' · ')+(pf.value&&cj.value?'':' · Some leagues unavailable')
+    el('homeRankings').replaceChildren()
+    el('homeRows').replaceChildren()
+    el('homeAll').hidden=false
+    el('homeAll').querySelector('summary').textContent='See all '+list.length+' teams and peak ratings'
+    list.forEach((t,i)=>{
+      if(i<3){
+        const card=node('a','','card')
+        card.href=href+'&team='+encodeURIComponent(t.id||t.name)
+        card.append(node('p','#'+(1+list.findIndex(r=>r.elo===t.elo))+' · '+t.games+' games'+(t.games<10?' · Provisional':''),'eyebrow'),node('h3',t.name),node('strong',fmt(t.elo)),node('span','Last game · '+date(t.last),'muted'))
+        el('homeRankings').append(card)
+      }
+      const row=el('homeRows').insertRow()
+      for(const value of [t.name,t.games,fmt(t.elo),fmt(t.peak),date(t.date),date(t.last)])row.insertCell().textContent=value
+    })
+  }
+  select.onchange=render
+  render()
+}
+load().catch(()=>{select.replaceChildren(new Option('Rankings unavailable'));el('homeRankCoverage').textContent='Please reload or use the league links below.'})
