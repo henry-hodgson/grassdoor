@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare PlayFootball leagues | Grassfloor</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="rankings.css?v=msg1">
+<style>
+.compare{padding:32px 0 70px;max-width:1100px}.compare h2{font:800 1.55rem Manrope,sans-serif;margin:1.4em 0 .5em}.compare p{margin:12px 0;line-height:1.55}.compare select,.compare input{font:inherit;padding:12px;border:1px solid #b9cdc1;border-radius:10px;color:#123b30;width:100%;background:white}.compare label{display:block;font-weight:700}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}.scroll{overflow:auto}.compare table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:.94rem}.compare th,.compare td{padding:12px;text-align:left;border-bottom:1px solid #dce8df}.compare th,#gap{background:#e4f7ea;color:#103e30}#gap{border-radius:14px;padding:18px;font-size:1.1rem}.compare summary{font-weight:bold;cursor:pointer}.compare small{display:block}.compare details{margin:20px 0}
+</style></head>
+<body>
+<header class="site-header"><div class="container nav"><a href="index.html" class="logo" aria-label="Grassfloor home"><span class="logo-mark">G</span><span>Grassfloor</span></a><nav aria-label="Primary navigation"><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="pitches.html">Find pitches</a></li><li><a href="rankings.html" class="active" aria-current="page">Rankings</a></li><li><a href="review.html">Write a review</a></li></ul></nav></div></header>
+<main>
+<section class="rank-hero"><div class="container rank-hero-inner">
+<p class="eyebrow">PlayFootball · Experimental</p><h1>Compare leagues</h1>
+<p class="lead">See how teams performed before and after a move. Shared teams help estimate the gap between leagues.</p>
+<nav class="league-links"><a href="rankings.html">← London rankings</a><a href="https://portal.playfootball.net/ActionController/LeagueList">Source tables ↗</a></nav></div></section>
+<section class="container compare">
+<p id="coverage" role="status">Loading the latest archive…</p>
+<div id="panel" hidden>
+<div class="fields"><label>League<select id="one"></select></label><label>Compare with<select id="two"></select></label></div>
+<p id="gap" aria-live="polite"></p>
+<p id="evidence"></p>
+<details><summary>How to read these estimates</summary>
+<p>Each team starts at 1,500. Local Elo stays in its league. Travelling Elo follows the team in the same format. Entry and exit show travelling Elo before its first and after its last recorded game in that league. Teams can play in several leagues at once. Fewer than ten games is provisional.</p>
+<p>We use PlayFootball team IDs and confirmed renames. Matching names with different IDs count as inferred transfers if registration histories do not overlap. Common names can still be wrong. Inferred transfers carry less weight in the estimate.</p>
+<p>We compare final local Elo for teams with at least five rated matches in each league, reducing the weight of long gaps and small samples. Estimates move towards zero when evidence is limited. They cover the full recorded history, so squad changes and different seasons can distort them. A connection through another league is indirect.</p>
+<p>Wins, draws and losses count equally regardless of margin. We skip exact 8–0 and 0–8 results, known vacancies and one flagged forfeit. Some genuine wins may be excluded. The archive follows published links and may miss older or discontinued leagues.</p></details>
+<h2 id="title"></h2><p id="dates"></p>
+<label>Find a team<input id="query" type="search" placeholder="Search current and former names"></label>
+<div class="scroll"><table><thead><tr><th>Team</th><th>Games</th><th>Local Elo</th><th>Local peak</th><th>Entry</th><th>Exit</th><th>Last game</th><th>Other leagues</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></section></main><script src="compare.js"></script></body></html>

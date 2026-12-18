@@ -1,0 +1,43 @@
+name: Import PlayFootball archive
+on:
+  push:
+    branches: [grassfloor/playfootball-archive]
+    paths: ['tools/playfootball/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: playfootball-archive
+  cancel-in-progress: false
+jobs:
+  results:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache/restore@v4
+        with:
+          path: .grassfloor-cache
+          key: pf1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: pf1-
+      - run: python3 -m unittest discover -s tools/playfootball
+      - name: Collect public results and publish checkpoints
+        if: github.ref == 'refs/heads/grassfloor/playfootball-archive'
+        run: |
+          git config user.name "Grassfloor rankings"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          end=$((SECONDS+19200))
+          for batch in 5 240 800 2000 4000 0; do
+            remaining=$(((end-SECONDS)/60))
+            if ((remaining < 1)); then break; fi
+            python3 tools/playfootball/import_results.py --limit "$batch" --minutes "$remaining"
+            python3 tools/playfootball/compare.py
+            git add data/playfootball
+            git diff --cached --quiet || git commit -m "Refresh PlayFootball coverage and comparisons"
+            git push origin HEAD:refs/heads/grassfloor/playfootball-archive
+            python3 -c "import json,sys; s=json.load(open('data/playfootball/coverage.json'))['status']; sys.exit(0 if s['pending'] and not s.get('halted') else 1)" || break
+          done
+      - uses: actions/cache/save@v4
+        with:
+          path: .grassfloor-cache
+          key: pf1-${{ github.run_id }}-${{ github.run_attempt }}

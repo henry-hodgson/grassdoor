@@ -80,3 +80,13 @@ PlayFootball league 3792 uses the following season/division IDs. Use its [standi
 Of 768 scored rows, 28 repeated a match ID. Exclude 58 unique games with advertised vacancies or Market Road placeholder slots. Exclude 103 exact 8–0 or 0–8 results from 682 games, leaving 579 rated matches. Replay by date, kickoff and ID. Some seasons are partial.
 
 West Jam FC played 34 rated games, peaking at 1683.37 on 13 June 2024. Their final rated match was 18 July 2024. All ten 8–0 or 0–8 results, including the last five losses, are excluded.
+
+## Cross-league comparison
+
+The separate compare.html view reads the latest derived snapshot on grassfloor/playfootball-archive with a bundled fallback. Existing league pages remain independent. The PlayFootball directory and linked team histories define coverage. Unlinked, missing or unscored matches cannot be reconstructed. PlayFootball 4003 and 4004 have separate league IDs here. Football567 uses a different provider and is outside this import.
+
+Run python3 -m unittest discover -s tools/playfootball, then python3 tools/playfootball/import_results.py and python3 tools/playfootball/compare.py. For a fresh snapshot set GRASSFLOOR_CACHE to a new directory and change the Actions cache prefix when refreshing. The default cache resumes the same import. Only derived snapshots are committed. The Actions cache contains public team results reduced to outcomes, IDs, dates, kickoff and team names. It is temporary. No raw profile pages or player data are saved.
+
+Identity uses TeamId plus the confirmed 44810 and 46397 pairing. Names are Unicode normalised with case and whitespace folded. Distinct IDs can be linked when league histories differ and their observed date ranges do not overlap. Review inferred links as new results may change them. The travelling rating replays every game in a format in date, kickoff and match ID order. Entry and exit are snapshots at a team's first and last match in a league.
+
+For each pair of leagues with at least five games each for a shared team, fit league offsets that bring the team's final local ratings plus offsets together. Minimise weighted squared differences with a unit squared penalty per offset. Each team's pair weight is min(smaller game count / 15, 1), divided by the number of other leagues and by (1 + gap in days / 365). Multiply by 0.35 for inferred links. Disconnected groups have no comparison. The estimates describe pooled history and are sensitive to uneven coverage, squad changes and common names. They are experimental and do not alter Elo.
