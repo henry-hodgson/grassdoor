@@ -29,3 +29,16 @@ Use stable competition and team IDs, verified aliases, provider fixture IDs and 
 
 ## Smoke test
 Run python3 -m http.server 8000. Open index.html and rankings.html. Check navigation on each page, search West Jam, team profile deep links, division filters, active vs former teams, current and peak order, mobile layout and fetch failure. No new database migration is needed.
+
+## Marlborough Sports Garden Monday 5-a-side
+
+The separate snapshot in `data/marlborough-ratings.json` covers 3 November 2025 through 14 December 2026. Four shared season IDs cover eight PlayFootball tables. Match teams by provider ID within Marlborough, preserving ratings across the early and regular competitions. Club IDs 48410 and 48408 continued in the current league after the early competition ended. Use only the nine teams in division 16880 as active.
+
+| Season ID | Monday (4004) | Early (4003) |
+| --- | --- | --- |
+| 185 | 15273 | 15272 |
+| 190 | 15485 | 15393 |
+| 191 | 16704 | 16621 |
+| 192 | 16880 | 16766 |
+
+Of 269 unique scored fixtures, four involved advertised vacancies. Replay the remaining 265 chronologically with the same Elo method as Oval. Retain numeric results between named teams including possible administrative scores. Do not import other venues from team profiles. Use the first rated match date as the entry date when the starting rating remains the peak.

@@ -1,0 +1,906 @@
+{
+  "teams": [
+    {
+      "id": "pwc",
+      "name": "PWC*",
+      "aliases": [],
+      "elo": 1783.79,
+      "matches": 52,
+      "peak": 1788.36,
+      "active": true,
+      "firstRated": "2025-11-03",
+      "history": [
+        {
+          "month": "2025-11",
+          "rating": 1529.02
+        },
+        {
+          "month": "2025-12",
+          "rating": 1539.89
+        },
+        {
+          "month": "2026-01",
+          "rating": 1557
+        },
+        {
+          "month": "2026-02",
+          "rating": 1611.64
+        },
+        {
+          "month": "2026-03",
+          "rating": 1599.73
+        },
+        {
+          "month": "2026-04",
+          "rating": 1632.83
+        },
+        {
+          "month": "2026-05",
+          "rating": 1651.2
+        },
+        {
+          "month": "2026-06",
+          "rating": 1677.31
+        },
+        {
+          "month": "2026-07",
+          "rating": 1688.05
+        },
+        {
+          "month": "2026-08",
+          "rating": 1694.99
+        },
+        {
+          "month": "2026-09",
+          "rating": 1732.22
+        },
+        {
+          "month": "2026-10",
+          "rating": 1758.71
+        },
+        {
+          "month": "2026-11",
+          "rating": 1765.06
+        },
+        {
+          "month": "2026-12",
+          "rating": 1783.79
+        }
+      ],
+      "peakDate": "2026-11-16",
+      "lastRated": "2026-12-14",
+      "division": "Premier League"
+    },
+    {
+      "id": "liquid-azets",
+      "name": "Liquid Azets",
+      "aliases": [],
+      "elo": 1753.73,
+      "matches": 51,
+      "peak": 1753.73,
+      "active": true,
+      "firstRated": "2025-11-03",
+      "history": [
+        {
+          "month": "2025-11",
+          "rating": 1561.19
+        },
+        {
+          "month": "2025-12",
+          "rating": 1596.39
+        },
+        {
+          "month": "2026-01",
+          "rating": 1635.48
+        },
+        {
+          "month": "2026-02",
+          "rating": 1642.87
+        },
+        {
+          "month": "2026-03",
+          "rating": 1671.27
+        },
+        {
+          "month": "2026-04",
+          "rating": 1662.56
+        },
+        {
+          "month": "2026-05",
+          "rating": 1679.54
+        },
+        {
+          "month": "2026-06",
+          "rating": 1655.79
+        },
+        {
+          "month": "2026-07",
+          "rating": 1694.33
+        },
+        {
+          "month": "2026-08",
+          "rating": 1735.26
+        },
+        {
+          "month": "2026-09",
+          "rating": 1736.21
+        },
+        {
+          "month": "2026-10",
+          "rating": 1731.87
+        },
+        {
+          "month": "2026-11",
+          "rating": 1742.3
+        },
+        {
+          "month": "2026-12",
+          "rating": 1753.73
+        }
+      ],
+      "peakDate": "2026-12-14",
+      "lastRated": "2026-12-14",
+      "division": "Premier League"
+    },
+    {
+      "id": "galataxaray",
+      "name": "Galataxaray",
+      "aliases": [],
+      "elo": 1690.1,
+      "matches": 41,
+      "peak": 1713.2,
+      "active": true,
+      "firstRated": "2025-12-01",
+      "history": [
+        {
+          "month": "2025-12",
+          "rating": 1532
+        },
+        {
+          "month": "2026-01",
+          "rating": 1584.94
+        },
+        {
+          "month": "2026-02",
+          "rating": 1628.01
+        },
+        {
+          "month": "2026-03",
+          "rating": 1628.68
+        },
+        {
+          "month": "2026-04",
+          "rating": 1665.73
+        },
+        {
+          "month": "2026-05",
+          "rating": 1679.28
+        },
+        {
+          "month": "2026-06",
+          "rating": 1707.28
+        },
+        {
+          "month": "2026-07",
+          "rating": 1684.6
+        },
+        {
+          "month": "2026-08",
+          "rating": 1668.36
+        },
+        {
+          "month": "2026-09",
+          "rating": 1688.58
+        },
+        {
+          "month": "2026-10",
+          "rating": 1687.68
+        },
+        {
+          "month": "2026-11",
+          "rating": 1713.2
+        },
+        {
+          "month": "2026-12",
+          "rating": 1690.1
+        }
+      ],
+      "peakDate": "2026-11-30",
+      "lastRated": "2026-12-14",
+      "division": "Premier League"
+    },
+    {
+      "id": "radgy-fc",
+      "name": "Radgy FC",
+      "aliases": [],
+      "elo": 1650.99,
+      "matches": 42,
+      "peak": 1683.31,
+      "active": true,
+      "firstRated": "2025-12-01",
+      "history": [
+        {
+          "month": "2025-12",
+          "rating": 1545.1
+        },
+        {
+          "month": "2026-01",
+          "rating": 1556.55
+        },
+        {
+          "month": "2026-02",
+          "rating": 1604.26
+        },
+        {
+          "month": "2026-03",
+          "rating": 1648.53
+        },
+        {
+          "month": "2026-04",
+          "rating": 1637.87
+        },
+        {
+          "month": "2026-05",
+          "rating": 1624.39
+        },
+        {
+          "month": "2026-06",
+          "rating": 1655.45
+        },
+        {
+          "month": "2026-07",
+          "rating": 1653.21
+        },
+        {
+          "month": "2026-08",
+          "rating": 1646.61
+        },
+        {
+          "month": "2026-09",
+          "rating": 1642.18
+        },
+        {
+          "month": "2026-10",
+          "rating": 1674.77
+        },
+        {
+          "month": "2026-11",
+          "rating": 1665.84
+        },
+        {
+          "month": "2026-12",
+          "rating": 1650.99
+        }
+      ],
+      "peakDate": "2026-11-02",
+      "lastRated": "2026-12-14",
+      "division": "Premier League"
+    },
+    {
+      "id": "brixton-bullies-fc",
+      "name": "Brixton Bullies FC",
+      "aliases": [],
+      "elo": 1628.67,
+      "matches": 20,
+      "peak": 1628.67,
+      "active": false,
+      "firstRated": "2026-04-20",
+      "history": [
+        {
+          "month": "2026-04",
+          "rating": 1505.92
+        },
+        {
+          "month": "2026-05",
+          "rating": 1528.06
+        },
+        {
+          "month": "2026-06",
+          "rating": 1551.88
+        },
+        {
+          "month": "2026-07",
+          "rating": 1542.14
+        },
+        {
+          "month": "2026-08",
+          "rating": 1592.55
+        },
+        {
+          "month": "2026-09",
+          "rating": 1595.13
+        },
+        {
+          "month": "2026-10",
+          "rating": 1628.67
+        }
+      ],
+      "lastRated": "2026-10-19",
+      "division": "Premier League",
+      "peakDate": "2026-10-19"
+    },
+    {
+      "id": "license-to-skill",
+      "name": "License to Skill",
+      "aliases": [],
+      "elo": 1590,
+      "matches": 16,
+      "peak": 1590,
+      "active": true,
+      "firstRated": "2026-08-10",
+      "history": [
+        {
+          "month": "2026-08",
+          "rating": 1500.83
+        },
+        {
+          "month": "2026-09",
+          "rating": 1531.84
+        },
+        {
+          "month": "2026-10",
+          "rating": 1526.85
+        },
+        {
+          "month": "2026-11",
+          "rating": 1578.39
+        },
+        {
+          "month": "2026-12",
+          "rating": 1590
+        }
+      ],
+      "lastRated": "2026-12-14",
+      "division": "Premier League",
+      "peakDate": "2026-12-14"
+    },
+    {
+      "id": "oddds-on-fc",
+      "name": "Oddds On FC",
+      "aliases": [],
+      "elo": 1544.44,
+      "matches": 38,
+      "peak": 1588.11,
+      "active": false,
+      "firstRated": "2025-11-03",
+      "history": [
+        {
+          "month": "2025-11",
+          "rating": 1501.34
+        },
+        {
+          "month": "2025-12",
+          "rating": 1520.69
+        },
+        {
+          "month": "2026-01",
+          "rating": 1567.47
+        },
+        {
+          "month": "2026-02",
+          "rating": 1555.99
+        },
+        {
+          "month": "2026-03",
+          "rating": 1574.49
+        },
+        {
+          "month": "2026-04",
+          "rating": 1581.73
+        },
+        {
+          "month": "2026-05",
+          "rating": 1556.55
+        },
+        {
+          "month": "2026-06",
+          "rating": 1588.11
+        },
+        {
+          "month": "2026-07",
+          "rating": 1560.41
+        },
+        {
+          "month": "2026-08",
+          "rating": 1544.44
+        }
+      ],
+      "lastRated": "2026-08-24",
+      "division": "Early league",
+      "peakDate": "2026-06-29"
+    },
+    {
+      "id": "earth-wind-and-maguire",
+      "name": "Earth, Wind and Maguire",
+      "aliases": [],
+      "elo": 1484.7,
+      "matches": 41,
+      "peak": 1603.1,
+      "active": true,
+      "firstRated": "2025-12-01",
+      "history": [
+        {
+          "month": "2025-12",
+          "rating": 1500
+        },
+        {
+          "month": "2026-01",
+          "rating": 1515.38
+        },
+        {
+          "month": "2026-02",
+          "rating": 1513.13
+        },
+        {
+          "month": "2026-03",
+          "rating": 1469.01
+        },
+        {
+          "month": "2026-04",
+          "rating": 1480.98
+        },
+        {
+          "month": "2026-05",
+          "rating": 1490.09
+        },
+        {
+          "month": "2026-06",
+          "rating": 1518.83
+        },
+        {
+          "month": "2026-07",
+          "rating": 1571.51
+        },
+        {
+          "month": "2026-08",
+          "rating": 1592.57
+        },
+        {
+          "month": "2026-09",
+          "rating": 1558.14
+        },
+        {
+          "month": "2026-10",
+          "rating": 1499.04
+        },
+        {
+          "month": "2026-11",
+          "rating": 1489.8
+        },
+        {
+          "month": "2026-12",
+          "rating": 1484.7
+        }
+      ],
+      "lastRated": "2026-12-14",
+      "division": "Premier League",
+      "peakDate": "2026-08-10"
+    },
+    {
+      "id": "evaluation",
+      "name": "Evaluation",
+      "aliases": [],
+      "elo": 1473.66,
+      "matches": 10,
+      "peak": 1500,
+      "active": false,
+      "firstRated": "2026-08-10",
+      "history": [
+        {
+          "month": "2026-08",
+          "rating": 1472.17
+        },
+        {
+          "month": "2026-09",
+          "rating": 1470.01
+        },
+        {
+          "month": "2026-10",
+          "rating": 1473.66
+        }
+      ],
+      "lastRated": "2026-10-19",
+      "division": "Early league"
+    },
+    {
+      "id": "brazil-s-nutters",
+      "name": "Brazil's Nutters",
+      "aliases": [],
+      "elo": 1472.65,
+      "matches": 6,
+      "peak": 1500,
+      "active": true,
+      "firstRated": "2026-11-09",
+      "history": [
+        {
+          "month": "2026-11",
+          "rating": 1452.58
+        },
+        {
+          "month": "2026-12",
+          "rating": 1472.65
+        }
+      ],
+      "lastRated": "2026-12-14",
+      "division": "Premier League"
+    },
+    {
+      "id": "atletico-seonio",
+      "name": "Atletico Seonio",
+      "aliases": [],
+      "elo": 1438.19,
+      "matches": 7,
+      "peak": 1500,
+      "active": false,
+      "firstRated": "2026-09-07",
+      "history": [
+        {
+          "month": "2026-09",
+          "rating": 1463.98
+        },
+        {
+          "month": "2026-10",
+          "rating": 1438.19
+        }
+      ],
+      "lastRated": "2026-10-19",
+      "division": "Early league"
+    },
+    {
+      "id": "occasionally-united",
+      "name": "Occasionally United",
+      "aliases": [],
+      "elo": 1395.35,
+      "matches": 41,
+      "peak": 1530.26,
+      "active": true,
+      "firstRated": "2025-12-01",
+      "history": [
+        {
+          "month": "2025-12",
+          "rating": 1500
+        },
+        {
+          "month": "2026-01",
+          "rating": 1514.58
+        },
+        {
+          "month": "2026-02",
+          "rating": 1501.01
+        },
+        {
+          "month": "2026-03",
+          "rating": 1515.12
+        },
+        {
+          "month": "2026-04",
+          "rating": 1519.78
+        },
+        {
+          "month": "2026-05",
+          "rating": 1479.91
+        },
+        {
+          "month": "2026-06",
+          "rating": 1452.15
+        },
+        {
+          "month": "2026-07",
+          "rating": 1445.8
+        },
+        {
+          "month": "2026-08",
+          "rating": 1396.68
+        },
+        {
+          "month": "2026-09",
+          "rating": 1403.24
+        },
+        {
+          "month": "2026-10",
+          "rating": 1404.81
+        },
+        {
+          "month": "2026-11",
+          "rating": 1401.08
+        },
+        {
+          "month": "2026-12",
+          "rating": 1395.35
+        }
+      ],
+      "peakDate": "2026-04-20",
+      "lastRated": "2026-12-07",
+      "division": "Premier League"
+    },
+    {
+      "id": "cundal",
+      "name": "Cundal",
+      "aliases": [],
+      "elo": 1367.09,
+      "matches": 25,
+      "peak": 1500,
+      "active": false,
+      "firstRated": "2025-11-03",
+      "history": [
+        {
+          "month": "2025-11",
+          "rating": 1438.98
+        },
+        {
+          "month": "2025-12",
+          "rating": 1400.32
+        },
+        {
+          "month": "2026-01",
+          "rating": 1364.69
+        },
+        {
+          "month": "2026-02",
+          "rating": 1355.58
+        },
+        {
+          "month": "2026-03",
+          "rating": 1369.83
+        },
+        {
+          "month": "2026-04",
+          "rating": 1388.04
+        },
+        {
+          "month": "2026-05",
+          "rating": 1367.09
+        }
+      ],
+      "lastRated": "2026-05-18",
+      "division": "Early league"
+    },
+    {
+      "id": "phoenix-peds",
+      "name": "Phoenix Peds",
+      "aliases": [],
+      "elo": 1366.71,
+      "matches": 25,
+      "peak": 1500,
+      "active": false,
+      "firstRated": "2025-12-08",
+      "history": [
+        {
+          "month": "2025-12",
+          "rating": 1499.97
+        },
+        {
+          "month": "2026-01",
+          "rating": 1470.14
+        },
+        {
+          "month": "2026-02",
+          "rating": 1461.6
+        },
+        {
+          "month": "2026-03",
+          "rating": 1484.22
+        },
+        {
+          "month": "2026-04",
+          "rating": 1465.62
+        },
+        {
+          "month": "2026-05",
+          "rating": 1456.96
+        },
+        {
+          "month": "2026-06",
+          "rating": 1402.34
+        },
+        {
+          "month": "2026-07",
+          "rating": 1366.71
+        }
+      ],
+      "lastRated": "2026-07-20",
+      "division": "Premier League"
+    },
+    {
+      "id": "operis-fc",
+      "name": "Operis FC",
+      "aliases": [],
+      "elo": 1356.39,
+      "matches": 13,
+      "peak": 1500,
+      "active": false,
+      "firstRated": "2025-12-01",
+      "history": [
+        {
+          "month": "2025-12",
+          "rating": 1452.77
+        },
+        {
+          "month": "2026-01",
+          "rating": 1442.94
+        },
+        {
+          "month": "2026-02",
+          "rating": 1413.16
+        },
+        {
+          "month": "2026-03",
+          "rating": 1356.39
+        }
+      ],
+      "lastRated": "2026-03-23",
+      "division": "Premier League"
+    },
+    {
+      "id": "finder-fc",
+      "name": "Finder FC",
+      "aliases": [],
+      "elo": 1349.76,
+      "matches": 35,
+      "peak": 1516,
+      "active": false,
+      "firstRated": "2025-11-03",
+      "history": [
+        {
+          "month": "2025-11",
+          "rating": 1501.41
+        },
+        {
+          "month": "2025-12",
+          "rating": 1484.01
+        },
+        {
+          "month": "2026-01",
+          "rating": 1450.84
+        },
+        {
+          "month": "2026-02",
+          "rating": 1426.15
+        },
+        {
+          "month": "2026-03",
+          "rating": 1399.9
+        },
+        {
+          "month": "2026-04",
+          "rating": 1378.91
+        },
+        {
+          "month": "2026-05",
+          "rating": 1409.33
+        },
+        {
+          "month": "2026-06",
+          "rating": 1375.41
+        },
+        {
+          "month": "2026-07",
+          "rating": 1353.84
+        },
+        {
+          "month": "2026-08",
+          "rating": 1349.76
+        }
+      ],
+      "peakDate": "2025-11-03",
+      "lastRated": "2026-08-03",
+      "division": "Early league"
+    },
+    {
+      "id": "limited-ability-partnership",
+      "name": "Limited Ability Partnership",
+      "aliases": [],
+      "elo": 1336.28,
+      "matches": 25,
+      "peak": 1500,
+      "active": false,
+      "firstRated": "2025-11-03",
+      "history": [
+        {
+          "month": "2025-11",
+          "rating": 1468.06
+        },
+        {
+          "month": "2025-12",
+          "rating": 1458.7
+        },
+        {
+          "month": "2026-01",
+          "rating": 1424.52
+        },
+        {
+          "month": "2026-02",
+          "rating": 1407.77
+        },
+        {
+          "month": "2026-03",
+          "rating": 1384.79
+        },
+        {
+          "month": "2026-04",
+          "rating": 1355.93
+        },
+        {
+          "month": "2026-05",
+          "rating": 1336.28
+        }
+      ],
+      "lastRated": "2026-05-18",
+      "division": "Early league"
+    },
+    {
+      "id": "hakuna-mateta",
+      "name": "Hakuna Mateta",
+      "aliases": [],
+      "elo": 1317.49,
+      "matches": 42,
+      "peak": 1500,
+      "active": true,
+      "firstRated": "2025-12-01",
+      "history": [
+        {
+          "month": "2025-12",
+          "rating": 1470.16
+        },
+        {
+          "month": "2026-01",
+          "rating": 1415.47
+        },
+        {
+          "month": "2026-02",
+          "rating": 1378.84
+        },
+        {
+          "month": "2026-03",
+          "rating": 1398.06
+        },
+        {
+          "month": "2026-04",
+          "rating": 1367.71
+        },
+        {
+          "month": "2026-05",
+          "rating": 1384.92
+        },
+        {
+          "month": "2026-06",
+          "rating": 1355.68
+        },
+        {
+          "month": "2026-07",
+          "rating": 1379.64
+        },
+        {
+          "month": "2026-08",
+          "rating": 1379.3
+        },
+        {
+          "month": "2026-09",
+          "rating": 1357.78
+        },
+        {
+          "month": "2026-10",
+          "rating": 1355.07
+        },
+        {
+          "month": "2026-11",
+          "rating": 1330.56
+        },
+        {
+          "month": "2026-12",
+          "rating": 1317.49
+        }
+      ],
+      "lastRated": "2026-12-14",
+      "division": "Premier League"
+    }
+  ],
+  "id": "marlborough-monday-5",
+  "competition": "Marlborough Sports Garden Monday 5-a-side",
+  "startingElo": 1500,
+  "k": 32,
+  "through": "2026-12-14",
+  "from": "2025-11-03",
+  "seasons": 4,
+  "ratedMatches": 265
+}
