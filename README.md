@@ -1,9 +1,10 @@
-# Grassdoor
+# Grassfloor
 
-Grassdoor is a mobile-friendly London football pitch review product.
+Grassfloor is a mobile-friendly London football pitch review and independent team ranking product.
 
 ## What it does
 
+- Browse Oval Wednesday 7-a-side current and recorded peak team Elo rankings
 - Search and filter London football pitches
 - Compare format, facilities, dimensions, location and player ratings
 - See typical price paid per team
@@ -48,3 +49,7 @@ python3 -m http.server 8000
 ```
 
 Then open `http://localhost:8000`.
+
+## Team rankings
+
+The Oval pilot uses a versioned static derived-rating snapshot in `data/oval-ratings.json`. See `docs/rankings.md` for coverage, limitations and the historical backfill workflow. No database migration or service credentials are required.

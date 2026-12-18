@@ -1,6 +1,6 @@
-# Grassdoor data platform
+# Grassfloor data platform
 
-Grassdoor uses a deliberately small two-layer model.
+Grassfloor uses a deliberately small two-layer model.
 
 ## Operational layer
 
@@ -15,7 +15,7 @@ The migration `supabase/2026-10-06_data_warehouse_foundation.sql` adds a read-or
 
 - `warehouse.dim_pitch` — cleaned pitch dimension.
 - `warehouse.fct_review` — normalized review facts.
-- `warehouse.mart_pitch_performance` — one row per pitch with ratings, price, review volume, recency and a composite Grassdoor score.
+- `warehouse.mart_pitch_performance` — one row per pitch with ratings, price, review volume, recency and a composite Grassfloor score.
 - `warehouse.mart_area_performance` — area-level benchmarks.
 - `warehouse.mart_monthly_reviews` — review growth and quality trends.
 
