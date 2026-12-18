@@ -91,6 +91,8 @@ def discover(limit):
         year=int(day[:4])
         return (year<2021,abs(year-2022),l not in [116,125,12,2,5,31,53,67,63],tid)
     links={};calls=0;errors=[]
+    history=OUT/'history.json'
+    if history.exists():links.update(json.loads(history.read_text())['links'])
     by_league={}
     for tid in sorted(seeds,key=rank):
         by_league.setdefault(seeds[tid][1][1],[]).append(tid)
@@ -112,21 +114,24 @@ def collect(links):
     current={(int(o['value']),int(o['data-league_id']),int(o['data-season_id'])):clean(o.text) for o in soup.select('#division_switch option[data-league_id]')}
     directory=parse(get(PORTAL,'/ActionController/LeagueList'))
     for r in directory.rows:
-        for cell,links in r:
-            for href,name in links:
+        for cell,anchors in r:
+            for href,name in anchors:
                 if 'Standings' not in href:continue
                 q=params(href)
                 key=q['divisionid'],q['leagueid'],q['seasonid']
                 current.setdefault(key,r[0][0].split(' - ')[0])
     labels={k[1]:v.split(':')[0].strip() for k,v in current.items()}
     keys=dict.fromkeys([*current,*(tuple(map(int,key.split('/'))) for key in json.loads(Path(__file__).with_name('london5-links.json').read_text()))])
-    for token,label in links.items():
+    for token,label in sorted(links.items()):
         d,l,s=map(int,token.split('/'))
         name=label.split(' - ')[0]
         if re.search(r"[567][- ]a[- ]side",label,re.I):
             name+=' '+re.search(r"[567][- ]a[- ]side",label,re.I)[0] if not re.search(r"[567][- ]a[- ]side",name,re.I) else ''
         if name:labels.setdefault(l,name)
         if re.search(r'202[12]',label) or (400<=s<600):keys[d,l,s]=None
+    for league_id,title in {"8":"Battersea (Harris Academy) Monday 5-a-side","9":"Battersea (Harris Academy) Wednesday Premiership 5-a-side","13":"Clapham North Tuesday League","28":"Clapham Junction Thursday","35":"Brixton Sunday Premiership","63":"Brixton EGA Thursday 5-a-side","65":"London Bridge Monday Premiership","67":"London Bridge (Marl. Gardens) Tuesday Championship 5-a-side","69":"London Bridge Thursday (MG) Tier 2","70":"Brixton MLC Monday 5-a-side","76":"Battersea Wednesday Championship","84":"Shoreditch Thursday Premiership 5-a-side","129":"Kings Cross (Calthorpe Garden)"}.items():
+        if int(league_id) not in labels or 'a-side' in title:
+            labels[int(league_id)]=title
     stats=Counter()
     yearCounts=Counter()
     west=[]
@@ -148,7 +153,7 @@ def collect(links):
         stats['tables']+=1
         stats.update(skipped)
         league=OFFSET+l
-        title=labels.get(l,label.split(':')[0].strip())
+        title=labels.get(l,'Archived league '+str(l))
         coverage[token]=[title,len(rows),skipped]
         titles[f'{league}/{s}/{d}']=title
         for date,a,x,b,y,z in rows:
