@@ -2,12 +2,12 @@
 const el=id=>document.getElementById(id)
 const write=(id,value)=>{el(id).textContent=value}
 const when=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
-const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/comparison.json?v=4574286'
+const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/comparison.json?v=opp1'
 async function get(path){
   const response=await fetch(path,{signal:AbortSignal.timeout(12000)})
   if(!response.ok)throw Error('Archive unavailable')
   const d=await response.json()
-  if(!d.teams?.[3786]?.length || !d.status?.rated || !Object.values(d.teams).some(rows=>rows.some(t=>t.opening && t.closing)))throw Error('Incomplete archive')
+  if(!d.teams?.[3786]?.length || !d.status?.rated || !d.teams[3786].some(t=>Number.isFinite(t.opening?.aboveExpected)))throw Error('Incomplete archive')
   return d
 }
 function show({leagues:L,teams:T,status:s},backup){
@@ -59,7 +59,8 @@ function show({leagues:L,teams:T,status:s},backup){
     const pairs=T[one.value].map(t=>[t,T[two.value].find(r=>r.club===t.club)]).filter(([t,r])=>r)
     const changes=[]
     const form=f=>f.w+'W '+f.d+'D '+f.l+'L'
-    const score=f=>10*f.w+5*f.d
+    const score=f=>f.aboveExpected
+    const signed=n=>(n>0?'+':'')+n.toFixed(2)
     for(const [t,r] of pairs){
       const [old,next,from,to]=t.first<=r.first?[t,r,a,b]:[r,t,b,a]
       const label=old.name+(old.name===next.name?'':' → '+next.name)+' · '+old.match
@@ -76,7 +77,13 @@ function show({leagues:L,teams:T,status:s},backup){
       for(const [league,f] of [[from,x],[to,y]]){
         const line=document.createElement('small')
         line.textContent=league.name+' · '+form(f)+' · '+when(f.first)+' – '+when(f.last)
-        p.append(line)
+        const detail=document.createElement('small')
+        const points=f.w+f.d/2, n=f.w+f.d+f.l
+        detail.textContent=points+' / '+n+' points · '+f.expected.toFixed(2)+' expected for a 1,500 team · '+signed(points-f.expected)+' vs expected'
+        const opponents=document.createElement('small')
+        opponents.textContent='Average opponent Elo '+f.opponentElo.toLocaleString('en-GB')+(f.provisional?' · '+f.provisional+' of '+n+' games against provisional opposition':'')
+        line.className='fixture-period'
+        p.append(line,detail,opponents)
       }
       if(!reason)changes.push(t===old?score(x)-score(y):score(y)-score(x))
     }
@@ -86,8 +93,8 @@ function show({leagues:L,teams:T,status:s},backup){
     }
     changes.sort((x,y)=>x-y)
     const mid=Math.floor(changes.length/2)
-    const diff=(changes[mid]+changes[changes.length-1-mid])/2
-    write('gap',changes.length+' qualifying teams · '+(diff?'Median result share was '+Math.abs(diff)+' percentage points higher in '+(diff>0?a.name:b.name)+'.':'Median difference in result share was zero.')+' This describes team performance around moves. Opponents and squads can differ.')
+    const diff=Number(((changes[mid]+changes[changes.length-1-mid])/2).toFixed(1))
+    write('gap',changes.length+' qualifying teams · '+(diff?'Median performance relative to expectation was '+Math.abs(diff)+' percentage points higher in '+(diff>0?a.name:b.name)+'.':'Median difference after adjusting for opponents was zero.')+' This describes team performance around moves. Squads can change and opponent ratings may be provisional.')
   }
   function choose(preferred){
     const a=L[one.value]
@@ -121,4 +128,4 @@ function show({leagues:L,teams:T,status:s},backup){
   choose('3792')
   el('panel').hidden=false
 }
-get(remote).then(d=>show(d,false)).catch(()=>get('data/playfootball/comparison.json?v=4574286').then(d=>show(d,true))).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))
+get(remote).then(d=>show(d,false)).catch(()=>get('data/playfootball/comparison.json?v=opp1').then(d=>show(d,true))).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))
