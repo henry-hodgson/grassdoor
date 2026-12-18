@@ -23,6 +23,12 @@ Use provider team IDs for identity and retain West Jam as an alias of AFC Jest W
 The three 2026 seasons alone reproduce the old 200-match snapshot's final and peak ratings to two decimals. With earlier seasons included, Ball Bashers FC (45719) have 81 matches, peak 1761.64 on 12 November 2025 and last match 4 March 2026.
 
 
+## Open task for both leagues
+
+- [ ] Review awarded scores and walkovers in Oval and Marlborough. Match confirmed forfeits to fixture IDs using league records. An 8–0 score alone is insufficient evidence. Decide how confirmed walkovers should affect Elo and any future goal-margin adjustment, then replay both histories and check changes to ranks and peak dates.
+
+Until that review, keep the existing exclusions and treat other scored fixtures as recorded.
+
 ## Future updates
 
 Use stable competition and team IDs, verified aliases, provider fixture IDs and source URLs; ingest only completed genuine matches, deduplicate, replay all results in chronological order (deterministic ordering for same-day games), and regenerate every rating and peak. Use actual date-based monthly history and current league membership from verified standings. Recalculate from the earliest available date rather than appending earlier games to existing ratings. The JSON contract is competition metadata plus teams with id, name, aliases, active, division, elo, peak, matches, lastRated and history [{month,rating}]. Update coverage copy and SEO descriptions when adding new periods or venues. Store permissioned raw fixtures separately from the public snapshot. Keep the legacy database score column and analytics session key unchanged for compatibility; user-facing brand is Grassfloor.
