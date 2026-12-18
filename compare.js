@@ -10,17 +10,26 @@ async function get(path){
   if(!d.teams?.[3786]?.length || !d.status?.rated || d.strengthVersion!==1)throw Error('Incomplete archive')
   return d
 }
-function show({leagues:L,teams:T,status:s},backup,five,cj){
+function show({leagues:L,teams:T,status:s},backup,five,cj,vx){
+  if(vx){
+    Object.assign(L,vx.leagues)
+    Object.assign(T,vx.teams)
+    for(const [date,home,x,y,away] of vx.jam){
+      const row=el('jamRows').insertRow()
+      for(const value of [when(date),home,x+'–'+y,away])row.insertCell().textContent=value
+    }
+  }
   if(five){
     Object.assign(L,five.leagues)
     Object.assign(T,five.teams)
   }
-  const provider=i=>i==='clapham'?'Football567':Number(i)>=1000000?'5aside.org':'PlayFootball'
+  const provider=i=>i==='clapham'?'Football567':Number(i)===2000001?'PlayFiveASide':Number(i)>=1000000?'5aside.org':'PlayFootball'
   const one=el('one'),two=el('two'),query=el('query')
   const ids=Object.keys(L).sort((i,j)=>L[i].name.localeCompare(L[j].name))
   const label=i=>L[i].name+' · '+provider(i)+' · '+(Number(i)%1000000)
-  const total=s.rated+(five?.status.rated||0)
+  const total=s.rated+(vx?.status.rated||0)+(five?.status.rated||0)
   write('coverage',(backup?'Saved copy · ':'')+when(s.date)+' · '+total.toLocaleString('en-GB')+' rated matches · '+ids.length+' leagues. Partial historical coverage.'+(five?' '+five.status.rated.toLocaleString('en-GB')+' matches from 5aside.org.':' 5aside.org data unavailable.'))
+  if(vx)el('coverage').textContent+=' '+vx.status.rated+' from PlayFiveASide.'
   const names=new Map(), moves=[],clubs=[]
   function add(i,team,format){
     clubs.push({i,team})
@@ -104,7 +113,7 @@ function show({leagues:L,teams:T,status:s},backup,five,cj){
         c.textContent=value
         if(sub){const small=document.createElement('small');small.textContent=sub;c.append(small)}
       }
-      cell(t.name,[...names.slice(1),t.match+' · '+t.ids.map(id=>id%1000000).join(', ')].join(' · '))
+      cell(t.name,[...names.slice(1),one.value==='2000001'?'Matched by name':t.match+' · '+t.ids.map(id=>id%1000000).join(', ')].join(' · '))
       cell(t.games,t.games<10?'Provisional':'')
       cell(t.elo)
       cell(t.strength,t.confidence+' confidence')
@@ -206,6 +215,7 @@ function show({leagues:L,teams:T,status:s},backup,five,cj){
     if(options.includes(String(preferred)))two.value=preferred
     else if(!counts.get(options[0])&&a.direct.length)two.value=a.direct[0]
     two.disabled=!options.length
+    el('vauxhall').hidden=one.value!=='2000001'
     write('title',a.name+' · '+provider(one.value))
     write('dates',when(a.first)+' – '+when(a.last)+' · '+a.games+' rated matches · '+T[one.value].length+' teams including former members')
     query.value=''
@@ -231,10 +241,11 @@ function show({leagues:L,teams:T,status:s},backup,five,cj){
   if(params.has('team')){query.value=params.get('team');render()}
   if(params.has('club')){el('clubSearch').value=params.get('club');el('clubSearch').oninput()}
   el('panel').hidden=false
+  if(location.hash==='#vauxhall'&&one.value==='2000001')el('title').scrollIntoView()
   if(location.hash==='#moves'){el('moves').open=true;el('moves').scrollIntoView()}
 }
 async function optional(url){
   try{const r=await fetch(url);if(r.ok)return await r.json()}catch{}
 }
-Promise.all([get(remote).then(data=>[data,false]).catch(async()=>[await get('data/playfootball/comparison.json?v=strength1'),true]),optional('data/london5/comparison.json?v=l5a'),optional('data/clapham-ratings.json')])
-  .then(([[data,backup],five,cj])=>show(data,backup,five,cj)).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))
+Promise.all([get(remote).then(data=>[data,false]).catch(async()=>[await get('data/playfootball/comparison.json?v=strength1'),true]),optional('data/london5/comparison.json?v=l5a'),optional('data/clapham-ratings.json'),optional('data/vauxhall/comparison.json?v=vx1')])
+  .then(([[data,backup],five,cj,vx])=>show(data,backup,five,cj,vx)).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))

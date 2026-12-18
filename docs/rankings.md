@@ -104,3 +104,7 @@ The homepage and comparison page load data/london5/comparison.json. From the pro
 We exclude 8–0 in either direction, byes and vacancies. We replay results with the PlayFootball calculation in a separate ID range. Numeric team and league IDs from different providers are unrelated. Historical league labels supply missing formats only when unambiguous.
 
 The possible moves list compares PlayFootball, London 5-a-side and the single Football567 Clapham snapshot. It ignores case, extra spaces and common bracketed kit colours on 5aside.org. For each matching name we require a gap of 1 to 180 days between the last rated appearance anywhere with one provider and the first anywhere with the next. Review travel distance, team size, samples and namesakes. These suggestions do not transfer ratings or establish league strength.
+
+## PlayFiveASide Vauxhall Thursday
+
+Run `python3 tools/playfootball/vauxhall.py` to replay the dated snapshots in data/vauxhall/fixtures.json. Each entry lists the capture URL and the completed games as date, home team, home goals, away goals and away team. Exclude games on or after capture day to avoid scheduled 0–0 placeholders. The sample is incomplete and the 9–0 against Snails FC remains included under the exact 8–0 exclusion. Names supply local team identities. These synthetic IDs have no meaning outside this sample. West Jam's five observed games cannot establish a league gap to Elephant & Castle. The leagues also use different formats.
