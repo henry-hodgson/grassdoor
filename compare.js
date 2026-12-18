@@ -54,11 +54,22 @@ function show({leagues:L,teams:T,status:s},backup){
     }
     if(!body.rows.length)body.insertRow().insertCell().textContent='No teams found'
   }
+  function pairsFor(id){
+    return T[one.value].map(t=>[t,T[id].find(r=>r.club===t.club)]).filter(([,r])=>r)
+  }
+  function exclusion(t,r){
+    const [old,next]=t.first<=r.first?[t,r]:[r,t]
+    if(old.last>=next.first)return 'Overlapping dates'
+    if([t,r].some(team=>team.match==='Name inferred'))return 'Inferred identity'
+    if(Math.min(t.games,r.games)<10)return 'Fewer than ten games on one side'
+    if(Date.parse(next.first)-Date.parse(old.last)>180*86400000)return 'More than 180 days between leagues'
+    return ''
+  }
   function compare(){
     const a=L[one.value],b=L[two.value]
     write('evidence','')
     if(!b){write('gap','No second league available in this format.');return}
-    const pairs=T[one.value].map(t=>[t,T[two.value].find(r=>r.club===t.club)]).filter(([t,r])=>r)
+    const pairs=pairsFor(two.value)
     const changes=[]
     const form=f=>f.w+'W '+f.d+'D '+f.l+'L'
     const score=f=>f.strength
@@ -76,7 +87,7 @@ function show({leagues:L,teams:T,status:s},backup){
       const x=short?old.closing:old.matched?.[t===old?two.value:one.value]
       const y=short?next.opening:next.matched?.[t===old?one.value:two.value]
       if(!x||!y){p.textContent=label+' · Transfer results unavailable.';continue}
-      const reason=old.match==='Name inferred'?'Inferred identity':Math.min(old.games,next.games)<10?'Fewer than ten games on one side':Date.parse(next.first)-Date.parse(old.last)>180*86400000?'More than 180 days between leagues':''
+      const reason=exclusion(t,r)
       p.textContent=label+' · '+(x.w+x.d+x.l)+' games each'+(reason?' · '+reason+' (excluded)':'')
       for(const [league,f] of [[from,x],[to,y]]){
         const line=document.createElement('small')
@@ -91,25 +102,39 @@ function show({leagues:L,teams:T,status:s},backup){
         strength.textContent='Estimated strength '+f.strength.toLocaleString('en-GB')+' · '+f.confidence.toLowerCase()+' confidence'
         p.append(line,strength,detail,opponents)
       }
-      if(!reason)changes.push(t===old?score(x)-score(y):score(y)-score(x))
+      if(!reason&&!short&&Math.min(t.games,r.games)>10&&old.closing&&next.opening){
+        const alt=score(old.closing)-score(next.opening)
+        const note=document.createElement('small')
+        note.textContent='Using only the ten games either side of the move, '+(alt?(alt>0?to.name:from.name)+' looks stronger by '+Math.abs(alt)+' Elo points.':'the estimated gap is zero.')
+        p.append(note)
+      }
+      // A lower local estimate for the same team implies stronger opposition.
+      if(!reason)changes.push(t===old?score(y)-score(x):score(x)-score(y))
     }
-    if(changes.length<3){
-      write('gap','Insufficient evidence to rank these leagues. '+(changes.length===1?'Only one qualifying team links them.':changes.length+' qualifying teams link them.')+' At least three are needed.')
+    if(!changes.length){
+      write('gap','No qualifying transfer between these leagues. One confirmed move with at least ten games on each side and no more than 180 days between them is enough.')
       return
     }
     changes.sort((x,y)=>x-y)
     const mid=Math.floor(changes.length/2)
     const diff=Number(((changes[mid]+changes[changes.length-1-mid])/2).toFixed(1))
-    write('gap',changes.length+' qualifying teams · '+(diff?'Median estimated team strength was '+Math.abs(diff)+' Elo points higher in '+(diff>0?a.name:b.name)+'.':'Median difference in estimated team strength was zero.')+' This describes team performance around moves. Squads can change and opponent ratings may be provisional.')
+    const count=changes.length
+    const evidence=(count<3?'Preliminary · ':'')+count+' qualifying transfer'+(count===1?'':'s')
+    const message=diff?(diff>0?a.name:b.name)+' looks stronger by about '+Math.abs(diff)+' Elo points.':'No estimated gap in this sample.'
+    write('gap',evidence+'. '+message+' This assumes the '+(count===1?'team stayed':'teams stayed')+' at a similar level after moving.')
   }
   function choose(preferred){
     const a=L[one.value]
     two.replaceChildren()
     const options=ids.filter(i=>i!==one.value && a.format && L[i].format===a.format)
-    options.sort((i,j)=>Number(L[j].group===a.group)-Number(L[i].group===a.group))
-    for(const i of options)two.add(new Option(label(i),i))
+    const counts=new Map(options.map(i=>[i,pairsFor(i).filter(([t,r])=>!exclusion(t,r)).length]))
+    options.sort((i,j)=>counts.get(j)-counts.get(i)||Number(L[j].group===a.group)-Number(L[i].group===a.group))
+    for(const i of options){
+      const n=counts.get(i)
+      two.add(new Option(label(i)+(n?' · '+n+' transfer'+(n===1?'':'s'):''),i))
+    }
     if(options.includes(String(preferred)))two.value=preferred
-    else if(a.direct.length)two.value=a.direct[0]
+    else if(!counts.get(options[0])&&a.direct.length)two.value=a.direct[0]
     two.disabled=!options.length
     write('title',a.name)
     write('dates',when(a.first)+' – '+when(a.last)+' · '+a.games+' rated matches · '+T[one.value].length+' teams including former members')
