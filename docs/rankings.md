@@ -23,9 +23,9 @@ Use provider team IDs for identity and retain West Jam as an alias of AFC Jest W
 The three 2026 seasons alone reproduce the old 200-match snapshot's final and peak ratings to two decimals. With earlier seasons included, Ball Bashers FC (45719) have 81 matches, peak 1761.64 on 12 November 2025 and last match 4 March 2026.
 
 
-## Open task for both leagues
+## Open task for all leagues
 
-- [ ] Review awarded scores and walkovers in Oval and Marlborough. Match confirmed forfeits to fixture IDs using league records. An 8–0 score alone is insufficient evidence. Decide how confirmed walkovers should affect Elo and any future goal-margin adjustment, then replay both histories and check changes to ranks and peak dates.
+- [ ] Review awarded scores and walkovers in Oval, Marlborough and Clapham Junction. Match confirmed forfeits to fixture IDs using league records. An 8–0 score alone is insufficient evidence. Decide how confirmed walkovers should affect Elo and any future goal-margin adjustment, then replay the affected histories and check changes to ranks and peak dates.
 
 Until that review, keep the existing exclusions and treat other scored fixtures as recorded.
 
@@ -48,3 +48,19 @@ The separate snapshot in `data/marlborough-ratings.json` covers 3 November 2025 
 | 192 | 16880 | 16766 |
 
 Of 269 unique scored fixtures, four involved advertised vacancies. Replay the remaining 265 chronologically with the same Elo method as Oval. Retain numeric results between named teams including possible administrative scores. Do not import other venues from team profiles. Use the first rated match date as the entry date when the starting rating remains the peak.
+
+## Clapham Junction Tuesday 6-a-side
+
+[Football567 league 1009](https://www.football567.com/league/1009/Clapham-Junction-4G-6-a-side-Football-on-Tuesdays/fixtures) supplies the current 12-team roster and five results on 8 December 2026. Follow Team Fixtures & Results from each club profile and use the season links. Identify opponents by provider team ID and deduplicate by match ID across both teams. Include scored divisional games. Only publish the derived snapshot. Apply the same Elo method as Oval with a separate pool.
+
+| Season ID | First rated date | Results |
+| --- | --- | --- |
+| 1425 | 2024-08-06 | 96 |
+| 1439 | 2025-01-07 | 96 |
+| 1465 | 2025-05-20 | 96 |
+| 1482 | 2025-09-30 | 96 |
+| 1501 | 2026-03-03 | 95 |
+| 1517 | 2026-07-28 | 96 |
+| 1532 | 2026-12-08 | 5 |
+
+Season labels can differ from calendar years. Check the weekday and month across year boundaries. Spring 2026 has 15 scored games each for Wet Ass Pukki and Average Joes. No additional score was inferred. Older season records are partial and excluded pending reconciliation. The 580-game snapshot includes 20 teams. Guance di Clapham reached 1736.38 on 27 October 2026. Whelans Wanderers led on 8 December at 1721.44.

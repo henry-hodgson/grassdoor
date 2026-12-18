@@ -1,0 +1,1719 @@
+{
+  "id": "clapham-junction-tuesday-6",
+  "competition": "Clapham Junction Tuesday 6-a-side",
+  "from": "2024-08-06",
+  "through": "2026-12-08",
+  "ratedMatches": 580,
+  "seasons": 7,
+  "startingElo": 1500,
+  "k": 32,
+  "teams": [
+    {
+      "name": "Whelans Wanderers",
+      "id": "whelans-wanderers",
+      "aliases": [],
+      "active": true,
+      "division": "Tuesday 6-a-side",
+      "elo": 1721.44,
+      "peak": 1721.44,
+      "matches": 97,
+      "history": [
+        {
+          "month": "2024-08",
+          "rating": 1561
+        },
+        {
+          "month": "2024-09",
+          "rating": 1556.42
+        },
+        {
+          "month": "2024-10",
+          "rating": 1573.84
+        },
+        {
+          "month": "2024-11",
+          "rating": 1587.27
+        },
+        {
+          "month": "2024-12",
+          "rating": 1585.56
+        },
+        {
+          "month": "2025-01",
+          "rating": 1622.34
+        },
+        {
+          "month": "2025-02",
+          "rating": 1583.93
+        },
+        {
+          "month": "2025-03",
+          "rating": 1557.12
+        },
+        {
+          "month": "2025-04",
+          "rating": 1575.94
+        },
+        {
+          "month": "2025-05",
+          "rating": 1577.8
+        },
+        {
+          "month": "2025-06",
+          "rating": 1585.94
+        },
+        {
+          "month": "2025-07",
+          "rating": 1633.51
+        },
+        {
+          "month": "2025-08",
+          "rating": 1606.93
+        },
+        {
+          "month": "2025-09",
+          "rating": 1595.97
+        },
+        {
+          "month": "2025-10",
+          "rating": 1542.47
+        },
+        {
+          "month": "2025-11",
+          "rating": 1549.39
+        },
+        {
+          "month": "2025-12",
+          "rating": 1536.96
+        },
+        {
+          "month": "2026-01",
+          "rating": 1552.32
+        },
+        {
+          "month": "2026-02",
+          "rating": 1564.26
+        },
+        {
+          "month": "2026-03",
+          "rating": 1618.59
+        },
+        {
+          "month": "2026-04",
+          "rating": 1643.04
+        },
+        {
+          "month": "2026-05",
+          "rating": 1635.13
+        },
+        {
+          "month": "2026-06",
+          "rating": 1661.32
+        },
+        {
+          "month": "2026-07",
+          "rating": 1704.96
+        },
+        {
+          "month": "2026-08",
+          "rating": 1691.47
+        },
+        {
+          "month": "2026-09",
+          "rating": 1673.65
+        },
+        {
+          "month": "2026-10",
+          "rating": 1650.03
+        },
+        {
+          "month": "2026-11",
+          "rating": 1694.51
+        },
+        {
+          "month": "2026-12",
+          "rating": 1721.44
+        }
+      ],
+      "firstRated": "2024-08-06",
+      "lastRated": "2026-12-08",
+      "peakDate": "2026-12-08"
+    },
+    {
+      "name": "Guance di Clapham",
+      "id": "guance-di-clapham",
+      "aliases": [],
+      "active": true,
+      "division": "Tuesday 6-a-side",
+      "elo": 1715.13,
+      "peak": 1736.38,
+      "matches": 49,
+      "history": [
+        {
+          "month": "2025-09",
+          "rating": 1517.56
+        },
+        {
+          "month": "2025-10",
+          "rating": 1569.78
+        },
+        {
+          "month": "2025-11",
+          "rating": 1566.67
+        },
+        {
+          "month": "2025-12",
+          "rating": 1575.75
+        },
+        {
+          "month": "2026-01",
+          "rating": 1623.75
+        },
+        {
+          "month": "2026-02",
+          "rating": 1622.61
+        },
+        {
+          "month": "2026-03",
+          "rating": 1650.47
+        },
+        {
+          "month": "2026-04",
+          "rating": 1661.42
+        },
+        {
+          "month": "2026-05",
+          "rating": 1696.69
+        },
+        {
+          "month": "2026-06",
+          "rating": 1688.5
+        },
+        {
+          "month": "2026-07",
+          "rating": 1701.47
+        },
+        {
+          "month": "2026-08",
+          "rating": 1696.31
+        },
+        {
+          "month": "2026-09",
+          "rating": 1704.51
+        },
+        {
+          "month": "2026-10",
+          "rating": 1736.38
+        },
+        {
+          "month": "2026-11",
+          "rating": 1721.72
+        },
+        {
+          "month": "2026-12",
+          "rating": 1715.13
+        }
+      ],
+      "firstRated": "2025-09-30",
+      "lastRated": "2026-12-08",
+      "peakDate": "2026-10-27"
+    },
+    {
+      "name": "Sex Drugs and Carlton Cole",
+      "id": "sex-drugs-and-carlton-cole",
+      "aliases": [],
+      "active": true,
+      "division": "Tuesday 6-a-side",
+      "elo": 1656.98,
+      "peak": 1679.48,
+      "matches": 97,
+      "history": [
+        {
+          "month": "2024-08",
+          "rating": 1530.57
+        },
+        {
+          "month": "2024-09",
+          "rating": 1527.06
+        },
+        {
+          "month": "2024-10",
+          "rating": 1578.23
+        },
+        {
+          "month": "2024-11",
+          "rating": 1621.35
+        },
+        {
+          "month": "2024-12",
+          "rating": 1617.11
+        },
+        {
+          "month": "2025-01",
+          "rating": 1601.21
+        },
+        {
+          "month": "2025-02",
+          "rating": 1574.73
+        },
+        {
+          "month": "2025-03",
+          "rating": 1612.07
+        },
+        {
+          "month": "2025-04",
+          "rating": 1639.28
+        },
+        {
+          "month": "2025-05",
+          "rating": 1653.96
+        },
+        {
+          "month": "2025-06",
+          "rating": 1638.8
+        },
+        {
+          "month": "2025-07",
+          "rating": 1638.1
+        },
+        {
+          "month": "2025-08",
+          "rating": 1652.53
+        },
+        {
+          "month": "2025-09",
+          "rating": 1667.21
+        },
+        {
+          "month": "2025-10",
+          "rating": 1639.85
+        },
+        {
+          "month": "2025-11",
+          "rating": 1667.86
+        },
+        {
+          "month": "2025-12",
+          "rating": 1649.71
+        },
+        {
+          "month": "2026-01",
+          "rating": 1666.4
+        },
+        {
+          "month": "2026-02",
+          "rating": 1641.68
+        },
+        {
+          "month": "2026-03",
+          "rating": 1589.6
+        },
+        {
+          "month": "2026-04",
+          "rating": 1566.9
+        },
+        {
+          "month": "2026-05",
+          "rating": 1575.28
+        },
+        {
+          "month": "2026-06",
+          "rating": 1604.8
+        },
+        {
+          "month": "2026-07",
+          "rating": 1598.9
+        },
+        {
+          "month": "2026-08",
+          "rating": 1611.43
+        },
+        {
+          "month": "2026-09",
+          "rating": 1626.05
+        },
+        {
+          "month": "2026-10",
+          "rating": 1631.62
+        },
+        {
+          "month": "2026-11",
+          "rating": 1651.24
+        },
+        {
+          "month": "2026-12",
+          "rating": 1656.98
+        }
+      ],
+      "firstRated": "2024-08-06",
+      "lastRated": "2026-12-08",
+      "peakDate": "2025-09-16"
+    },
+    {
+      "name": "Absolute Bankers",
+      "id": "absolute-bankers",
+      "aliases": [],
+      "active": true,
+      "division": "Tuesday 6-a-side",
+      "elo": 1618.15,
+      "peak": 1638.11,
+      "matches": 64,
+      "history": [
+        {
+          "month": "2025-05",
+          "rating": 1532.47
+        },
+        {
+          "month": "2025-06",
+          "rating": 1525.28
+        },
+        {
+          "month": "2025-07",
+          "rating": 1552.79
+        },
+        {
+          "month": "2025-08",
+          "rating": 1560.84
+        },
+        {
+          "month": "2025-09",
+          "rating": 1516.37
+        },
+        {
+          "month": "2025-10",
+          "rating": 1562.84
+        },
+        {
+          "month": "2025-11",
+          "rating": 1589.82
+        },
+        {
+          "month": "2025-12",
+          "rating": 1598.41
+        },
+        {
+          "month": "2026-01",
+          "rating": 1559.09
+        },
+        {
+          "month": "2026-02",
+          "rating": 1595.58
+        },
+        {
+          "month": "2026-03",
+          "rating": 1611.27
+        },
+        {
+          "month": "2026-04",
+          "rating": 1628.83
+        },
+        {
+          "month": "2026-05",
+          "rating": 1630.21
+        },
+        {
+          "month": "2026-06",
+          "rating": 1601.93
+        },
+        {
+          "month": "2026-07",
+          "rating": 1582.31
+        },
+        {
+          "month": "2026-08",
+          "rating": 1638.11
+        },
+        {
+          "month": "2026-09",
+          "rating": 1577.55
+        },
+        {
+          "month": "2026-10",
+          "rating": 1630.79
+        },
+        {
+          "month": "2026-11",
+          "rating": 1633.33
+        },
+        {
+          "month": "2026-12",
+          "rating": 1618.15
+        }
+      ],
+      "firstRated": "2025-05-20",
+      "lastRated": "2026-12-01",
+      "peakDate": "2026-08-25"
+    },
+    {
+      "name": "Itch Isak",
+      "id": "itch-isak",
+      "aliases": [],
+      "active": true,
+      "division": "Tuesday 6-a-side",
+      "elo": 1603.44,
+      "peak": 1660.09,
+      "matches": 33,
+      "history": [
+        {
+          "month": "2026-03",
+          "rating": 1498.47
+        },
+        {
+          "month": "2026-04",
+          "rating": 1506.17
+        },
+        {
+          "month": "2026-05",
+          "rating": 1540.01
+        },
+        {
+          "month": "2026-06",
+          "rating": 1550.87
+        },
+        {
+          "month": "2026-07",
+          "rating": 1558.87
+        },
+        {
+          "month": "2026-08",
+          "rating": 1589.34
+        },
+        {
+          "month": "2026-09",
+          "rating": 1653.56
+        },
+        {
+          "month": "2026-10",
+          "rating": 1615.73
+        },
+        {
+          "month": "2026-11",
+          "rating": 1602.27
+        },
+        {
+          "month": "2026-12",
+          "rating": 1603.44
+        }
+      ],
+      "firstRated": "2026-03-10",
+      "lastRated": "2026-12-08",
+      "peakDate": "2026-10-13"
+    },
+    {
+      "name": "Mondo Athletic",
+      "id": "mondo-athletic",
+      "aliases": [],
+      "active": false,
+      "division": "Tuesday 6-a-side",
+      "elo": 1596.56,
+      "peak": 1653.17,
+      "matches": 64,
+      "history": [
+        {
+          "month": "2024-08",
+          "rating": 1529.17
+        },
+        {
+          "month": "2024-09",
+          "rating": 1572.15
+        },
+        {
+          "month": "2024-10",
+          "rating": 1532.11
+        },
+        {
+          "month": "2024-11",
+          "rating": 1550.56
+        },
+        {
+          "month": "2024-12",
+          "rating": 1552.15
+        },
+        {
+          "month": "2025-01",
+          "rating": 1545.34
+        },
+        {
+          "month": "2025-02",
+          "rating": 1564.71
+        },
+        {
+          "month": "2025-03",
+          "rating": 1577.22
+        },
+        {
+          "month": "2025-04",
+          "rating": 1563.96
+        },
+        {
+          "month": "2025-05",
+          "rating": 1590.3
+        },
+        {
+          "month": "2025-06",
+          "rating": 1609.48
+        },
+        {
+          "month": "2025-07",
+          "rating": 1569.1
+        },
+        {
+          "month": "2025-08",
+          "rating": 1585.05
+        },
+        {
+          "month": "2025-09",
+          "rating": 1581.28
+        },
+        {
+          "month": "2025-10",
+          "rating": 1634.17
+        },
+        {
+          "month": "2025-11",
+          "rating": 1643.44
+        },
+        {
+          "month": "2025-12",
+          "rating": 1653.17
+        },
+        {
+          "month": "2026-01",
+          "rating": 1629.8
+        },
+        {
+          "month": "2026-02",
+          "rating": 1596.56
+        }
+      ],
+      "firstRated": "2024-08-06",
+      "lastRated": "2026-02-24",
+      "peakDate": "2025-12-09"
+    },
+    {
+      "name": "Classic XI",
+      "id": "classic-xi",
+      "aliases": [],
+      "active": false,
+      "division": "Tuesday 6-a-side",
+      "elo": 1540.25,
+      "peak": 1540.25,
+      "matches": 32,
+      "history": [
+        {
+          "month": "2024-08",
+          "rating": 1488.25
+        },
+        {
+          "month": "2024-09",
+          "rating": 1460.61
+        },
+        {
+          "month": "2024-10",
+          "rating": 1461.03
+        },
+        {
+          "month": "2024-11",
+          "rating": 1503.63
+        },
+        {
+          "month": "2024-12",
+          "rating": 1515.13
+        },
+        {
+          "month": "2025-01",
+          "rating": 1488.76
+        },
+        {
+          "month": "2025-02",
+          "rating": 1510.92
+        },
+        {
+          "month": "2025-03",
+          "rating": 1497.76
+        },
+        {
+          "month": "2025-04",
+          "rating": 1517.45
+        },
+        {
+          "month": "2025-05",
+          "rating": 1540.25
+        }
+      ],
+      "firstRated": "2024-08-13",
+      "lastRated": "2025-05-13",
+      "peakDate": "2025-05-13"
+    },
+    {
+      "name": "Average Joes",
+      "id": "average-joes",
+      "aliases": [],
+      "active": true,
+      "division": "Tuesday 6-a-side",
+      "elo": 1538.47,
+      "peak": 1700.99,
+      "matches": 95,
+      "history": [
+        {
+          "month": "2024-08",
+          "rating": 1512.42
+        },
+        {
+          "month": "2024-09",
+          "rating": 1511.15
+        },
+        {
+          "month": "2024-10",
+          "rating": 1538.24
+        },
+        {
+          "month": "2024-11",
+          "rating": 1526.39
+        },
+        {
+          "month": "2024-12",
+          "rating": 1561.75
+        },
+        {
+          "month": "2025-01",
+          "rating": 1569.04
+        },
+        {
+          "month": "2025-02",
+          "rating": 1582.06
+        },
+        {
+          "month": "2025-03",
+          "rating": 1612.94
+        },
+        {
+          "month": "2025-04",
+          "rating": 1645.23
+        },
+        {
+          "month": "2025-05",
+          "rating": 1672.69
+        },
+        {
+          "month": "2025-06",
+          "rating": 1697.96
+        },
+        {
+          "month": "2025-07",
+          "rating": 1673.2
+        },
+        {
+          "month": "2025-08",
+          "rating": 1664.37
+        },
+        {
+          "month": "2025-09",
+          "rating": 1670.68
+        },
+        {
+          "month": "2025-10",
+          "rating": 1607.27
+        },
+        {
+          "month": "2025-11",
+          "rating": 1617.95
+        },
+        {
+          "month": "2025-12",
+          "rating": 1640.69
+        },
+        {
+          "month": "2026-01",
+          "rating": 1647.95
+        },
+        {
+          "month": "2026-02",
+          "rating": 1652.63
+        },
+        {
+          "month": "2026-03",
+          "rating": 1678.89
+        },
+        {
+          "month": "2026-04",
+          "rating": 1687.95
+        },
+        {
+          "month": "2026-05",
+          "rating": 1677.55
+        },
+        {
+          "month": "2026-06",
+          "rating": 1681.62
+        },
+        {
+          "month": "2026-07",
+          "rating": 1660.27
+        },
+        {
+          "month": "2026-08",
+          "rating": 1608.9
+        },
+        {
+          "month": "2026-09",
+          "rating": 1619.35
+        },
+        {
+          "month": "2026-10",
+          "rating": 1586.61
+        },
+        {
+          "month": "2026-11",
+          "rating": 1548.1
+        },
+        {
+          "month": "2026-12",
+          "rating": 1538.47
+        }
+      ],
+      "firstRated": "2024-08-06",
+      "lastRated": "2026-12-01",
+      "peakDate": "2026-04-14"
+    },
+    {
+      "name": "Don't Cry For Me Di Maria",
+      "id": "dont-cry-for-me-di-maria",
+      "aliases": [],
+      "active": false,
+      "division": "Tuesday 6-a-side",
+      "elo": 1529.39,
+      "peak": 1586.92,
+      "matches": 96,
+      "history": [
+        {
+          "month": "2024-08",
+          "rating": 1513.79
+        },
+        {
+          "month": "2024-09",
+          "rating": 1523.58
+        },
+        {
+          "month": "2024-10",
+          "rating": 1570.78
+        },
+        {
+          "month": "2024-11",
+          "rating": 1534.34
+        },
+        {
+          "month": "2024-12",
+          "rating": 1518.43
+        },
+        {
+          "month": "2025-01",
+          "rating": 1565.53
+        },
+        {
+          "month": "2025-02",
+          "rating": 1554.91
+        },
+        {
+          "month": "2025-03",
+          "rating": 1526.74
+        },
+        {
+          "month": "2025-04",
+          "rating": 1508.2
+        },
+        {
+          "month": "2025-05",
+          "rating": 1496.52
+        },
+        {
+          "month": "2025-06",
+          "rating": 1492
+        },
+        {
+          "month": "2025-07",
+          "rating": 1486.39
+        },
+        {
+          "month": "2025-08",
+          "rating": 1531.47
+        },
+        {
+          "month": "2025-09",
+          "rating": 1584.69
+        },
+        {
+          "month": "2025-10",
+          "rating": 1566.21
+        },
+        {
+          "month": "2025-11",
+          "rating": 1550.83
+        },
+        {
+          "month": "2025-12",
+          "rating": 1555.46
+        },
+        {
+          "month": "2026-01",
+          "rating": 1537.49
+        },
+        {
+          "month": "2026-02",
+          "rating": 1555.43
+        },
+        {
+          "month": "2026-03",
+          "rating": 1493.19
+        },
+        {
+          "month": "2026-04",
+          "rating": 1512.71
+        },
+        {
+          "month": "2026-05",
+          "rating": 1513.79
+        },
+        {
+          "month": "2026-06",
+          "rating": 1505.9
+        },
+        {
+          "month": "2026-07",
+          "rating": 1523.58
+        },
+        {
+          "month": "2026-08",
+          "rating": 1500.16
+        },
+        {
+          "month": "2026-09",
+          "rating": 1490.99
+        },
+        {
+          "month": "2026-10",
+          "rating": 1494.09
+        },
+        {
+          "month": "2026-11",
+          "rating": 1516.03
+        },
+        {
+          "month": "2026-12",
+          "rating": 1529.39
+        }
+      ],
+      "firstRated": "2024-08-06",
+      "lastRated": "2026-12-01",
+      "peakDate": "2024-11-05"
+    },
+    {
+      "name": "Red Setter AFC",
+      "id": "red-setter-afc",
+      "aliases": [],
+      "active": true,
+      "division": "Tuesday 6-a-side",
+      "elo": 1488.12,
+      "peak": 1500,
+      "matches": 1,
+      "history": [
+        {
+          "month": "2026-12",
+          "rating": 1488.12
+        }
+      ],
+      "firstRated": "2026-12-08",
+      "lastRated": "2026-12-08"
+    },
+    {
+      "name": "Rodallega Bombs",
+      "id": "rodallega-bombs",
+      "aliases": [],
+      "active": false,
+      "division": "Tuesday 6-a-side",
+      "elo": 1485.41,
+      "peak": 1531.85,
+      "matches": 16,
+      "history": [
+        {
+          "month": "2025-01",
+          "rating": 1501.01
+        },
+        {
+          "month": "2025-02",
+          "rating": 1501.86
+        },
+        {
+          "month": "2025-03",
+          "rating": 1531.85
+        },
+        {
+          "month": "2025-04",
+          "rating": 1495.13
+        },
+        {
+          "month": "2025-05",
+          "rating": 1485.41
+        }
+      ],
+      "firstRated": "2025-01-07",
+      "lastRated": "2025-05-06",
+      "peakDate": "2025-03-25"
+    },
+    {
+      "name": "Swansealona",
+      "id": "swansealona",
+      "aliases": [],
+      "active": true,
+      "division": "Tuesday 6-a-side",
+      "elo": 1479.23,
+      "peak": 1500,
+      "matches": 1,
+      "history": [
+        {
+          "month": "2026-12",
+          "rating": 1479.23
+        }
+      ],
+      "firstRated": "2026-12-08",
+      "lastRated": "2026-12-08"
+    },
+    {
+      "name": "Cranbourne FC",
+      "id": "cranbourne-fc",
+      "aliases": [],
+      "active": false,
+      "division": "Tuesday 6-a-side",
+      "elo": 1461.89,
+      "peak": 1500,
+      "matches": 16,
+      "history": [
+        {
+          "month": "2024-08",
+          "rating": 1454.87
+        },
+        {
+          "month": "2024-09",
+          "rating": 1445.11
+        },
+        {
+          "month": "2024-10",
+          "rating": 1441.89
+        },
+        {
+          "month": "2024-11",
+          "rating": 1427.43
+        },
+        {
+          "month": "2024-12",
+          "rating": 1461.89
+        }
+      ],
+      "firstRated": "2024-08-06",
+      "lastRated": "2024-12-10"
+    },
+    {
+      "name": "Raleigh Classic VI",
+      "id": "raleigh-classic-vi",
+      "aliases": [],
+      "active": true,
+      "division": "Tuesday 6-a-side",
+      "elo": 1454.25,
+      "peak": 1530.23,
+      "matches": 65,
+      "history": [
+        {
+          "month": "2025-05",
+          "rating": 1471.35
+        },
+        {
+          "month": "2025-06",
+          "rating": 1429.55
+        },
+        {
+          "month": "2025-07",
+          "rating": 1467.11
+        },
+        {
+          "month": "2025-08",
+          "rating": 1498.42
+        },
+        {
+          "month": "2025-09",
+          "rating": 1484.06
+        },
+        {
+          "month": "2025-10",
+          "rating": 1462.58
+        },
+        {
+          "month": "2025-11",
+          "rating": 1488.83
+        },
+        {
+          "month": "2025-12",
+          "rating": 1502.67
+        },
+        {
+          "month": "2026-01",
+          "rating": 1530.23
+        },
+        {
+          "month": "2026-02",
+          "rating": 1503.55
+        },
+        {
+          "month": "2026-03",
+          "rating": 1526.6
+        },
+        {
+          "month": "2026-04",
+          "rating": 1466.88
+        },
+        {
+          "month": "2026-05",
+          "rating": 1464.42
+        },
+        {
+          "month": "2026-06",
+          "rating": 1438.19
+        },
+        {
+          "month": "2026-07",
+          "rating": 1454.6
+        },
+        {
+          "month": "2026-08",
+          "rating": 1452.46
+        },
+        {
+          "month": "2026-09",
+          "rating": 1438.09
+        },
+        {
+          "month": "2026-10",
+          "rating": 1459.73
+        },
+        {
+          "month": "2026-11",
+          "rating": 1458.06
+        },
+        {
+          "month": "2026-12",
+          "rating": 1454.25
+        }
+      ],
+      "firstRated": "2025-05-20",
+      "lastRated": "2026-12-08",
+      "peakDate": "2026-01-27"
+    },
+    {
+      "name": "Focaccia Frenzy",
+      "id": "focaccia-frenzy",
+      "aliases": [],
+      "active": true,
+      "division": "Tuesday 6-a-side",
+      "elo": 1440.51,
+      "peak": 1500,
+      "matches": 33,
+      "history": [
+        {
+          "month": "2026-03",
+          "rating": 1434.57
+        },
+        {
+          "month": "2026-04",
+          "rating": 1442.03
+        },
+        {
+          "month": "2026-05",
+          "rating": 1423.93
+        },
+        {
+          "month": "2026-06",
+          "rating": 1464.75
+        },
+        {
+          "month": "2026-07",
+          "rating": 1441.75
+        },
+        {
+          "month": "2026-08",
+          "rating": 1461.96
+        },
+        {
+          "month": "2026-09",
+          "rating": 1417.19
+        },
+        {
+          "month": "2026-10",
+          "rating": 1417.64
+        },
+        {
+          "month": "2026-11",
+          "rating": 1422.3
+        },
+        {
+          "month": "2026-12",
+          "rating": 1440.51
+        }
+      ],
+      "firstRated": "2026-03-03",
+      "lastRated": "2026-12-08"
+    },
+    {
+      "name": "JHC",
+      "id": "jhc",
+      "aliases": [],
+      "active": true,
+      "division": "Tuesday 6-a-side",
+      "elo": 1413.88,
+      "peak": 1516,
+      "matches": 97,
+      "history": [
+        {
+          "month": "2024-08",
+          "rating": 1483.33
+        },
+        {
+          "month": "2024-09",
+          "rating": 1440.31
+        },
+        {
+          "month": "2024-10",
+          "rating": 1421.02
+        },
+        {
+          "month": "2024-11",
+          "rating": 1395.39
+        },
+        {
+          "month": "2024-12",
+          "rating": 1410.95
+        },
+        {
+          "month": "2025-01",
+          "rating": 1410.82
+        },
+        {
+          "month": "2025-02",
+          "rating": 1440.89
+        },
+        {
+          "month": "2025-03",
+          "rating": 1435.7
+        },
+        {
+          "month": "2025-04",
+          "rating": 1396.84
+        },
+        {
+          "month": "2025-05",
+          "rating": 1381.37
+        },
+        {
+          "month": "2025-06",
+          "rating": 1418.47
+        },
+        {
+          "month": "2025-07",
+          "rating": 1433.67
+        },
+        {
+          "month": "2025-08",
+          "rating": 1425.53
+        },
+        {
+          "month": "2025-09",
+          "rating": 1467.92
+        },
+        {
+          "month": "2025-10",
+          "rating": 1462.48
+        },
+        {
+          "month": "2025-11",
+          "rating": 1422.5
+        },
+        {
+          "month": "2025-12",
+          "rating": 1406.91
+        },
+        {
+          "month": "2026-01",
+          "rating": 1426.03
+        },
+        {
+          "month": "2026-02",
+          "rating": 1433.97
+        },
+        {
+          "month": "2026-03",
+          "rating": 1478.11
+        },
+        {
+          "month": "2026-04",
+          "rating": 1436.66
+        },
+        {
+          "month": "2026-05",
+          "rating": 1432.47
+        },
+        {
+          "month": "2026-06",
+          "rating": 1401.39
+        },
+        {
+          "month": "2026-07",
+          "rating": 1345.06
+        },
+        {
+          "month": "2026-08",
+          "rating": 1341.63
+        },
+        {
+          "month": "2026-09",
+          "rating": 1355.88
+        },
+        {
+          "month": "2026-10",
+          "rating": 1360.33
+        },
+        {
+          "month": "2026-11",
+          "rating": 1393.11
+        },
+        {
+          "month": "2026-12",
+          "rating": 1413.88
+        }
+      ],
+      "firstRated": "2024-08-06",
+      "lastRated": "2026-12-08",
+      "peakDate": "2024-08-06"
+    },
+    {
+      "name": "FOC FC",
+      "id": "foc-fc",
+      "aliases": [],
+      "active": false,
+      "division": "Tuesday 6-a-side",
+      "elo": 1371.9,
+      "peak": 1563.79,
+      "matches": 64,
+      "history": [
+        {
+          "month": "2024-08",
+          "rating": 1502.14
+        },
+        {
+          "month": "2024-09",
+          "rating": 1546.62
+        },
+        {
+          "month": "2024-10",
+          "rating": 1553.59
+        },
+        {
+          "month": "2024-11",
+          "rating": 1526.88
+        },
+        {
+          "month": "2024-12",
+          "rating": 1511.79
+        },
+        {
+          "month": "2025-01",
+          "rating": 1481.84
+        },
+        {
+          "month": "2025-02",
+          "rating": 1500.52
+        },
+        {
+          "month": "2025-03",
+          "rating": 1500.31
+        },
+        {
+          "month": "2025-04",
+          "rating": 1529.47
+        },
+        {
+          "month": "2025-05",
+          "rating": 1484.4
+        },
+        {
+          "month": "2025-06",
+          "rating": 1510.49
+        },
+        {
+          "month": "2025-07",
+          "rating": 1485.49
+        },
+        {
+          "month": "2025-08",
+          "rating": 1462.83
+        },
+        {
+          "month": "2025-09",
+          "rating": 1434.66
+        },
+        {
+          "month": "2025-10",
+          "rating": 1448.78
+        },
+        {
+          "month": "2025-11",
+          "rating": 1413.2
+        },
+        {
+          "month": "2025-12",
+          "rating": 1390.72
+        },
+        {
+          "month": "2026-01",
+          "rating": 1351.51
+        },
+        {
+          "month": "2026-02",
+          "rating": 1371.9
+        }
+      ],
+      "firstRated": "2024-08-06",
+      "lastRated": "2026-02-24",
+      "peakDate": "2024-10-01"
+    },
+    {
+      "name": "Earlsfield Haaland",
+      "id": "earlsfield-haaland",
+      "aliases": [],
+      "active": false,
+      "division": "Tuesday 6-a-side",
+      "elo": 1353.85,
+      "peak": 1551.06,
+      "matches": 48,
+      "history": [
+        {
+          "month": "2024-08",
+          "rating": 1470.16
+        },
+        {
+          "month": "2024-09",
+          "rating": 1488.8
+        },
+        {
+          "month": "2024-10",
+          "rating": 1459.1
+        },
+        {
+          "month": "2024-11",
+          "rating": 1470.13
+        },
+        {
+          "month": "2024-12",
+          "rating": 1455.18
+        },
+        {
+          "month": "2025-01",
+          "rating": 1499.73
+        },
+        {
+          "month": "2025-02",
+          "rating": 1502.96
+        },
+        {
+          "month": "2025-03",
+          "rating": 1518.27
+        },
+        {
+          "month": "2025-04",
+          "rating": 1523.44
+        },
+        {
+          "month": "2025-05",
+          "rating": 1497.17
+        },
+        {
+          "month": "2025-06",
+          "rating": 1461.32
+        },
+        {
+          "month": "2025-07",
+          "rating": 1421.29
+        },
+        {
+          "month": "2025-08",
+          "rating": 1399.28
+        },
+        {
+          "month": "2025-09",
+          "rating": 1353.85
+        }
+      ],
+      "firstRated": "2024-08-06",
+      "lastRated": "2025-09-23",
+      "peakDate": "2025-04-08"
+    },
+    {
+      "name": "Wet Ass Pukki",
+      "id": "wet-ass-pukki",
+      "aliases": [],
+      "active": true,
+      "division": "Tuesday 6-a-side",
+      "elo": 1286.62,
+      "peak": 1500,
+      "matches": 96,
+      "history": [
+        {
+          "month": "2024-08",
+          "rating": 1455.66
+        },
+        {
+          "month": "2024-09",
+          "rating": 1444.69
+        },
+        {
+          "month": "2024-10",
+          "rating": 1423.18
+        },
+        {
+          "month": "2024-11",
+          "rating": 1470.91
+        },
+        {
+          "month": "2024-12",
+          "rating": 1439.9
+        },
+        {
+          "month": "2025-01",
+          "rating": 1409.37
+        },
+        {
+          "month": "2025-02",
+          "rating": 1405.64
+        },
+        {
+          "month": "2025-03",
+          "rating": 1354.02
+        },
+        {
+          "month": "2025-04",
+          "rating": 1361.44
+        },
+        {
+          "month": "2025-05",
+          "rating": 1345.13
+        },
+        {
+          "month": "2025-06",
+          "rating": 1338.63
+        },
+        {
+          "month": "2025-07",
+          "rating": 1354.25
+        },
+        {
+          "month": "2025-08",
+          "rating": 1347.7
+        },
+        {
+          "month": "2025-09",
+          "rating": 1361.26
+        },
+        {
+          "month": "2025-10",
+          "rating": 1405.12
+        },
+        {
+          "month": "2025-11",
+          "rating": 1405.75
+        },
+        {
+          "month": "2025-12",
+          "rating": 1413.16
+        },
+        {
+          "month": "2026-01",
+          "rating": 1349.64
+        },
+        {
+          "month": "2026-02",
+          "rating": 1346.94
+        },
+        {
+          "month": "2026-03",
+          "rating": 1323.4
+        },
+        {
+          "month": "2026-04",
+          "rating": 1312.68
+        },
+        {
+          "month": "2026-05",
+          "rating": 1299.26
+        },
+        {
+          "month": "2026-06",
+          "rating": 1273.51
+        },
+        {
+          "month": "2026-07",
+          "rating": 1306.19
+        },
+        {
+          "month": "2026-08",
+          "rating": 1311.71
+        },
+        {
+          "month": "2026-09",
+          "rating": 1331.73
+        },
+        {
+          "month": "2026-10",
+          "rating": 1311.44
+        },
+        {
+          "month": "2026-11",
+          "rating": 1296.17
+        },
+        {
+          "month": "2026-12",
+          "rating": 1286.62
+        }
+      ],
+      "firstRated": "2024-08-06",
+      "lastRated": "2026-12-08"
+    },
+    {
+      "name": "Daves Dreamers FC",
+      "id": "daves-dreamers-fc",
+      "aliases": [],
+      "active": false,
+      "division": "Tuesday 6-a-side",
+      "elo": 1244.52,
+      "peak": 1515.26,
+      "matches": 96,
+      "history": [
+        {
+          "month": "2024-08",
+          "rating": 1498.64
+        },
+        {
+          "month": "2024-09",
+          "rating": 1483.52
+        },
+        {
+          "month": "2024-10",
+          "rating": 1446.99
+        },
+        {
+          "month": "2024-11",
+          "rating": 1385.72
+        },
+        {
+          "month": "2024-12",
+          "rating": 1370.17
+        },
+        {
+          "month": "2025-01",
+          "rating": 1343.12
+        },
+        {
+          "month": "2025-02",
+          "rating": 1314.97
+        },
+        {
+          "month": "2025-03",
+          "rating": 1314.11
+        },
+        {
+          "month": "2025-04",
+          "rating": 1281.73
+        },
+        {
+          "month": "2025-05",
+          "rating": 1309.29
+        },
+        {
+          "month": "2025-06",
+          "rating": 1304.52
+        },
+        {
+          "month": "2025-07",
+          "rating": 1297.55
+        },
+        {
+          "month": "2025-08",
+          "rating": 1277.48
+        },
+        {
+          "month": "2025-09",
+          "rating": 1276.93
+        },
+        {
+          "month": "2025-10",
+          "rating": 1257.04
+        },
+        {
+          "month": "2025-11",
+          "rating": 1242.35
+        },
+        {
+          "month": "2025-12",
+          "rating": 1234.99
+        },
+        {
+          "month": "2026-01",
+          "rating": 1284.38
+        },
+        {
+          "month": "2026-02",
+          "rating": 1273.48
+        },
+        {
+          "month": "2026-03",
+          "rating": 1286.98
+        },
+        {
+          "month": "2026-04",
+          "rating": 1324.87
+        },
+        {
+          "month": "2026-05",
+          "rating": 1301.39
+        },
+        {
+          "month": "2026-06",
+          "rating": 1317.34
+        },
+        {
+          "month": "2026-07",
+          "rating": 1312.18
+        },
+        {
+          "month": "2026-08",
+          "rating": 1286.65
+        },
+        {
+          "month": "2026-09",
+          "rating": 1301.58
+        },
+        {
+          "month": "2026-10",
+          "rating": 1295.74
+        },
+        {
+          "month": "2026-11",
+          "rating": 1253.3
+        },
+        {
+          "month": "2026-12",
+          "rating": 1244.52
+        }
+      ],
+      "firstRated": "2024-08-13",
+      "lastRated": "2026-12-01",
+      "peakDate": "2024-08-13"
+    }
+  ]
+}

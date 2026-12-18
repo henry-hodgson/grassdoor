@@ -3,8 +3,15 @@ const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString('en-GB');
 const date=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
-const marlborough=Boolean($('rankRows'))&&new URLSearchParams(location.search).get('league')==='marlborough';
-const leagueQuery=marlborough?'league=marlborough&':'';
+const leagues={
+ oval:{name:'Oval Wednesday',version:'oval21',coverage:'The archive starts with five Premier League games in December 2020 and covers both divisions from 2021.'},
+ marlborough:{name:'Marlborough Sports Garden Monday',version:'msg1',coverage:'Includes the former Monday early league through October 2026. Teams are listed by their last division.'},
+ clapham:{name:'Clapham Junction Tuesday',version:'cj1',coverage:'Includes five results from the new season. Spring 2026 has 95 recorded games. Earlier seasons before August 2024 are excluded because their records are incomplete.'}
+};
+const requested=$('rankRows')&&new URLSearchParams(location.search).get('league');
+const leagueId=Object.hasOwn(leagues,requested)?requested:'oval';
+const config=leagues[leagueId];
+const leagueQuery=leagueId==='oval'?'':'league='+leagueId+'&';
 const profileLink=(id,key)=>'rankings.html?'+leagueQuery+'team='+encodeURIComponent(id)+(key==='peak'?'&mode=peak':'')+'#teamProfile';
 const sort=(list,key)=>[...list].sort((a,b)=>b[key]-a[key]||a.name.localeCompare(b.name));
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -33,14 +40,17 @@ function chart(history){
 function home(d){const h=$('homeRankings');if(!h)return;h.replaceChildren();sort(d.teams.filter(t=>t.active),'elo').slice(0,3).forEach((t,i)=>{const a=node('a',undefined,'card');a.href=profileLink(t.id);a.append(node('p','#'+(i+1)+' · '+t.division,'eyebrow'),node('h3',t.name),node('strong',fmt(t.elo)),node('span','Current Elo','muted'));h.append(a);});$('homeRankCoverage').textContent=date(d.from)+' – '+date(d.through)+' · '+fmt(d.ratedMatches)+' rated matches · Partial coverage in 2020.';}
 function page(d){
  if(!$('rankRows'))return;
- const league=marlborough?'Marlborough Sports Garden Monday':'Oval Wednesday';
+ const league=config.name;
  document.title=league+' team rankings | Grassfloor';
  $('leagueName').textContent=league;
  $('tableLeague').textContent=league;
- $(marlborough?'marlboroughLink':'ovalLink').setAttribute('aria-current','page');
- $('ovalSource').hidden=marlborough;
- $('marlboroughSource').hidden=!marlborough;
- if(marlborough){
+ $(leagueId+'Link').setAttribute('aria-current','page');
+ for(const id of Object.keys(leagues))$(id+'Source').hidden=id!==leagueId;
+ if(leagueId==='clapham'){
+  $('divisionFilter').closest('label').hidden=true;
+  $('teamSearch').closest('label').style.gridColumn='1 / -1';
+ }
+ if(leagueId==='marlborough'){
   $('divisionFilter').replaceChildren(new Option('All divisions',''),new Option('Premier League','Premier League'),new Option('Early league (ended)','Early league'));
  }
  $('divisionFilter').value='';
@@ -48,12 +58,12 @@ function page(d){
  $('includeInactive').checked=false;
  const active=d.teams.filter(t=>t.active);
  $('rankStats').replaceChildren(metric('Active teams',String(active.length),'card rank-stat'),metric('Rated matches',fmt(d.ratedMatches),'card rank-stat'),metric('Recorded seasons',String(d.seasons),'card rank-stat'));
- $('rankCoverage').textContent=date(d.from)+' – '+date(d.through)+'. '+d.teams.length+' teams. '+(marlborough?'Includes the former Monday early league through October 2026. Teams are listed by their last division.':'The archive starts with five Premier League games in December 2020 and covers both divisions from 2021.')+' Ratings are independent estimates.';
+ $('rankCoverage').textContent=date(d.from)+' – '+date(d.through)+'. '+d.teams.length+' teams. '+config.coverage+' Ratings are independent estimates.';
  const params=new URLSearchParams(location.search);
  let key='elo',selected=params.get('team');if(!d.teams.some(t=>t.id===selected))selected=null;
  function showProfile(){
   const t=d.teams.find(t=>t.id===selected);if(!t)return;
-  const card=node('div',undefined,'card'),heading=node('h2',t.name);heading.id='profileTitle';card.append(node('p',t.active?t.division:'Left the league · Last division · '+t.division,'eyebrow'),heading);
+  const card=node('div',undefined,'card'),heading=node('h2',t.name);heading.id='profileTitle';card.append(node('p',t.active?t.division:'Left the league · '+t.division,'eyebrow'),heading);
   if(t.aliases?.length)card.append(node('p','Formerly '+t.aliases.join(', '),'muted'));
   const m=node('div',undefined,'rank-profile-metrics');m.append(metric('Current rank',''+(t.active?'#'+rank(active,'elo',t.id):'—')),metric('Last Elo',fmt(t.elo)),metric('Recorded peak',fmt(t.peak)),metric('Peak rank','#'+rank(d.teams,'peak',t.id)),metric('Rated games',String(t.matches)),metric('Change from 1500',(t.elo>=1500?'+':'')+fmt(t.elo-1500)));card.append(m,node('p',t.peakDate?'Peak reached on '+date(t.peakDate):'Peak at entry on '+date(t.firstRated),'muted'),node('p','Last rated: '+date(t.lastRated)+(t.matches<10?' · Provisional':''),'muted'),node('h3','Rating history'),node('p','Last rated match in each recorded month; not the monthly peak.','muted'),chart(t.history));
   const details=node('details',undefined,'rank-history');details.append(node('summary','View monthly ratings'));const table=node('table',undefined,'rank-table');const body=node('tbody');t.history.forEach(p=>{const tr=node('tr');const th=node('th',p.month);th.scope='row';tr.append(th,node('td',fmt(p.rating)));body.append(tr);});table.append(body);details.append(table);card.append(details,node('p','Ratings carry across seasons and divisions.','muted'));$('teamProfile').replaceChildren(card);
@@ -78,8 +88,12 @@ function page(d){
  function setMode(next){
   key=next;
   const peak=key==='peak';
-  $('ovalLink').href='rankings.html'+(peak?'?mode=peak':'');
-  $('marlboroughLink').href='rankings.html?league=marlborough'+(peak?'&mode=peak':'');
+  for(const id of Object.keys(leagues)){
+   const query=new URLSearchParams();
+   if(id!=='oval')query.set('league',id);
+   if(peak)query.set('mode','peak');
+   $(id+'Link').href='rankings.html'+(query.toString()?'?'+query:'');
+  }
   $('currentTab').setAttribute('aria-pressed',String(!peak));
   $('peakTab').setAttribute('aria-pressed',String(peak));
   $('includeInactive').closest('label').style.display=peak?'none':'';
@@ -108,5 +122,5 @@ function page(d){
  setMode(params.get('mode')==='peak'||formerSelected?'peak':'elo');
  showProfile();
 }
-async function main(){try{const response=await fetch(marlborough?'data/marlborough-ratings.json?v=msg1':'data/oval-ratings.json?v=oval21');if(!response.ok)throw Error('Snapshot not available');const d=await response.json();if(!valid(d))throw Error('Invalid snapshot');home(d);page(d);}catch(e){console.error(e);if($('rankRows')){$('rankRows').replaceChildren();const tr=node('tr'),td=node('td','Rankings are temporarily unavailable. Please reload or try again later.');td.colSpan=4;tr.append(td);$('rankRows').append(tr);}if($('homeRankCoverage'))$('homeRankCoverage').textContent='Ranking snapshot unavailable; please try again later.';}}
+async function main(){try{const response=await fetch('data/'+leagueId+'-ratings.json?v='+config.version);if(!response.ok)throw Error('Snapshot not available');const d=await response.json();if(!valid(d))throw Error('Invalid snapshot');home(d);page(d);}catch(e){console.error(e);if($('rankRows')){$('rankRows').replaceChildren();const tr=node('tr'),td=node('td','Rankings are temporarily unavailable. Please reload or try again later.');td.colSpan=4;tr.append(td);$('rankRows').append(tr);}if($('homeRankCoverage'))$('homeRankCoverage').textContent='Ranking snapshot unavailable; please try again later.';}}
 main();
