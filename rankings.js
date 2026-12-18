@@ -4,6 +4,7 @@ const fmt=n=>Math.round(n).toLocaleString('en-GB');
 const date=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
 const leagues={
+ elephant:{name:'Elephant & Castle Thursday',version:'ec1',coverage:'This seven-a-side league has ended. The archive includes partial seasons. Last Elo uses each team’s final recorded match.'},
  oval:{name:'Oval Wednesday',version:'oval21',coverage:'The archive starts with five Premier League games in December 2020 and covers both divisions from 2021.'},
  marlborough:{name:'Marlborough Sports Garden Monday',version:'msg1',coverage:'Includes the former Monday early league through October 2026. Teams are listed by their last division.'},
  clapham:{name:'Clapham Junction Tuesday',version:'cj1',coverage:'Includes five results from the new season. Spring 2026 has 95 recorded games. Earlier seasons before August 2024 are excluded because their records are incomplete.'}
@@ -12,7 +13,7 @@ const requested=$('rankRows')&&new URLSearchParams(location.search).get('league'
 const leagueId=Object.hasOwn(leagues,requested)?requested:'oval';
 const config=leagues[leagueId];
 const leagueQuery=leagueId==='oval'?'':'league='+leagueId+'&';
-const profileLink=(id,key)=>'rankings.html?'+leagueQuery+'team='+encodeURIComponent(id)+(key==='peak'?'&mode=peak':'')+'#teamProfile';
+const profileLink=(id,key)=>'rankings.html?'+leagueQuery+'team='+encodeURIComponent(id)+(key==='peak'?'&mode=peak':leagueId==='elephant'?'&mode=last':'')+'#teamProfile';
 const sort=(list,key)=>[...list].sort((a,b)=>b[key]-a[key]||a.name.localeCompare(b.name));
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function rank(list,key,id){const t=list.find(t=>t.id===id);return t?1+list.filter(x=>x[key]>t[key]).length:null;}
@@ -46,7 +47,7 @@ function page(d){
  $('tableLeague').textContent=league;
  $(leagueId+'Link').setAttribute('aria-current','page');
  for(const id of Object.keys(leagues))$(id+'Source').hidden=id!==leagueId;
- if(leagueId==='clapham'){
+ if(leagueId==='clapham'||d.archived){
   $('divisionFilter').closest('label').hidden=true;
   $('teamSearch').closest('label').style.gridColumn='1 / -1';
  }
@@ -57,22 +58,29 @@ function page(d){
  $('teamSearch').value='';
  $('includeInactive').checked=false;
  const active=d.teams.filter(t=>t.active);
- $('rankStats').replaceChildren(metric('Active teams',String(active.length),'card rank-stat'),metric('Rated matches',fmt(d.ratedMatches),'card rank-stat'),metric('Recorded seasons',String(d.seasons),'card rank-stat'));
+ if(d.archived)$('currentTab').textContent='Last Elo';
+ $('rankStats').replaceChildren(metric(d.archived?'Teams in archive':'Active teams',String(d.archived?d.teams.length:active.length),'card rank-stat'),metric('Rated matches',fmt(d.ratedMatches),'card rank-stat'),metric('Recorded seasons',String(d.seasons),'card rank-stat'));
  $('rankCoverage').textContent=date(d.from)+' – '+date(d.through)+'. '+d.teams.length+' teams. '+config.coverage+' Ratings are independent estimates.';
  const params=new URLSearchParams(location.search);
  let key='elo',selected=params.get('team');if(!d.teams.some(t=>t.id===selected))selected=null;
  function showProfile(){
   const t=d.teams.find(t=>t.id===selected);if(!t)return;
-  const card=node('div',undefined,'card'),heading=node('h2',t.name);heading.id='profileTitle';card.append(node('p',t.active?t.division:'Left the league · '+t.division,'eyebrow'),heading);
+  const card=node('div',undefined,'card'),heading=node('h2',t.name);heading.id='profileTitle';card.append(node('p',d.archived?'League ended · '+t.division:t.active?t.division:'Left the league · '+t.division,'eyebrow'),heading);
   if(t.aliases?.length)card.append(node('p','Formerly '+t.aliases.join(', '),'muted'));
-  const m=node('div',undefined,'rank-profile-metrics');m.append(metric('Current rank',''+(t.active?'#'+rank(active,'elo',t.id):'—')),metric('Last Elo',fmt(t.elo)),metric('Recorded peak',fmt(t.peak)),metric('Peak rank','#'+rank(d.teams,'peak',t.id)),metric('Rated games',String(t.matches)),metric('Change from 1500',(t.elo>=1500?'+':'')+fmt(t.elo-1500)));card.append(m,node('p',t.peakDate?'Peak reached on '+date(t.peakDate):'Peak at entry on '+date(t.firstRated),'muted'),node('p','Last rated: '+date(t.lastRated)+(t.matches<10?' · Provisional':''),'muted'),node('h3','Rating history'),node('p','Last rated match in each recorded month; not the monthly peak.','muted'),chart(t.history));
+  if((leagueId==='elephant'&&t.id==='west-jam-fc')||(leagueId==='oval'&&t.id==='afc-jest-wam')){
+   const link=node('a',d.archived?'AFC Jest Wam at Oval Wednesday →':'West Jam FC at Elephant & Castle Thursday →','text-link');
+   link.href=d.archived?'rankings.html?team=afc-jest-wam#teamProfile':'rankings.html?league=elephant&team=west-jam-fc&mode=peak#teamProfile';
+   card.append(link,node('p','Each league has its own Elo history.','muted'));
+   if(d.archived)card.append(node('p','The final five results from 25 July to 29 August 2024 were recorded as 8–0 losses. They may include walkovers and count towards Last Elo. Two games against vacant slots are excluded.','muted'));
+  }
+  const m=node('div',undefined,'rank-profile-metrics');m.append(metric(d.archived?'Last Elo rank':'Current rank',d.archived?'#'+rank(d.teams,'elo',t.id):''+(t.active?'#'+rank(active,'elo',t.id):'—')),metric('Last Elo',fmt(t.elo)),metric('Recorded peak',fmt(t.peak)),metric('Peak rank','#'+rank(d.teams,'peak',t.id)),metric('Rated games',String(t.matches)),metric('Change from 1500',(t.elo>=1500?'+':'')+fmt(t.elo-1500)));card.append(m,node('p',t.peakDate?'Peak reached on '+date(t.peakDate):'Peak at entry on '+date(t.firstRated),'muted'),node('p','Last rated: '+date(t.lastRated)+(t.matches<10?' · Provisional':''),'muted'),node('h3','Rating history'),node('p','Last rated match in each recorded month; not the monthly peak.','muted'),chart(t.history));
   const details=node('details',undefined,'rank-history');details.append(node('summary','View monthly ratings'));const table=node('table',undefined,'rank-table');const body=node('tbody');t.history.forEach(p=>{const tr=node('tr');const th=node('th',p.month);th.scope='row';tr.append(th,node('td',fmt(p.rating)));body.append(tr);});table.append(body);details.append(table);card.append(details,node('p','Ratings carry across seasons and divisions.','muted'));$('teamProfile').replaceChildren(card);
  }
  function render(){
-  const base=key==='peak'||$('includeInactive').checked?d.teams:active,all=sort(base,key),q=norm($('teamSearch').value.trim()),div=$('divisionFilter').value;
-  const filtered=all.filter(t=>(!div||t.division===div)&&norm([t.name,...(t.aliases||[])].join(' ')).includes(q));
+  const base=d.archived||key==='peak'||$('includeInactive').checked?d.teams:active,all=sort(base,key),q=norm($('teamSearch').value.trim()),div=$('divisionFilter').value;
+  const filtered=all.filter(t=>(!div||t.division===div)&&norm([t.name,...(t.aliases||[]),...(leagueId==='elephant'&&t.id==='west-jam-fc'?['AFC Jest Wam']:leagueId==='oval'&&t.id==='afc-jest-wam'?['West Jam FC']:[])].join(' ')).includes(q));
   $('rankRows').replaceChildren();$('rankCount').textContent=filtered.length+' of '+all.length+' teams';
-  filtered.forEach(t=>{const tr=node('tr');if(t.id===selected)tr.className='selected';const a=node('a',t.name,'rank-team');a.href=profileLink(t.id,key);a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();selected=t.id;history.replaceState(null,'',profileLink(t.id,key));showProfile();render();if(matchMedia('(max-width:880px)').matches)$('teamProfile').scrollIntoView({block:'start',behavior:'smooth'});});const td=node('td');td.append(a,node('span',(t.active?t.division:'Left the league · '+t.division)+(t.matches<10?' · Provisional':'')+(t.aliases?.length?' · Formerly '+t.aliases.join(', '):''),'rank-team-meta'));
+  filtered.forEach(t=>{const tr=node('tr');if(t.id===selected)tr.className='selected';const a=node('a',t.name,'rank-team');a.href=profileLink(t.id,key);a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();selected=t.id;history.replaceState(null,'',profileLink(t.id,key));showProfile();render();if(matchMedia('(max-width:880px)').matches)$('teamProfile').scrollIntoView({block:'start',behavior:'smooth'});});const td=node('td');td.append(a,node('span',(d.archived?'League ended · '+t.division:t.active?t.division:'Left the league · '+t.division)+(t.matches<10?' · Provisional':'')+(t.aliases?.length?' · Formerly '+t.aliases.join(', '):''),'rank-team-meta'));
    const score=node('td',fmt(t[key]),'rank-number');
    if(key==='peak'){
     const when=t.peakDate||t.firstRated;
@@ -96,11 +104,13 @@ function page(d){
   }
   $('currentTab').setAttribute('aria-pressed',String(!peak));
   $('peakTab').setAttribute('aria-pressed',String(peak));
-  $('includeInactive').closest('label').style.display=peak?'none':'';
-  $('rankingTitle').textContent=peak?'Highest recorded Elo':'Current Elo';
+  $('includeInactive').closest('label').style.display=d.archived||peak?'none':'';
+  $('rankingTitle').textContent=peak?'Highest recorded Elo':d.archived?'Last recorded Elo':'Current Elo';
   $('eloHeading').textContent=peak?'Peak Elo':'Elo';
   const former=d.teams.length-active.length;
-  $('rankDescription').textContent=peak
+  $('rankDescription').textContent=d.archived
+   ? (peak?'Each team’s highest Elo and the date it was first reached. All teams are included.':'Teams ranked by their last recorded Elo. Teams finished playing on different dates.')
+   : peak
    ? 'Each team’s highest Elo and the date they first reached it. Includes '+former+(former===1?' team that has':' teams that have')+' left the league.'
    : 'Active teams by default, ranked by latest rating. Filters retain overall rank within the selected team pool.';
   render();
@@ -108,6 +118,7 @@ function page(d){
  function changeMode(next){
   const url=new URL(location.href);
   if(next==='peak')url.searchParams.set('mode','peak');
+  else if(d.archived)url.searchParams.set('mode','last');
   else url.searchParams.delete('mode');
   history.replaceState(null,'',url);
   $('includeInactive').checked=false;
@@ -119,7 +130,7 @@ function page(d){
  $('divisionFilter').addEventListener('change',render);
  $('includeInactive').addEventListener('change',render);
  const formerSelected=selected&&!active.some(t=>t.id===selected);
- setMode(params.get('mode')==='peak'||formerSelected?'peak':'elo');
+ setMode(d.archived?(params.get('mode')==='last'?'elo':'peak'):(params.get('mode')==='peak'||formerSelected?'peak':'elo'));
  showProfile();
 }
 async function main(){try{const response=await fetch('data/'+leagueId+'-ratings.json?v='+config.version);if(!response.ok)throw Error('Snapshot not available');const d=await response.json();if(!valid(d))throw Error('Invalid snapshot');home(d);page(d);}catch(e){console.error(e);if($('rankRows')){$('rankRows').replaceChildren();const tr=node('tr'),td=node('td','Rankings are temporarily unavailable. Please reload or try again later.');td.colSpan=4;tr.append(td);$('rankRows').append(tr);}if($('homeRankCoverage'))$('homeRankCoverage').textContent='Ranking snapshot unavailable; please try again later.';}}

@@ -64,3 +64,20 @@ Of 269 unique scored fixtures, four involved advertised vacancies. Replay the re
 | 1532 | 2026-12-08 | 5 |
 
 Season labels can differ from calendar years. Check the weekday and month across year boundaries. Spring 2026 has 15 scored games each for Wet Ass Pukki and Average Joes. No additional score was inferred. Older season records are partial and excluded pending reconciliation. The 580-game snapshot includes 20 teams. Guance di Clapham reached 1736.38 on 27 October 2026. Whelans Wanderers led on 8 December at 1721.44.
+
+## Elephant & Castle Thursday archive
+
+The public snapshot in `data/elephant-ratings.json` covers 22 April 2021 to 17 October 2024. All 42 teams are archived. Last Elo ranks each team's final recorded rating, even when their last games were in different seasons. League ratings remain independent. The user identified West Jam FC (44810) and AFC Jest Wam (46397) as the same team. Link the profiles without combining results or transferring Elo between competitions.
+
+PlayFootball league 3792 uses the following season/division IDs. Use its [standings](https://portal.playfootball.net/Leagues/Standings?LeagueId=3792&SeasonId=180&DivisionId=13909) and team profile links.
+
+| Year | Season/division IDs |
+| --- | --- |
+| 2021 | 164/11954, 166/12202, 166/12295, 167/12326 |
+| 2022 | 169/12554, 170/12817, 171/13042 |
+| 2023 | 174/13291, 175/13541, 175/0, 176/13684, 177/13758 |
+| 2024 | 180/13909, 181/14175, 182/0, 183/14434 |
+
+Of 768 scored rows, 28 repeated a match ID. Exclude 58 unique games with advertised vacancies or Market Road placeholder slots. Replay 682 games by date, kickoff and ID. Season 176 has four rated games and season 183 just one. Other seasons may also be partial. Keep the original scores for named teams pending walkover review.
+
+West Jam FC played 44 rated games, peaking at 1731.45 on 13 June 2024. Review the five 8–0 losses beginning on 25 July 2024 when tackling walkovers. The Oval profile first appears on 24 July 2024. The overlap alone does not establish which games were played.

@@ -1,0 +1,2195 @@
+{
+  "id": "elephant-thursday-7",
+  "competition": "Elephant & Castle Thursday 7-a-side",
+  "archived": true,
+  "from": "2021-04-22",
+  "through": "2024-10-17",
+  "ratedMatches": 682,
+  "seasons": 14,
+  "startingElo": 1500,
+  "k": 32,
+  "teams": [
+    {
+      "name": "FC Bobyor",
+      "id": "fc-bobyor",
+      "providerId": "42477",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1774.64,
+      "peak": 1797.76,
+      "matches": 37,
+      "history": [
+        {
+          "month": "2022-06",
+          "rating": 1542.78
+        },
+        {
+          "month": "2022-07",
+          "rating": 1576.92
+        },
+        {
+          "month": "2022-08",
+          "rating": 1628.65
+        },
+        {
+          "month": "2022-09",
+          "rating": 1678.31
+        },
+        {
+          "month": "2022-10",
+          "rating": 1687.82
+        },
+        {
+          "month": "2022-11",
+          "rating": 1732.94
+        },
+        {
+          "month": "2022-12",
+          "rating": 1747.5
+        },
+        {
+          "month": "2023-01",
+          "rating": 1767.44
+        },
+        {
+          "month": "2023-02",
+          "rating": 1784.16
+        },
+        {
+          "month": "2023-03",
+          "rating": 1774.64
+        }
+      ],
+      "firstRated": "2022-06-09",
+      "lastRated": "2023-03-16",
+      "peakDate": "2023-03-09"
+    },
+    {
+      "name": "Future Dilfs FC",
+      "id": "future-dilfs-fc",
+      "providerId": "40893",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1766.34,
+      "peak": 1794.86,
+      "matches": 99,
+      "history": [
+        {
+          "month": "2021-08",
+          "rating": 1532
+        },
+        {
+          "month": "2021-09",
+          "rating": 1534.61
+        },
+        {
+          "month": "2021-10",
+          "rating": 1551.25
+        },
+        {
+          "month": "2021-11",
+          "rating": 1605.86
+        },
+        {
+          "month": "2021-12",
+          "rating": 1609.99
+        },
+        {
+          "month": "2022-01",
+          "rating": 1597.92
+        },
+        {
+          "month": "2022-02",
+          "rating": 1642.5
+        },
+        {
+          "month": "2022-03",
+          "rating": 1645.26
+        },
+        {
+          "month": "2022-04",
+          "rating": 1626.45
+        },
+        {
+          "month": "2022-05",
+          "rating": 1667.81
+        },
+        {
+          "month": "2022-09",
+          "rating": 1698.34
+        },
+        {
+          "month": "2022-10",
+          "rating": 1732.33
+        },
+        {
+          "month": "2022-11",
+          "rating": 1739.13
+        },
+        {
+          "month": "2022-12",
+          "rating": 1721.47
+        },
+        {
+          "month": "2023-01",
+          "rating": 1719.26
+        },
+        {
+          "month": "2023-02",
+          "rating": 1741.68
+        },
+        {
+          "month": "2023-03",
+          "rating": 1744.7
+        },
+        {
+          "month": "2023-04",
+          "rating": 1767.12
+        },
+        {
+          "month": "2023-05",
+          "rating": 1792.86
+        },
+        {
+          "month": "2023-06",
+          "rating": 1757.89
+        },
+        {
+          "month": "2023-07",
+          "rating": 1787.52
+        },
+        {
+          "month": "2023-08",
+          "rating": 1766.45
+        },
+        {
+          "month": "2023-09",
+          "rating": 1759.66
+        },
+        {
+          "month": "2023-10",
+          "rating": 1782.06
+        },
+        {
+          "month": "2023-11",
+          "rating": 1779.02
+        },
+        {
+          "month": "2023-12",
+          "rating": 1793.35
+        },
+        {
+          "month": "2024-01",
+          "rating": 1766.34
+        }
+      ],
+      "firstRated": "2021-08-19",
+      "lastRated": "2024-01-11",
+      "peakDate": "2023-11-09"
+    },
+    {
+      "name": "West Jam FC",
+      "id": "west-jam-fc",
+      "providerId": "44810",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1574.95,
+      "peak": 1731.45,
+      "matches": 44,
+      "history": [
+        {
+          "month": "2023-09",
+          "rating": 1538.21
+        },
+        {
+          "month": "2023-10",
+          "rating": 1581.19
+        },
+        {
+          "month": "2023-11",
+          "rating": 1601.9
+        },
+        {
+          "month": "2023-12",
+          "rating": 1624.85
+        },
+        {
+          "month": "2024-01",
+          "rating": 1646.91
+        },
+        {
+          "month": "2024-02",
+          "rating": 1667.16
+        },
+        {
+          "month": "2024-03",
+          "rating": 1674.69
+        },
+        {
+          "month": "2024-04",
+          "rating": 1703.91
+        },
+        {
+          "month": "2024-05",
+          "rating": 1717.05
+        },
+        {
+          "month": "2024-06",
+          "rating": 1704.37
+        },
+        {
+          "month": "2024-07",
+          "rating": 1649.58
+        },
+        {
+          "month": "2024-08",
+          "rating": 1574.95
+        }
+      ],
+      "firstRated": "2023-09-07",
+      "lastRated": "2024-08-29",
+      "peakDate": "2024-06-13"
+    },
+    {
+      "name": "AFC Herne Hill",
+      "id": "afc-herne-hill",
+      "providerId": "38872",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1684.52,
+      "peak": 1729.61,
+      "matches": 51,
+      "history": [
+        {
+          "month": "2022-07",
+          "rating": 1486.98
+        },
+        {
+          "month": "2022-08",
+          "rating": 1517.78
+        },
+        {
+          "month": "2022-09",
+          "rating": 1529.78
+        },
+        {
+          "month": "2022-10",
+          "rating": 1573.96
+        },
+        {
+          "month": "2022-11",
+          "rating": 1577.02
+        },
+        {
+          "month": "2022-12",
+          "rating": 1592.32
+        },
+        {
+          "month": "2023-01",
+          "rating": 1619.7
+        },
+        {
+          "month": "2023-02",
+          "rating": 1650.15
+        },
+        {
+          "month": "2023-03",
+          "rating": 1673.56
+        },
+        {
+          "month": "2023-04",
+          "rating": 1674.36
+        },
+        {
+          "month": "2023-05",
+          "rating": 1676.29
+        },
+        {
+          "month": "2023-06",
+          "rating": 1668.98
+        },
+        {
+          "month": "2023-07",
+          "rating": 1692.6
+        },
+        {
+          "month": "2023-08",
+          "rating": 1684.52
+        }
+      ],
+      "firstRated": "2022-07-28",
+      "lastRated": "2023-08-31",
+      "peakDate": "2023-08-17"
+    },
+    {
+      "name": "Irrelevant FC",
+      "id": "irrelevant-fc",
+      "providerId": "40795",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1595.38,
+      "peak": 1705.46,
+      "matches": 66,
+      "history": [
+        {
+          "month": "2021-08",
+          "rating": 1468
+        },
+        {
+          "month": "2021-09",
+          "rating": 1496.95
+        },
+        {
+          "month": "2021-10",
+          "rating": 1475.74
+        },
+        {
+          "month": "2021-11",
+          "rating": 1513.36
+        },
+        {
+          "month": "2021-12",
+          "rating": 1566.07
+        },
+        {
+          "month": "2022-01",
+          "rating": 1580.69
+        },
+        {
+          "month": "2022-02",
+          "rating": 1633.02
+        },
+        {
+          "month": "2022-03",
+          "rating": 1689.21
+        },
+        {
+          "month": "2022-04",
+          "rating": 1692.5
+        },
+        {
+          "month": "2022-05",
+          "rating": 1661.94
+        },
+        {
+          "month": "2022-06",
+          "rating": 1665.75
+        },
+        {
+          "month": "2022-07",
+          "rating": 1705.46
+        },
+        {
+          "month": "2022-08",
+          "rating": 1643.51
+        },
+        {
+          "month": "2022-09",
+          "rating": 1628.25
+        },
+        {
+          "month": "2022-10",
+          "rating": 1604.45
+        },
+        {
+          "month": "2022-11",
+          "rating": 1608.14
+        },
+        {
+          "month": "2022-12",
+          "rating": 1583.13
+        },
+        {
+          "month": "2023-01",
+          "rating": 1595.38
+        }
+      ],
+      "firstRated": "2021-08-19",
+      "lastRated": "2023-01-05",
+      "peakDate": "2022-07-28"
+    },
+    {
+      "name": "HMP Brixton",
+      "id": "hmp-brixton",
+      "providerId": "43539",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1650.39,
+      "peak": 1701.95,
+      "matches": 82,
+      "history": [
+        {
+          "month": "2023-01",
+          "rating": 1502.73
+        },
+        {
+          "month": "2023-02",
+          "rating": 1472.55
+        },
+        {
+          "month": "2023-03",
+          "rating": 1432.98
+        },
+        {
+          "month": "2023-04",
+          "rating": 1448.73
+        },
+        {
+          "month": "2023-05",
+          "rating": 1455.12
+        },
+        {
+          "month": "2023-06",
+          "rating": 1405.82
+        },
+        {
+          "month": "2023-07",
+          "rating": 1437.16
+        },
+        {
+          "month": "2023-08",
+          "rating": 1439.14
+        },
+        {
+          "month": "2023-09",
+          "rating": 1424.81
+        },
+        {
+          "month": "2023-10",
+          "rating": 1484.85
+        },
+        {
+          "month": "2023-11",
+          "rating": 1547.36
+        },
+        {
+          "month": "2023-12",
+          "rating": 1555.81
+        },
+        {
+          "month": "2024-01",
+          "rating": 1598.1
+        },
+        {
+          "month": "2024-02",
+          "rating": 1612.44
+        },
+        {
+          "month": "2024-03",
+          "rating": 1600.68
+        },
+        {
+          "month": "2024-04",
+          "rating": 1614.1
+        },
+        {
+          "month": "2024-05",
+          "rating": 1668.26
+        },
+        {
+          "month": "2024-06",
+          "rating": 1681.89
+        },
+        {
+          "month": "2024-07",
+          "rating": 1673.11
+        },
+        {
+          "month": "2024-08",
+          "rating": 1689.45
+        },
+        {
+          "month": "2024-09",
+          "rating": 1701.95
+        },
+        {
+          "month": "2024-10",
+          "rating": 1650.39
+        }
+      ],
+      "firstRated": "2023-01-05",
+      "lastRated": "2024-10-17",
+      "peakDate": "2024-09-26"
+    },
+    {
+      "name": "La Decima FC",
+      "id": "la-decima-fc",
+      "providerId": "39224",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1580.99,
+      "peak": 1683.14,
+      "matches": 46,
+      "history": [
+        {
+          "month": "2021-04",
+          "rating": 1530.53
+        },
+        {
+          "month": "2021-05",
+          "rating": 1583.64
+        },
+        {
+          "month": "2021-06",
+          "rating": 1626.89
+        },
+        {
+          "month": "2021-07",
+          "rating": 1647.24
+        },
+        {
+          "month": "2021-08",
+          "rating": 1633.85
+        },
+        {
+          "month": "2021-09",
+          "rating": 1654.05
+        },
+        {
+          "month": "2021-10",
+          "rating": 1683.14
+        },
+        {
+          "month": "2021-11",
+          "rating": 1661.1
+        },
+        {
+          "month": "2021-12",
+          "rating": 1593.01
+        },
+        {
+          "month": "2022-01",
+          "rating": 1594.03
+        },
+        {
+          "month": "2022-05",
+          "rating": 1615.55
+        },
+        {
+          "month": "2022-06",
+          "rating": 1592.57
+        },
+        {
+          "month": "2022-07",
+          "rating": 1580.99
+        }
+      ],
+      "firstRated": "2021-04-22",
+      "lastRated": "2022-07-14",
+      "peakDate": "2021-10-28"
+    },
+    {
+      "name": "Riises Pieces",
+      "id": "riises-pieces",
+      "providerId": "39343",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1602.35,
+      "peak": 1672.14,
+      "matches": 163,
+      "history": [
+        {
+          "month": "2021-04",
+          "rating": 1499.26
+        },
+        {
+          "month": "2021-05",
+          "rating": 1499.34
+        },
+        {
+          "month": "2021-06",
+          "rating": 1514.28
+        },
+        {
+          "month": "2021-07",
+          "rating": 1557.63
+        },
+        {
+          "month": "2021-08",
+          "rating": 1563.67
+        },
+        {
+          "month": "2021-09",
+          "rating": 1549.51
+        },
+        {
+          "month": "2021-10",
+          "rating": 1565.33
+        },
+        {
+          "month": "2021-11",
+          "rating": 1618.09
+        },
+        {
+          "month": "2021-12",
+          "rating": 1591.44
+        },
+        {
+          "month": "2022-01",
+          "rating": 1634.49
+        },
+        {
+          "month": "2022-02",
+          "rating": 1589.95
+        },
+        {
+          "month": "2022-03",
+          "rating": 1609.03
+        },
+        {
+          "month": "2022-04",
+          "rating": 1634.57
+        },
+        {
+          "month": "2022-05",
+          "rating": 1580.93
+        },
+        {
+          "month": "2022-06",
+          "rating": 1551.1
+        },
+        {
+          "month": "2022-07",
+          "rating": 1578.42
+        },
+        {
+          "month": "2022-08",
+          "rating": 1575.12
+        },
+        {
+          "month": "2022-09",
+          "rating": 1556.88
+        },
+        {
+          "month": "2022-10",
+          "rating": 1560.45
+        },
+        {
+          "month": "2022-11",
+          "rating": 1597.4
+        },
+        {
+          "month": "2022-12",
+          "rating": 1620.24
+        },
+        {
+          "month": "2023-01",
+          "rating": 1604.11
+        },
+        {
+          "month": "2023-02",
+          "rating": 1618.32
+        },
+        {
+          "month": "2023-03",
+          "rating": 1647
+        },
+        {
+          "month": "2023-04",
+          "rating": 1653.46
+        },
+        {
+          "month": "2023-05",
+          "rating": 1638.49
+        },
+        {
+          "month": "2023-06",
+          "rating": 1653.49
+        },
+        {
+          "month": "2023-07",
+          "rating": 1627.82
+        },
+        {
+          "month": "2023-08",
+          "rating": 1581.36
+        },
+        {
+          "month": "2023-09",
+          "rating": 1565.12
+        },
+        {
+          "month": "2023-10",
+          "rating": 1517.94
+        },
+        {
+          "month": "2023-11",
+          "rating": 1512.57
+        },
+        {
+          "month": "2023-12",
+          "rating": 1513.23
+        },
+        {
+          "month": "2024-01",
+          "rating": 1515.96
+        },
+        {
+          "month": "2024-02",
+          "rating": 1522.47
+        },
+        {
+          "month": "2024-03",
+          "rating": 1528.78
+        },
+        {
+          "month": "2024-04",
+          "rating": 1543.9
+        },
+        {
+          "month": "2024-05",
+          "rating": 1511.36
+        },
+        {
+          "month": "2024-06",
+          "rating": 1493.38
+        },
+        {
+          "month": "2024-07",
+          "rating": 1479.82
+        },
+        {
+          "month": "2024-08",
+          "rating": 1507.54
+        },
+        {
+          "month": "2024-09",
+          "rating": 1542.55
+        },
+        {
+          "month": "2024-10",
+          "rating": 1602.35
+        }
+      ],
+      "firstRated": "2021-04-22",
+      "lastRated": "2024-10-17",
+      "peakDate": "2023-06-15"
+    },
+    {
+      "name": "Roebuck FC",
+      "id": "roebuck-fc",
+      "providerId": "42631",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1569.47,
+      "peak": 1664.08,
+      "matches": 107,
+      "history": [
+        {
+          "month": "2022-06",
+          "rating": 1452.63
+        },
+        {
+          "month": "2022-07",
+          "rating": 1408.06
+        },
+        {
+          "month": "2022-08",
+          "rating": 1425.24
+        },
+        {
+          "month": "2022-09",
+          "rating": 1439.54
+        },
+        {
+          "month": "2022-10",
+          "rating": 1405.65
+        },
+        {
+          "month": "2022-11",
+          "rating": 1401.7
+        },
+        {
+          "month": "2022-12",
+          "rating": 1426.21
+        },
+        {
+          "month": "2023-01",
+          "rating": 1455.25
+        },
+        {
+          "month": "2023-02",
+          "rating": 1497.33
+        },
+        {
+          "month": "2023-03",
+          "rating": 1506.35
+        },
+        {
+          "month": "2023-04",
+          "rating": 1570.35
+        },
+        {
+          "month": "2023-05",
+          "rating": 1545.53
+        },
+        {
+          "month": "2023-06",
+          "rating": 1512.94
+        },
+        {
+          "month": "2023-07",
+          "rating": 1504.01
+        },
+        {
+          "month": "2023-08",
+          "rating": 1587.94
+        },
+        {
+          "month": "2023-09",
+          "rating": 1581.14
+        },
+        {
+          "month": "2023-10",
+          "rating": 1529.45
+        },
+        {
+          "month": "2023-11",
+          "rating": 1570.73
+        },
+        {
+          "month": "2023-12",
+          "rating": 1545.25
+        },
+        {
+          "month": "2024-01",
+          "rating": 1530.64
+        },
+        {
+          "month": "2024-02",
+          "rating": 1541.6
+        },
+        {
+          "month": "2024-03",
+          "rating": 1600.3
+        },
+        {
+          "month": "2024-04",
+          "rating": 1617.04
+        },
+        {
+          "month": "2024-05",
+          "rating": 1579.79
+        },
+        {
+          "month": "2024-06",
+          "rating": 1589.72
+        },
+        {
+          "month": "2024-07",
+          "rating": 1641.13
+        },
+        {
+          "month": "2024-08",
+          "rating": 1626.84
+        },
+        {
+          "month": "2024-09",
+          "rating": 1588.84
+        },
+        {
+          "month": "2024-10",
+          "rating": 1569.47
+        }
+      ],
+      "firstRated": "2022-06-16",
+      "lastRated": "2024-10-10",
+      "peakDate": "2024-08-08"
+    },
+    {
+      "name": "The Goring",
+      "id": "the-goring",
+      "providerId": "42012",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1490,
+      "peak": 1639.87,
+      "matches": 87,
+      "history": [
+        {
+          "month": "2022-01",
+          "rating": 1489.48
+        },
+        {
+          "month": "2022-02",
+          "rating": 1520.95
+        },
+        {
+          "month": "2022-03",
+          "rating": 1542.72
+        },
+        {
+          "month": "2022-04",
+          "rating": 1594.29
+        },
+        {
+          "month": "2022-05",
+          "rating": 1600.34
+        },
+        {
+          "month": "2022-06",
+          "rating": 1627.89
+        },
+        {
+          "month": "2022-07",
+          "rating": 1587.34
+        },
+        {
+          "month": "2022-08",
+          "rating": 1538.01
+        },
+        {
+          "month": "2022-09",
+          "rating": 1551.74
+        },
+        {
+          "month": "2022-10",
+          "rating": 1584.51
+        },
+        {
+          "month": "2022-11",
+          "rating": 1561.71
+        },
+        {
+          "month": "2022-12",
+          "rating": 1538.5
+        },
+        {
+          "month": "2023-01",
+          "rating": 1560.47
+        },
+        {
+          "month": "2023-02",
+          "rating": 1531.89
+        },
+        {
+          "month": "2023-03",
+          "rating": 1553.28
+        },
+        {
+          "month": "2023-04",
+          "rating": 1504.29
+        },
+        {
+          "month": "2023-05",
+          "rating": 1563.28
+        },
+        {
+          "month": "2023-06",
+          "rating": 1632.77
+        },
+        {
+          "month": "2023-07",
+          "rating": 1605.23
+        },
+        {
+          "month": "2023-08",
+          "rating": 1597.91
+        },
+        {
+          "month": "2023-09",
+          "rating": 1608.63
+        },
+        {
+          "month": "2023-10",
+          "rating": 1613.06
+        },
+        {
+          "month": "2023-11",
+          "rating": 1522.16
+        },
+        {
+          "month": "2023-12",
+          "rating": 1490
+        }
+      ],
+      "firstRated": "2022-01-27",
+      "lastRated": "2023-12-14",
+      "peakDate": "2023-07-13"
+    },
+    {
+      "name": "Imps",
+      "id": "imps",
+      "providerId": "42450",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1571.8,
+      "peak": 1595.77,
+      "matches": 18,
+      "history": [
+        {
+          "month": "2022-06",
+          "rating": 1527.41
+        },
+        {
+          "month": "2022-07",
+          "rating": 1546.6
+        },
+        {
+          "month": "2022-08",
+          "rating": 1575.36
+        },
+        {
+          "month": "2022-09",
+          "rating": 1572.77
+        },
+        {
+          "month": "2022-10",
+          "rating": 1571.8
+        }
+      ],
+      "firstRated": "2022-06-09",
+      "lastRated": "2022-10-06",
+      "peakDate": "2022-08-18"
+    },
+    {
+      "name": "King's Occasionals",
+      "id": "kings-occasionals",
+      "providerId": "40602",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1531.05,
+      "peak": 1591.94,
+      "matches": 46,
+      "history": [
+        {
+          "month": "2021-07",
+          "rating": 1501.59
+        },
+        {
+          "month": "2021-08",
+          "rating": 1533.36
+        },
+        {
+          "month": "2021-09",
+          "rating": 1580.28
+        },
+        {
+          "month": "2021-10",
+          "rating": 1591.94
+        },
+        {
+          "month": "2021-11",
+          "rating": 1556.24
+        },
+        {
+          "month": "2021-12",
+          "rating": 1562.9
+        },
+        {
+          "month": "2022-01",
+          "rating": 1545.66
+        },
+        {
+          "month": "2022-02",
+          "rating": 1563.33
+        },
+        {
+          "month": "2022-03",
+          "rating": 1531.04
+        },
+        {
+          "month": "2022-04",
+          "rating": 1521.03
+        },
+        {
+          "month": "2022-05",
+          "rating": 1531.05
+        }
+      ],
+      "firstRated": "2021-07-08",
+      "lastRated": "2022-05-26",
+      "peakDate": "2021-10-28"
+    },
+    {
+      "name": "BH London irish",
+      "id": "bh-london-irish",
+      "providerId": "40566",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1555.52,
+      "peak": 1571.4,
+      "matches": 28,
+      "history": [
+        {
+          "month": "2021-07",
+          "rating": 1530.08
+        },
+        {
+          "month": "2021-08",
+          "rating": 1548.05
+        },
+        {
+          "month": "2021-09",
+          "rating": 1550.6
+        },
+        {
+          "month": "2021-10",
+          "rating": 1545.87
+        },
+        {
+          "month": "2021-11",
+          "rating": 1554.35
+        },
+        {
+          "month": "2021-12",
+          "rating": 1559.26
+        },
+        {
+          "month": "2022-01",
+          "rating": 1555.52
+        }
+      ],
+      "firstRated": "2021-07-08",
+      "lastRated": "2022-01-20",
+      "peakDate": "2021-08-19"
+    },
+    {
+      "name": "Zufferigars",
+      "id": "zufferigars",
+      "providerId": "41979",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1555.45,
+      "peak": 1561.24,
+      "matches": 18,
+      "history": [
+        {
+          "month": "2022-01",
+          "rating": 1516
+        },
+        {
+          "month": "2022-02",
+          "rating": 1541.36
+        },
+        {
+          "month": "2022-03",
+          "rating": 1554.45
+        },
+        {
+          "month": "2022-04",
+          "rating": 1528.42
+        },
+        {
+          "month": "2022-05",
+          "rating": 1555.45
+        }
+      ],
+      "firstRated": "2022-01-27",
+      "lastRated": "2022-05-26",
+      "peakDate": "2022-03-17"
+    },
+    {
+      "name": "Lambeth Casuals",
+      "id": "lambeth-casuals",
+      "providerId": "44744",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1476.16,
+      "peak": 1555.17,
+      "matches": 36,
+      "history": [
+        {
+          "month": "2023-10",
+          "rating": 1504.84
+        },
+        {
+          "month": "2023-11",
+          "rating": 1533.74
+        },
+        {
+          "month": "2023-12",
+          "rating": 1536.42
+        },
+        {
+          "month": "2024-01",
+          "rating": 1508.03
+        },
+        {
+          "month": "2024-02",
+          "rating": 1534.1
+        },
+        {
+          "month": "2024-03",
+          "rating": 1500.29
+        },
+        {
+          "month": "2024-04",
+          "rating": 1475.03
+        },
+        {
+          "month": "2024-05",
+          "rating": 1463.42
+        },
+        {
+          "month": "2024-06",
+          "rating": 1462.33
+        },
+        {
+          "month": "2024-07",
+          "rating": 1476.16
+        }
+      ],
+      "firstRated": "2023-10-19",
+      "lastRated": "2024-07-25",
+      "peakDate": "2023-11-16"
+    },
+    {
+      "name": "Warren Street FC",
+      "id": "warren-street-fc",
+      "providerId": "45694",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1538.56,
+      "peak": 1550.85,
+      "matches": 29,
+      "history": [
+        {
+          "month": "2024-02",
+          "rating": 1492.66
+        },
+        {
+          "month": "2024-03",
+          "rating": 1524.88
+        },
+        {
+          "month": "2024-04",
+          "rating": 1516.89
+        },
+        {
+          "month": "2024-05",
+          "rating": 1537.45
+        },
+        {
+          "month": "2024-06",
+          "rating": 1525.19
+        },
+        {
+          "month": "2024-07",
+          "rating": 1528.79
+        },
+        {
+          "month": "2024-08",
+          "rating": 1550.85
+        },
+        {
+          "month": "2024-09",
+          "rating": 1536.15
+        },
+        {
+          "month": "2024-10",
+          "rating": 1538.56
+        }
+      ],
+      "firstRated": "2024-02-15",
+      "lastRated": "2024-10-03",
+      "peakDate": "2024-08-29"
+    },
+    {
+      "name": "AFC Battersea",
+      "id": "afc-battersea",
+      "providerId": "41974",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1547.81,
+      "peak": 1547.81,
+      "matches": 8,
+      "history": [
+        {
+          "month": "2023-05",
+          "rating": 1519.2
+        },
+        {
+          "month": "2023-06",
+          "rating": 1536.76
+        },
+        {
+          "month": "2023-07",
+          "rating": 1547.81
+        }
+      ],
+      "firstRated": "2023-05-11",
+      "lastRated": "2023-07-06",
+      "peakDate": "2023-07-06"
+    },
+    {
+      "name": "Tinder Titans FC",
+      "id": "tinder-titans-fc",
+      "providerId": "39541",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1535.5,
+      "peak": 1535.5,
+      "matches": 10,
+      "history": [
+        {
+          "month": "2021-04",
+          "rating": 1469.47
+        },
+        {
+          "month": "2021-05",
+          "rating": 1505.45
+        },
+        {
+          "month": "2021-06",
+          "rating": 1535.5
+        }
+      ],
+      "firstRated": "2021-04-22",
+      "lastRated": "2021-06-24",
+      "peakDate": "2021-06-24"
+    },
+    {
+      "name": "The Cheeks",
+      "id": "the-cheeks",
+      "providerId": "45293",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1475.17,
+      "peak": 1527.91,
+      "matches": 36,
+      "history": [
+        {
+          "month": "2024-01",
+          "rating": 1527.91
+        },
+        {
+          "month": "2024-02",
+          "rating": 1492.13
+        },
+        {
+          "month": "2024-03",
+          "rating": 1472.68
+        },
+        {
+          "month": "2024-04",
+          "rating": 1419.93
+        },
+        {
+          "month": "2024-05",
+          "rating": 1413.47
+        },
+        {
+          "month": "2024-06",
+          "rating": 1427.2
+        },
+        {
+          "month": "2024-07",
+          "rating": 1438.45
+        },
+        {
+          "month": "2024-08",
+          "rating": 1461.27
+        },
+        {
+          "month": "2024-09",
+          "rating": 1466.45
+        },
+        {
+          "month": "2024-10",
+          "rating": 1475.17
+        }
+      ],
+      "firstRated": "2024-01-11",
+      "lastRated": "2024-10-10",
+      "peakDate": "2024-01-25"
+    },
+    {
+      "name": "Run of the Milner FC",
+      "id": "run-of-the-milner-fc",
+      "providerId": "43559",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1389.28,
+      "peak": 1521.92,
+      "matches": 27,
+      "history": [
+        {
+          "month": "2023-01",
+          "rating": 1485
+        },
+        {
+          "month": "2023-02",
+          "rating": 1478.55
+        },
+        {
+          "month": "2023-03",
+          "rating": 1472.77
+        },
+        {
+          "month": "2023-04",
+          "rating": 1427.35
+        },
+        {
+          "month": "2023-05",
+          "rating": 1397.13
+        },
+        {
+          "month": "2023-06",
+          "rating": 1425.77
+        },
+        {
+          "month": "2023-07",
+          "rating": 1392.27
+        },
+        {
+          "month": "2023-08",
+          "rating": 1389.28
+        }
+      ],
+      "firstRated": "2023-01-12",
+      "lastRated": "2023-08-03",
+      "peakDate": "2023-01-12"
+    },
+    {
+      "name": "Seafood Spaghetti FC",
+      "id": "seafood-spaghetti-fc",
+      "providerId": "42073",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1507.43,
+      "peak": 1520.16,
+      "matches": 28,
+      "history": [
+        {
+          "month": "2022-02",
+          "rating": 1473.91
+        },
+        {
+          "month": "2022-03",
+          "rating": 1437.37
+        },
+        {
+          "month": "2022-04",
+          "rating": 1439.45
+        },
+        {
+          "month": "2022-05",
+          "rating": 1460.25
+        },
+        {
+          "month": "2022-06",
+          "rating": 1489.59
+        },
+        {
+          "month": "2022-07",
+          "rating": 1495.52
+        },
+        {
+          "month": "2022-08",
+          "rating": 1507.43
+        }
+      ],
+      "firstRated": "2022-02-03",
+      "lastRated": "2022-08-25",
+      "peakDate": "2022-08-04"
+    },
+    {
+      "name": "SUE'S BIG OL' BOYS",
+      "id": "sues-big-ol-boys",
+      "providerId": "39810",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1486.15,
+      "peak": 1516.74,
+      "matches": 9,
+      "history": [
+        {
+          "month": "2021-04",
+          "rating": 1516.74
+        },
+        {
+          "month": "2021-05",
+          "rating": 1497.94
+        },
+        {
+          "month": "2021-06",
+          "rating": 1486.15
+        }
+      ],
+      "firstRated": "2021-04-29",
+      "lastRated": "2021-06-24",
+      "peakDate": "2021-04-29"
+    },
+    {
+      "name": "The Tek Republic",
+      "id": "the-tek-republic",
+      "providerId": "40641",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1478.48,
+      "peak": 1516,
+      "matches": 21,
+      "history": [
+        {
+          "month": "2021-08",
+          "rating": 1500
+        },
+        {
+          "month": "2021-09",
+          "rating": 1422.94
+        },
+        {
+          "month": "2021-10",
+          "rating": 1444.95
+        },
+        {
+          "month": "2021-11",
+          "rating": 1398.18
+        },
+        {
+          "month": "2021-12",
+          "rating": 1418.8
+        },
+        {
+          "month": "2022-01",
+          "rating": 1478.48
+        }
+      ],
+      "firstRated": "2021-08-19",
+      "lastRated": "2022-01-20",
+      "peakDate": "2021-08-19"
+    },
+    {
+      "name": "Railways FC",
+      "id": "railways-fc",
+      "providerId": "40672",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1378.18,
+      "peak": 1516,
+      "matches": 21,
+      "history": [
+        {
+          "month": "2021-08",
+          "rating": 1500
+        },
+        {
+          "month": "2021-09",
+          "rating": 1460.12
+        },
+        {
+          "month": "2021-10",
+          "rating": 1434.05
+        },
+        {
+          "month": "2021-11",
+          "rating": 1414.95
+        },
+        {
+          "month": "2021-12",
+          "rating": 1417.79
+        },
+        {
+          "month": "2022-01",
+          "rating": 1378.18
+        }
+      ],
+      "firstRated": "2021-08-19",
+      "lastRated": "2022-01-20",
+      "peakDate": "2021-09-02"
+    },
+    {
+      "name": "Shubz in New Cross FC",
+      "id": "shubz-in-new-cross-fc",
+      "providerId": "40003",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1403.27,
+      "peak": 1515.26,
+      "matches": 9,
+      "history": [
+        {
+          "month": "2021-04",
+          "rating": 1515.26
+        },
+        {
+          "month": "2021-05",
+          "rating": 1452.84
+        },
+        {
+          "month": "2021-06",
+          "rating": 1403.27
+        }
+      ],
+      "firstRated": "2021-04-29",
+      "lastRated": "2021-06-24",
+      "peakDate": "2021-04-29"
+    },
+    {
+      "name": "Uncivilised",
+      "id": "uncivilised",
+      "providerId": "46178",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1503.75,
+      "peak": 1506.72,
+      "matches": 6,
+      "history": [
+        {
+          "month": "2024-06",
+          "rating": 1506.72
+        },
+        {
+          "month": "2024-07",
+          "rating": 1503.75
+        }
+      ],
+      "firstRated": "2024-06-13",
+      "lastRated": "2024-07-25",
+      "peakDate": "2024-06-27"
+    },
+    {
+      "name": "AOF FC",
+      "id": "aof-fc",
+      "providerId": "43464",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1444.53,
+      "peak": 1506.41,
+      "matches": 10,
+      "history": [
+        {
+          "month": "2022-12",
+          "rating": 1506.41
+        },
+        {
+          "month": "2023-01",
+          "rating": 1451.64
+        },
+        {
+          "month": "2023-02",
+          "rating": 1444.53
+        }
+      ],
+      "firstRated": "2022-12-01",
+      "lastRated": "2023-02-23",
+      "peakDate": "2022-12-08"
+    },
+    {
+      "name": "Old Bank",
+      "id": "old-bank",
+      "providerId": "42204",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1467.06,
+      "peak": 1503.42,
+      "matches": 12,
+      "history": [
+        {
+          "month": "2022-03",
+          "rating": 1475.3
+        },
+        {
+          "month": "2022-04",
+          "rating": 1484.07
+        },
+        {
+          "month": "2022-05",
+          "rating": 1467.06
+        }
+      ],
+      "firstRated": "2022-03-10",
+      "lastRated": "2022-05-26",
+      "peakDate": "2022-04-14"
+    },
+    {
+      "name": "Langwith Club De Futbol",
+      "id": "langwith-club-de-futbol",
+      "providerId": "45398",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1411.77,
+      "peak": 1500,
+      "matches": 13,
+      "history": [
+        {
+          "month": "2024-01",
+          "rating": 1475.02
+        },
+        {
+          "month": "2024-02",
+          "rating": 1440.02
+        },
+        {
+          "month": "2024-03",
+          "rating": 1400.28
+        },
+        {
+          "month": "2024-04",
+          "rating": 1411.77
+        }
+      ],
+      "firstRated": "2024-01-11",
+      "lastRated": "2024-04-11"
+    },
+    {
+      "name": "Mates/Lads FC",
+      "id": "mates-lads-fc",
+      "providerId": "41337",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1413.89,
+      "peak": 1500,
+      "matches": 13,
+      "history": [
+        {
+          "month": "2023-09",
+          "rating": 1495.23
+        },
+        {
+          "month": "2023-10",
+          "rating": 1459.42
+        },
+        {
+          "month": "2023-11",
+          "rating": 1405.34
+        },
+        {
+          "month": "2023-12",
+          "rating": 1413.89
+        }
+      ],
+      "firstRated": "2023-09-14",
+      "lastRated": "2023-12-14"
+    },
+    {
+      "name": "SREGNIR FC",
+      "id": "sregnir-fc",
+      "providerId": "30787",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1483.86,
+      "peak": 1500,
+      "matches": 1,
+      "history": [
+        {
+          "month": "2023-03",
+          "rating": 1483.86
+        }
+      ],
+      "firstRated": "2023-03-09",
+      "lastRated": "2023-03-09"
+    },
+    {
+      "name": "Kabashi",
+      "id": "kabashi",
+      "providerId": "43598",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1414.85,
+      "peak": 1500,
+      "matches": 18,
+      "history": [
+        {
+          "month": "2023-01",
+          "rating": 1487.8
+        },
+        {
+          "month": "2023-02",
+          "rating": 1434.22
+        },
+        {
+          "month": "2023-03",
+          "rating": 1459.74
+        },
+        {
+          "month": "2023-04",
+          "rating": 1448.47
+        },
+        {
+          "month": "2023-05",
+          "rating": 1421.35
+        },
+        {
+          "month": "2023-06",
+          "rating": 1414.85
+        }
+      ],
+      "firstRated": "2023-01-19",
+      "lastRated": "2023-06-08"
+    },
+    {
+      "name": "Champions FC",
+      "id": "champions-fc",
+      "providerId": "43957",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1455.65,
+      "peak": 1500,
+      "matches": 9,
+      "history": [
+        {
+          "month": "2023-03",
+          "rating": 1474.54
+        },
+        {
+          "month": "2023-04",
+          "rating": 1470.78
+        },
+        {
+          "month": "2023-05",
+          "rating": 1455.65
+        }
+      ],
+      "firstRated": "2023-03-16",
+      "lastRated": "2023-05-25"
+    },
+    {
+      "name": "#5ALIVE",
+      "id": "5alive",
+      "providerId": "29525",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1387.91,
+      "peak": 1500,
+      "matches": 11,
+      "history": [
+        {
+          "month": "2022-10",
+          "rating": 1473.43
+        },
+        {
+          "month": "2022-11",
+          "rating": 1433.2
+        },
+        {
+          "month": "2022-12",
+          "rating": 1415.46
+        },
+        {
+          "month": "2023-01",
+          "rating": 1402.45
+        },
+        {
+          "month": "2023-03",
+          "rating": 1387.91
+        }
+      ],
+      "firstRated": "2022-10-13",
+      "lastRated": "2023-03-02"
+    },
+    {
+      "name": "#UNATHLETICO",
+      "id": "unathletico",
+      "providerId": "38305",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1458.64,
+      "peak": 1500,
+      "matches": 5,
+      "history": [
+        {
+          "month": "2022-10",
+          "rating": 1487.26
+        },
+        {
+          "month": "2022-11",
+          "rating": 1458.64
+        }
+      ],
+      "firstRated": "2022-10-13",
+      "lastRated": "2022-11-17"
+    },
+    {
+      "name": "CtrlAltDefeat",
+      "id": "ctrlaltdefeat",
+      "providerId": "42614",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1351.7,
+      "peak": 1500,
+      "matches": 18,
+      "history": [
+        {
+          "month": "2022-06",
+          "rating": 1459.32
+        },
+        {
+          "month": "2022-07",
+          "rating": 1438.05
+        },
+        {
+          "month": "2022-08",
+          "rating": 1414.27
+        },
+        {
+          "month": "2022-09",
+          "rating": 1364.76
+        },
+        {
+          "month": "2022-10",
+          "rating": 1351.7
+        }
+      ],
+      "firstRated": "2022-06-16",
+      "lastRated": "2022-10-13"
+    },
+    {
+      "name": "HX FC",
+      "id": "hx-fc",
+      "providerId": "43249",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1492.99,
+      "peak": 1500,
+      "matches": 1,
+      "history": [
+        {
+          "month": "2022-10",
+          "rating": 1492.99
+        }
+      ],
+      "firstRated": "2022-10-20",
+      "lastRated": "2022-10-20"
+    },
+    {
+      "name": "WB Rising Suns",
+      "id": "wb-rising-suns",
+      "providerId": "39320",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1268.67,
+      "peak": 1500,
+      "matches": 74,
+      "history": [
+        {
+          "month": "2021-04",
+          "rating": 1468.74
+        },
+        {
+          "month": "2021-05",
+          "rating": 1460.8
+        },
+        {
+          "month": "2021-06",
+          "rating": 1433.92
+        },
+        {
+          "month": "2021-07",
+          "rating": 1410.18
+        },
+        {
+          "month": "2021-08",
+          "rating": 1373.91
+        },
+        {
+          "month": "2021-09",
+          "rating": 1425.29
+        },
+        {
+          "month": "2021-10",
+          "rating": 1386.26
+        },
+        {
+          "month": "2021-11",
+          "rating": 1401.3
+        },
+        {
+          "month": "2021-12",
+          "rating": 1367.13
+        },
+        {
+          "month": "2022-01",
+          "rating": 1338.84
+        },
+        {
+          "month": "2022-02",
+          "rating": 1321.8
+        },
+        {
+          "month": "2022-03",
+          "rating": 1325.99
+        },
+        {
+          "month": "2022-04",
+          "rating": 1297.43
+        },
+        {
+          "month": "2022-05",
+          "rating": 1282.37
+        },
+        {
+          "month": "2022-06",
+          "rating": 1292.36
+        },
+        {
+          "month": "2022-07",
+          "rating": 1297.04
+        },
+        {
+          "month": "2022-08",
+          "rating": 1295.03
+        },
+        {
+          "month": "2022-09",
+          "rating": 1274.66
+        },
+        {
+          "month": "2022-10",
+          "rating": 1268.67
+        }
+      ],
+      "firstRated": "2021-04-22",
+      "lastRated": "2022-10-06"
+    },
+    {
+      "name": "#Sporting Five",
+      "id": "sporting-five",
+      "providerId": "35827",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1485.74,
+      "peak": 1500,
+      "matches": 1,
+      "history": [
+        {
+          "month": "2022-09",
+          "rating": 1485.74
+        }
+      ],
+      "firstRated": "2022-09-01",
+      "lastRated": "2022-09-01"
+    },
+    {
+      "name": "Regent FC",
+      "id": "regent-fc",
+      "providerId": "41902",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1393.92,
+      "peak": 1500,
+      "matches": 14,
+      "history": [
+        {
+          "month": "2022-01",
+          "rating": 1484
+        },
+        {
+          "month": "2022-02",
+          "rating": 1435.84
+        },
+        {
+          "month": "2022-03",
+          "rating": 1412.28
+        },
+        {
+          "month": "2022-04",
+          "rating": 1404.44
+        },
+        {
+          "month": "2022-05",
+          "rating": 1393.92
+        }
+      ],
+      "firstRated": "2022-01-27",
+      "lastRated": "2022-05-05"
+    },
+    {
+      "name": "Racks City",
+      "id": "racks-city",
+      "providerId": "41844",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1440.19,
+      "peak": 1500,
+      "matches": 6,
+      "history": [
+        {
+          "month": "2022-01",
+          "rating": 1475.77
+        },
+        {
+          "month": "2022-02",
+          "rating": 1440.19
+        }
+      ],
+      "firstRated": "2022-01-13",
+      "lastRated": "2022-02-24"
+    },
+    {
+      "name": "Gangsters Allardyce",
+      "id": "gangsters-allardyce",
+      "providerId": "40236",
+      "aliases": [],
+      "active": false,
+      "division": "Thursday 7-a-side",
+      "elo": 1406.03,
+      "peak": 1500,
+      "matches": 26,
+      "history": [
+        {
+          "month": "2021-07",
+          "rating": 1428.36
+        },
+        {
+          "month": "2021-08",
+          "rating": 1422.24
+        },
+        {
+          "month": "2021-09",
+          "rating": 1400.72
+        },
+        {
+          "month": "2021-10",
+          "rating": 1396.55
+        },
+        {
+          "month": "2021-11",
+          "rating": 1351.65
+        },
+        {
+          "month": "2021-12",
+          "rating": 1388.69
+        },
+        {
+          "month": "2022-01",
+          "rating": 1406.03
+        }
+      ],
+      "firstRated": "2021-07-01",
+      "lastRated": "2022-01-06"
+    }
+  ]
+}
