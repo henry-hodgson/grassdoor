@@ -82,6 +82,8 @@ def calculate(data):
     local=defaultdict(lambda:1500.)
     shared=defaultdict(lambda:1500.)
     results=defaultdict(list)
+    garden=defaultdict(list)
+    garden_ratings=defaultdict(lambda:1500.)
     history=defaultdict(dict)
     def update(pool,i,j,z):
         delta=32*((1+z)/2-1/(1+10**((pool[j]-pool[i])/400)))
@@ -98,6 +100,12 @@ def calculate(data):
         for side,opp,outcome in [(i,j,z),(j,i,-z)]:
             prior=history[opp][l]['games']-1
             results[l,side].append((day,outcome,local[l,opp],prior))
+        # The original Marlborough leaderboard combines both Monday sessions.
+        if l in (4003,4004):
+            prior_games={i:len(garden[i]),j:len(garden[j])}
+            for side,opp,outcome in [(i,j,z),(j,i,-z)]:
+                garden[side].append((day,outcome,garden_ratings[opp],prior_games[opp]))
+            update(garden_ratings,i,j,z)
         update(shared,i,j,z)
         update(local,(l,i),(l,j),z)
         for key in (i,j):
@@ -115,6 +123,9 @@ def calculate(data):
                      match='Name inferred' if inferred else 'Confirmed rename' if {44810,46397}<=allids else 'Overlap · separate' if any(identity(i) in uncertain for i in allids) else 'Team ID')
             series=results[l,(f,k)]
             r.update(strength(series))
+            if l in (4003,4004):
+                pooled=garden[f,k]
+                r['combinedMonday']=dict(**strength(pooled),games=len(pooled))
             if len(records)>1:
                 r['matched']={}
                 for m,other in records.items():
