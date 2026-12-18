@@ -8,7 +8,7 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v5
       - uses: actions/cache@v4
@@ -20,9 +20,11 @@ jobs:
       - run: |
           git config user.name "Grassfloor rankings"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for count in 18; do
-            python3 tools/playfootball/london5.py "$count"
+          for count in 50 100 180 250 250 300 300; do
+            MAX_NEW="$count" python3 tools/playfootball/london5.py 0
+            if grep -q '"pending"' data/london5/coverage.json; then done_now=0; else done_now=1; fi
             git add data/london5
           git diff --cached --quiet || git commit -m "Save London 5-a-side coverage"
           git push origin HEAD:refs/heads/grassfloor/london5aside
+          if [ "$done_now" = 1 ]; then break; fi
           done

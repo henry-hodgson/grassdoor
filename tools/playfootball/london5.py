@@ -139,10 +139,17 @@ def collect(links):
     for league,sizes in formats.items():
         if len(sizes)==1 and league in labels and not format_of(labels[league]):
             labels[league]+=f' {next(iter(sizes))}-a-side'
+    # Process every linked division, prioritising gaps at the reference venues.
+    pending=[tuple(map(int,t.split('/'))) for t in links]
+    for d,l,s in sorted(pending,key=lambda k:(k[1] not in (51,52,65,67,68,69,102,115,116,125),-k[2])):
+        if d and l and s:keys[d,l,s]=None
     stats=Counter()
     yearCounts=Counter()
     west=[]
     games=[];titles={};coverage={};seen=set()
+    import os
+    max_new=int(os.getenv("MAX_NEW","100000"))
+    fetched=0
     for key in keys:
         d,l,s=key
         path='/results/?'+urlencode(dict(division_id=d,league_id=l,season_id=s))
@@ -150,12 +157,17 @@ def collect(links):
         file=CACHE/'london5'/('-'.join(map(str,key))+'.json')
         try:
             if not file.exists():
+                if fetched>=max_new:
+                    stats["pending"]+=1
+                    continue
+                fetched+=1
                 source=BeautifulSoup(get(WEB,path),'html.parser')
                 if not source.select_one('#division_switch'):raise ValueError('Missing results form')
                 save(file,extract(source,key))
             label,rows,skipped=json.loads(file.read_text())
         except (ValueError,OSError) as e:
             if getattr(e,'code',None) in (403,429) or isinstance(e,PermissionError):raise
+            if stats['errors']>=8:raise
             coverage[token]=dict(error=str(e)[:100]);stats['errors']+=1;continue
         stats['tables']+=1
         stats.update(skipped)
