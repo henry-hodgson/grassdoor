@@ -1,0 +1,26 @@
+name: Grassfloor pairings
+on:
+  push:
+    branches: [grassfloor/playfootball-archive]
+    paths: ['tools/pairings.py']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache/restore@v4
+        with:
+          path: .grassfloor-cache
+          key: pf1-${{ github.run_id }}-audit
+          restore-keys: pf1-
+      - run: python3 -m pip install beautifulsoup4==4.13.4
+      - run: |
+          git config user.name "Grassfloor rankings"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          python3 tools/pairings.py
+          git add data/playfootball/pairs.json data/playfootball/audited.json
+          git diff --cached --quiet || git commit -m "Update pairings results"
+          git push origin HEAD:refs/heads/grassfloor/playfootball-archive
