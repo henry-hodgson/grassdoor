@@ -131,6 +131,8 @@ def collect(minutes,limit):
         return ('holding' in label.lower(),k[1]>192,k[0] not in (3786,3792,4004,4003),k)
     for l,s,d in seeds():add((l,s,d))
     for k in sorted(current,key=priority):add(k)
+    index_path=Path(__file__).with_name('archive-links.json')
+    for record in json.loads(index_path.read_text()):add(tuple(map(int,record.split('/'))))
     games={};titles={};log=collections.Counter();failures=[];requests=0
     def snapshot():
         status=dict(log,listed=len(current),discovered=len(known),pending=len(queue),errors=len(failures),rated=len(games),date=dt.date.today().isoformat())
@@ -168,14 +170,21 @@ def collect(minutes,limit):
                 title,rows,skip,ids=data
                 titles['/'.join(map(str,k))]=title
                 log['tables']+=1;log.update(skip)
+                if 'holding league' in title.lower() or 'holding season' in title.lower():
+                    log['holdingTables']+=1
+                    continue
                 for row in rows:
                     old=games.get(row[0])
                     if old and old[1:3]+old[6:]!=row[1:3]+row[6:]:log["conflicts"]+=1
                     games.setdefault(row[0],row)
                 for i in ids:
-                    if i not in teams:teams.add(i);queue.append((k,i))
+                    if i not in teams:
+                        teams.add(i)
+                        if client.rules.can_fetch(UA,address(k,i)):queue.append((k,i))
+                        else:log['profilesExcluded']+=1
             if (log['profiles']+log['tables'])%500==0:snapshot()
     finally:snapshot()
+    if log['halted']:raise RuntimeError('Import halted by remote response or error limit')
     if not games:raise ValueError('No verified games')
 def seeds():
     for l,group in [(3786,'158/11843 164/11934/11935 166/12226/12227 167/12411/12412 169/12598/12599 170/12794/12795 171/12964/12965 172/13156/13157 174/13384/13385 175/13569/13570 176/13846/13847 180/14042/14043 181/14237/14238 182/14460/14461 183/14640/14641 185/14878/14879 186/15068/15069 187/15247/15248 190/15486/15487 191/16660/16661 192/16866/16867'),(3792,'164/11954 166/12202/12295 167/12326 169/12554 170/12817 171/13042 174/13291 175/13541/0 176/13684 177/13758 180/13909 181/14175 182/0 183/14434'),(4004,'185/15273 190/15485 191/16704 192/16880'),(4003,'185/15272 190/15393 191/16621 192/16766')]:
@@ -185,4 +194,3 @@ def seeds():
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--minutes',type=float,default=330);p.add_argument('--limit',type=int,default=0)
     a=p.parse_args();collect(a.minutes,a.limit)
-
