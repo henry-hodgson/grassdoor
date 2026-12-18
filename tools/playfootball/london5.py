@@ -62,52 +62,47 @@ def extract(s,key):
     h=s.select_one('h3.small')
     title=clean(h.find_previous(string=lambda t:t.strip() and t.parent.name not in ['script','style','option']).strip())[:100] if h else ''
     return [title,rows,skip]
-def collect():
-    soup=BeautifulSoup(get(WEB,'/results/'),'html.parser')
-    current={(int(o['value']),int(o['data-league_id']),int(o['data-season_id'])):clean(o.text) for o in soup.select('#division_switch option[data-league_id]')}
-    directory=parse(get(PORTAL,'/ActionController/LeagueList'))
-    for r in directory.rows:
-        for cell,links in r:
-            for href,name in links:
-                if 'Standings' not in href:continue
-                q=params(href)
-                key=q['divisionid'],q['leagueid'],q['seasonid']
-                current.setdefault(key,r[0][0].split(' - ')[0])
-    labels={k[1]:v.split(':')[0].strip() for k,v in current.items()}
-    keys=dict.fromkeys([*current,*(tuple(map(int,key.split('/'))) for key in json.loads(Path(__file__).with_name('london5-links.json').read_text()))])
-    stats=Counter()
-    games=[];titles={};coverage={};seen=set()
-    for key in keys:
-        d,l,s=key
-        path='/results/?'+urlencode(dict(division_id=d,league_id=l,season_id=s))
-        token='/'.join(map(str,key))
-        file=CACHE/'london5'/('-'.join(map(str,key))+'.json')
+def past(tid,key):
+    d,l,s=key
+    file=CACHE/'london5'/'past'/f'{tid}.json'
+    if file.exists():return json.loads(file.read_text())
+    path=f'/SpawtzSkin/Fixtures/TeamProfile.aspx?TeamId={tid}&LeagueId={l}&SeasonId={s}&DivisionId={d}'
+    t=parse(get(PORTAL,path))
+    previous={}
+    for href,label in t.links:
+        if urlsplit(href).hostname not in ('www.5aside.org','5aside.org'):continue
+        q=params(href)
+        if all(k in q for k in ['division_id','league_id','season_id']):
+            previous['/'.join(str(q[k]) for k in ['division_id','league_id','season_id'])]=label
+    save(file,previous)
+    return previous
+def discover(limit):
+    # Long-standing teams often provide a full sequence of previous seasons.
+    seeds={}
+    for file in sorted((CACHE/'london5').glob('*.json')):
+        key=tuple(map(int,file.stem.split('-')))
+        if len(key)!=3:continue
+        _,rows,_=json.loads(file.read_text())
+        for day,a,x,b,y,z in rows:
+            for tid in (a-OFFSET,b-OFFSET):
+                if tid not in seeds or seeds[tid][0]<day:seeds[tid]=(day,key)
+    def rank(tid):
+        day,(d,l,s)=seeds[tid]
+        year=int(day[:4])
+        return (year<2021, l not in [116,125,12,2,5,31,53,67,63],abs(year-2023),tid)
+    links={};calls=0;errors=[]
+    for tid in sorted(seeds,key=rank):
+        cached=(CACHE/'london5'/'past'/f'{tid}.json').exists()
+        if not cached and calls>=limit:continue
         try:
-            if not file.exists():
-                source=BeautifulSoup(get(WEB,path),'html.parser')
-                if not source.select_one('#division_switch'):raise ValueError('Missing results form')
-                save(file,extract(source,key))
-            label,rows,skipped=json.loads(file.read_text())
+            if not cached:calls+=1
+            links.update(past(tid,seeds[tid][1]))
         except (ValueError,OSError) as e:
             if getattr(e,'code',None) in (403,429) or isinstance(e,PermissionError):raise
-            coverage[token]=dict(error=str(e)[:100]);stats['errors']+=1;continue
-        stats['tables']+=1
-        stats.update(skipped)
-        league=OFFSET+l
-        title=labels.get(l,label.split(':')[0].strip())
-        coverage[token]=[label,len(rows),skipped]
-        titles[f'{league}/{s}/{d}']=title
-        for date,a,x,b,y,z in rows:
-            signature=(league,date,a,b,z)
-            if signature in seen:stats['duplicates']+=1;continue
-            seen.add(signature)
-            games.append([100000000+len(games),date,'',league,s,d,a,x,b,y,z])
-    if not games:raise RuntimeError('No verified results')
-    status=dict(stats,listed=len(current),rated=len(games),date=dt.date.today().isoformat())
-    save(OUT/'coverage.json',dict(status=status,tables=coverage))
-    return dict(games=games,titles=titles,status=status)
+            errors.append(str(e)[:100])
+            if len(errors)>=5:break
+    save(OUT/'history.json',dict(profiles=len(seeds),calls=calls,links=links,errors=errors))
+    return links
 
 if __name__=='__main__':
-    data=collect()
-    output=calculate(data)
-    save(OUT/'comparison.json',output)
+    discover(12)
