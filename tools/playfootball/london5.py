@@ -14,7 +14,7 @@ rules={}
 def download(host,path):
     time.sleep(max(1.1,rules[host].crawl_delay(UA) or 0))
     with urlopen(Request(host+path,headers={'User-Agent':UA}),timeout=25) as r:
-        if urlsplit(r.url).hostname!=urlsplit(host).hostname:raise ValueError('Unexpected redirect')
+        if urlsplit(r.url).hostname!=urlsplit(host).hostname:raise ValueError('Redirect to '+str((urlsplit(r.url).hostname,urlsplit(r.url).path[:90])))
         return r.read(10000000).decode('utf-8-sig','replace')
 def get(host,path):
     if host not in rules:
@@ -26,18 +26,10 @@ def get(host,path):
     if not rules[host].can_fetch(UA,host+path):raise PermissionError(path)
     return download(host,path)
 report={}
-try:
-    soup=BeautifulSoup(get(WEB,'/results/'),'html.parser')
-    report['form']=[str(x)[:210] for x in soup.select('form,select,input:not([type=hidden]),option') if x.name!='option' or 'tabard' in x.text.lower()][:25]
-    a=soup.find('a',href=re.compile('TeamProfile',re.I))
-    if a:report['markup']=str(a.parent.parent)[:600]
-    report['options']=len(soup.select('option'))
-except Exception as e:report['WEB']=str(e)
-try:
-    t=parse(get(PORTAL,'/ActionController/LeagueList'))
-    links=[u for u,n in t.links if 'standings' in u.lower()]
-    report['links']=[len(links),links[:2]]
-    t=parse(get(PORTAL,links[0].strip()))
-    report['standings']=[t.title,str([r for r in t.rows if len(r)==5][:1])[:580],len(t.rows),rules[PORTAL].can_fetch(UA,PORTAL+'/Leagues/TeamProfile')]
-except Exception as e:report['portal']=str(e)
-save(OUT/'source.json',report)
+for host,path in [(WEB,'/results/'),(WEB,'/results/?division_id=2871&league_id=125&season_id=1043'),(WEB,'/tables/'),(PORTAL,'/Leagues/Standings?SportId=0&VenueId=0&LeagueId=75&SeasonId=1023&DivisionId=2856')]:
+    try:
+        s=BeautifulSoup(get(host,path),'html.parser')
+        report[path]=[s.title.text, [str(x)[:170] for x in s.select('form#division_switch input,option[selected],h3')][:6],str(s.select_one('.home-team'))[:230],sorted(set(urlsplit(a.get('href','')).path for a in s.select('a') if any(w in a.get('href','').lower() for w in ['season','league','spawtz'])))[:15]]
+    except Exception as e:report[path]=str(e)
+report['rules']=str(rules[PORTAL])[:800]
+save(OUT/'check.json',report)
