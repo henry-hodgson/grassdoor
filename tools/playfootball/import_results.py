@@ -150,16 +150,20 @@ def collect(minutes,limit):
                     else:
                         if 'standing' not in t.title.lower():raise ValueError('No standings title')
                         rows,skip=extract(t,k)
-                        if requests<=2:print('Sample',t.title,len(rows),skip,str([r for r in t.rows if len(r)==1][:3])[:300])
+                        
                         data=[clean(t.title),rows,skip,sorted(set(i for i,n,_ in profiles(t)))]
                     save(path,data)
                 except (OSError,ValueError) as e:
                     print('Fetch failed',k,tid,str(e)[:160],flush=True);failures.append([k,tid])
-                    if isinstance(e,PermissionError) or getattr(e,'code',None) in (403,429) or len(failures)>=20:break
+                    if isinstance(e,PermissionError) or getattr(e,'code',None) in (403,429) or len(failures)>=100:
+                        log['halted']=1
+                        break
                     continue
             if tid:
                 log['profiles']+=1
-                for key in data:add(tuple(key))
+                for key in data:
+                    key=tuple(key)
+                    if key not in known:known.add(key);queue.appendleft((key,None))
             else:
                 title,rows,skip,ids=data
                 titles['/'.join(map(str,k))]=title
@@ -170,7 +174,7 @@ def collect(minutes,limit):
                     games.setdefault(row[0],row)
                 for i in ids:
                     if i not in teams:teams.add(i);queue.append((k,i))
-            if (log['profiles']+log['tables'])%50==0:snapshot()
+            if (log['profiles']+log['tables'])%500==0:snapshot()
     finally:snapshot()
     if not games:raise ValueError('No verified games')
 def seeds():
@@ -181,3 +185,4 @@ def seeds():
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--minutes',type=float,default=330);p.add_argument('--limit',type=int,default=0)
     a=p.parse_args();collect(a.minutes,a.limit)
+
