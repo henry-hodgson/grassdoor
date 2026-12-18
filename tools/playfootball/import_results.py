@@ -49,7 +49,7 @@ class Table(html.parser.HTMLParser):
 def parse(body):
     t=Table();t.feed(body);return t
 def params(href):
-    return {k.lower():int(v[0]) for k,v in parse_qs(urlsplit(href).query).items() if v[0].isdigit()}
+    return {k.lower():int(v[0]) for k,v in parse_qs(urlsplit(href).query).items() if v[0].strip().isdigit()}
 def link(href,kind):
     u=urlsplit(urljoin(BASE,href))
     if u.hostname!='portal.playfootball.net' or u.path.lower().removesuffix('.aspx')!='/leagues/'+kind.lower():return
@@ -120,6 +120,7 @@ def collect(minutes,limit):
     client=Client();directory=client.page(ROOT)
     current=dict(standings(directory))
     print("Directory",directory.title[:120],len(directory.links),len(directory.rows),[urlsplit(u).path[:70] for u,n in directory.links if "standing" in u.lower()][:3],flush=True)
+    print('Link sample', [u[:150] for u,n in directory.links if 'standing' in u.lower()][:1])
     if not current:print("Directory unavailable, checking previously documented tables")
     print('Standings links',len(current),flush=True)
     queue=collections.deque();known=set();teams=set()
@@ -149,6 +150,8 @@ def collect(minutes,limit):
                     else:
                         if 'standing' not in t.title.lower():raise ValueError('No standings title')
                         rows,skip=extract(t,k)
+                        if requests<=3:
+                            print('Sample',clean(t.title),len(t.rows),len(rows),skip,str([r for r in t.rows if len(r)==5][:2])[:850],flush=True)
                         data=[clean(t.title),rows,skip,sorted(set(i for i,n,_ in profiles(t)))]
                     save(path,data)
                 except (OSError,ValueError) as e:
