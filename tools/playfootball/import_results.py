@@ -120,7 +120,7 @@ def collect(minutes,limit):
     start=time.monotonic()
     client=Client();directory=client.page(ROOT)
     current=dict(standings(directory))
-    print("Directory",directory.title[:120],len(directory.links),len(directory.rows),[urlsplit(u).path[:70] for u,n in directory.links if "standing" in u.lower()][:3],flush=True)
+    print("Directory",clean(directory.title),flush=True)
     if not current:print("Directory unavailable, checking previously documented tables")
     print('Standings links',len(current),flush=True)
     queue=collections.deque();known=set();teams=set()
@@ -152,7 +152,7 @@ def collect(minutes,limit):
                     else:
                         if 'standing' not in t.title.lower():raise ValueError('No standings title')
                         rows,skip=extract(t,k)
-                        
+
                         data=[clean(t.title),rows,skip,sorted(set(i for i,n,_ in profiles(t)))]
                     save(path,data)
                 except (OSError,ValueError) as e:
