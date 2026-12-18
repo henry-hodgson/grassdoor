@@ -119,7 +119,8 @@ def collect(minutes,limit):
     start=time.monotonic()
     client=Client();directory=client.page(ROOT)
     current=dict(standings(directory))
-    if not current:raise ValueError('No standings links in directory')
+    print("Directory",directory.title[:120],len(directory.links),len(directory.rows),[urlsplit(u).path[:70] for u,n in directory.links if "standing" in u.lower()][:3],flush=True)
+    if not current:print("Directory unavailable, checking previously documented tables")
     print('Standings links',len(current),flush=True)
     queue=collections.deque();known=set();teams=set()
     def add(k):
