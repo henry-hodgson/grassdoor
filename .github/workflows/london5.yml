@@ -17,10 +17,12 @@ jobs:
           key: london5-v1-${{ github.run_id }}
           restore-keys: london5-v1-
       - run: python3 -m pip install beautifulsoup4==4.13.4
-      - run: python3 tools/playfootball/london5.py
       - run: |
           git config user.name "Grassfloor rankings"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/london5
+          for count in 0 24 36 65; do
+            python3 tools/playfootball/london5.py "$count"
+            git add data/london5
           git diff --cached --quiet || git commit -m "Save London 5-a-side coverage"
           git push origin HEAD:refs/heads/grassfloor/london5aside
+          done

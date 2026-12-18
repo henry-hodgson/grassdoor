@@ -89,9 +89,12 @@ def discover(limit):
     def rank(tid):
         day,(d,l,s)=seeds[tid]
         year=int(day[:4])
-        return (year<2021, l not in [116,125,12,2,5,31,53,67,63],abs(year-2023),tid)
+        return (year<2021,abs(year-2022),l not in [116,125,12,2,5,31,53,67,63],tid)
     links={};calls=0;errors=[]
+    by_league={}
     for tid in sorted(seeds,key=rank):
+        by_league.setdefault(seeds[tid][1][1],[]).append(tid)
+    for tid in [ts[i] for i in range(len(seeds)) for ts in by_league.values() if i<len(ts)]:
         cached=(CACHE/'london5'/'past'/f'{tid}.json').exists()
         if not cached and calls>=limit:continue
         try:
@@ -104,5 +107,66 @@ def discover(limit):
     save(OUT/'history.json',dict(profiles=len(seeds),calls=calls,links=links,errors=errors))
     return links
 
+def collect(links):
+    soup=BeautifulSoup(get(WEB,'/results/'),'html.parser')
+    current={(int(o['value']),int(o['data-league_id']),int(o['data-season_id'])):clean(o.text) for o in soup.select('#division_switch option[data-league_id]')}
+    directory=parse(get(PORTAL,'/ActionController/LeagueList'))
+    for r in directory.rows:
+        for cell,links in r:
+            for href,name in links:
+                if 'Standings' not in href:continue
+                q=params(href)
+                key=q['divisionid'],q['leagueid'],q['seasonid']
+                current.setdefault(key,r[0][0].split(' - ')[0])
+    labels={k[1]:v.split(':')[0].strip() for k,v in current.items()}
+    keys=dict.fromkeys([*current,*(tuple(map(int,key.split('/'))) for key in json.loads(Path(__file__).with_name('london5-links.json').read_text()))])
+    for token,label in links.items():
+        d,l,s=map(int,token.split('/'))
+        name=label.split(' - ')[0]
+        if re.search(r"[567][- ]a[- ]side",label,re.I):
+            name+=' '+re.search(r"[567][- ]a[- ]side",label,re.I)[0] if not re.search(r"[567][- ]a[- ]side",name,re.I) else ''
+        if name:labels.setdefault(l,name)
+        if re.search(r'202[12]',label) or (400<=s<600):keys[d,l,s]=None
+    stats=Counter()
+    yearCounts=Counter()
+    west=[]
+    games=[];titles={};coverage={};seen=set()
+    for key in keys:
+        d,l,s=key
+        path='/results/?'+urlencode(dict(division_id=d,league_id=l,season_id=s))
+        token='/'.join(map(str,key))
+        file=CACHE/'london5'/('-'.join(map(str,key))+'.json')
+        try:
+            if not file.exists():
+                source=BeautifulSoup(get(WEB,path),'html.parser')
+                if not source.select_one('#division_switch'):raise ValueError('Missing results form')
+                save(file,extract(source,key))
+            label,rows,skipped=json.loads(file.read_text())
+        except (ValueError,OSError) as e:
+            if getattr(e,'code',None) in (403,429) or isinstance(e,PermissionError):raise
+            coverage[token]=dict(error=str(e)[:100]);stats['errors']+=1;continue
+        stats['tables']+=1
+        stats.update(skipped)
+        league=OFFSET+l
+        title=labels.get(l,label.split(':')[0].strip())
+        coverage[token]=[title,len(rows),skipped]
+        titles[f'{league}/{s}/{d}']=title
+        for date,a,x,b,y,z in rows:
+            if any(re.search(r'^bye\b|^team name tbc|^tbc$|^no (game|fixture)',n,re.I) for n in [x,y]):
+                stats['byes']+=1;continue
+            if any(re.search('west.{0,5}jam|jest.{0,5}wam|westham|west ham|jam fc',n,re.I) for n in [x,y]):west.append([token,title,date,a,x,b,y,z])
+            signature=(league,date,a,b,z)
+            if signature in seen:stats['duplicates']+=1;continue
+            seen.add(signature)
+            yearCounts[date[:4]]+=1
+            games.append([100000000+len(games),date,'',league,s,d,a,x,b,y,z])
+    if not games:raise RuntimeError('No verified results')
+    status=dict(stats,listed=len(current),rated=len(games),date=dt.date.today().isoformat())
+    save(OUT/'coverage.json',dict(status=status,tables=coverage,years=yearCounts,west=west))
+    return dict(games=games,titles=titles,status=status)
+
 if __name__=='__main__':
-    discover(12)
+    import sys
+    data=collect(discover(int(sys.argv[1])))
+    output=calculate(data)
+    save(OUT/'comparison.json',output)
