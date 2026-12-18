@@ -8,6 +8,19 @@ def format_of(title):
     m=re.search(r"\b(11|[4-9])\s*(?:['’]?s\b|[- ]?a[- ]?side)",title,re.I)
     return int(m[1]) if m else 0
 
+def form(window):
+    # Evaluate a fixed reference side against each opponent before kickoff.
+    n=len(window)
+    expected=sum(1/(1+10**((elo-1500)/400)) for _,_,elo,_ in window)
+    outcomes=[z for _,z,_,_ in window]
+    wins,draws=outcomes.count(1),outcomes.count(0)
+    return dict(first=window[0][0],last=window[-1][0],
+                w=wins,d=draws,l=outcomes.count(-1),
+                opponentElo=round(sum(row[2] for row in window)/n),
+                provisional=sum(row[3]<10 for row in window),
+                expected=round(expected,4),
+                aboveExpected=round(100*(wins+draws/2-expected)/n,4))
+
 def calculate(data):
     titles={k:re.split(r' - Season | - Current Standings',v,flags=re.I)[0] for k,v in data['titles'].items()}
     games=sorted(data['games'],key=lambda g:(g[1],g[2],g[0]))
@@ -58,8 +71,9 @@ def calculate(data):
             r=history[key].setdefault(l,dict(first=day,peak=1500.,date=day,games=0,start=round(shared[key]),ids=set()))
             r.update(name=n,last=day,games=r['games']+1)
             r['ids'].add(tid)
-        results[l,i].append((day,z))
-        results[l,j].append((day,-z))
+        for side,opp,outcome in [(i,j,z),(j,i,-z)]:
+            prior=history[opp][l]['games']-1
+            results[l,side].append((day,outcome,local[l,opp],prior))
         update(shared,i,j,z)
         update(local,(l,i),(l,j),z)
         for key in (i,j):
@@ -77,10 +91,6 @@ def calculate(data):
                      match='Name inferred' if inferred else 'Confirmed rename' if {44810,46397}<=allids else 'Overlap · separate' if any(identity(i) in uncertain for i in allids) else 'Team ID')
             if len(records)>1:
                 series=results[l,(f,k)]
-                def form(window):
-                    return dict(first=window[0][0],last=window[-1][0],
-                                w=sum(z==1 for _,z in window),d=sum(z==0 for _,z in window),
-                                l=sum(z==-1 for _,z in window))
                 r.update(opening=form(series[:10]),closing=form(series[-10:]))
             rows[l].append(r)
         for (l,a),(m,b) in combinations(records.items(),2):

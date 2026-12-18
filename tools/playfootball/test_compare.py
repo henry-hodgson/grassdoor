@@ -1,5 +1,5 @@
 import unittest
-from compare import calculate
+from compare import calculate,form
 from import_results import extract,parse,standings
 
 class Tests(unittest.TestCase):
@@ -33,3 +33,25 @@ class Tests(unittest.TestCase):
         self.assertEqual(out['teams'][1][0]['closing']['w'],10)
         self.assertEqual(out['teams'][2][0]['opening']['l'],10)
         self.assertEqual(out['teams'][2][0]['opening']['last'],'2025-02-10')
+
+    def test_fixed_benchmark(self):
+        for rating,expected in [(1500,.5),(1900,1/11),(1100,10/11)]:
+            r=form([('2025-02-01',0,rating,10)])
+            self.assertAlmostEqual(r['expected'],expected,places=4)
+            self.assertAlmostEqual(r['aboveExpected'],100*(.5-expected),places=4)
+            self.assertEqual(r['provisional'],0)
+
+    def test_opponents_before_kickoff_across_divisions(self):
+        games=[
+            [1,'2025-01-01','12:00',1,1,1,2,'Strong',3,'Weak',1],
+            [2,'2025-01-02','12:00',1,2,2,2,'Strong',1,'Mover',0],
+            [3,'2025-01-03','12:00',2,1,1,1,'Mover',4,'New',0],
+        ]
+        data=dict(games=games,titles={k:"League 7's" for k in ['1/1/1','1/2/2','2/1/1']},status={})
+        rows=calculate(data)['teams']
+        before=next(t for t in rows[1] if t['club']==1)['closing']
+        after=rows[2][0]['opening']
+        self.assertEqual(before['opponentElo'],1516)
+        self.assertGreater(before['aboveExpected'],0)
+        self.assertEqual(after['aboveExpected'],0)
+        self.assertEqual(after['provisional'],1)
