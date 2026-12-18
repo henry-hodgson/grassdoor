@@ -2,31 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compare PlayFootball leagues | Grassfloor</title>
+<title>Compare football leagues | Grassfloor</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="rankings.css?v=msg1">
 <style>
 .compare{padding:32px 0 70px;max-width:1100px}.compare h2{font:800 1.55rem Manrope,sans-serif;margin:1.4em 0 .5em}.compare p{margin:12px 0;line-height:1.55}.compare select,.compare input{font:inherit;padding:12px;border:1px solid #b9cdc1;border-radius:10px;color:#123b30;width:100%;background:white}.compare label{display:block;font-weight:700}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}.scroll{overflow:auto}.compare table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:.94rem}.compare th,.compare td{padding:12px;text-align:left;border-bottom:1px solid #dce8df}.compare th,#gap{background:#e4f7ea;color:#103e30}#gap{border-radius:14px;padding:18px;font-size:1.1rem}.compare summary{font-weight:bold;cursor:pointer}.compare small{display:block}.compare details{margin:20px 0}
-.compare td button{border:0;background:none;font:inherit;color:#076440;text-decoration:underline;cursor:pointer}.compare td button:hover{color:#12271c}.compare select{min-width:0}.compare label{min-width:0}#evidence .fixture-period{margin-top:12px;font-weight:700;font-size:.98rem}#evidence small{line-height:1.6;font-size:.91rem}</style></head>
+.compare td button{border:0;background:none;font:inherit;color:#076440;text-decoration:underline;cursor:pointer}.compare td button:hover{color:#12271c}.compare select{min-width:0}.compare label{min-width:0}#evidence .fixture-period{margin-top:12px;font-weight:700;font-size:.98rem}#evidence small{line-height:1.6;font-size:.91rem}#clubResults a,#moveRows a{color:#046439;text-decoration:underline}#clubResults p{margin:6px 0}#moves{padding:14px;border:1px solid #d1e6da;border-radius:10px}</style></head>
 <body>
 <header class="site-header"><div class="container nav"><a href="index.html" class="logo" aria-label="Grassfloor home"><span class="logo-mark">G</span><span>Grassfloor</span></a><nav aria-label="Primary navigation"><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="pitches.html">Find pitches</a></li><li><a href="rankings.html" class="active" aria-current="page">Rankings</a></li><li><a href="review.html">Write a review</a></li></ul></nav></div></header>
 <main>
 <section class="rank-hero"><div class="container rank-hero-inner">
-<p class="eyebrow">PlayFootball · Experimental</p><h1>Compare leagues</h1>
+<p class="eyebrow">PlayFootball &amp; 5aside.org · Experimental</p><h1>Compare leagues</h1>
 <p class="lead">See how teams performed before and after a move. Compare equal numbers of games on either side of a move, adjusted for the opponents faced.</p>
-<nav class="league-links"><a href="rankings.html">← London rankings</a><a href="https://portal.playfootball.net/ActionController/LeagueList">Source tables ↗</a></nav></div></section>
+<nav class="league-links"><a href="rankings.html">← London rankings</a><a href="https://portal.playfootball.net/ActionController/LeagueList">PlayFootball ↗</a><a href="https://5aside.org/results/">5aside.org ↗</a></nav></div></section>
 <section class="container compare">
 <p id="coverage" role="status">Loading the latest archive…</p>
 <div id="panel" hidden>
+<label for="clubSearch">Find a team across providers</label>
+<input id="clubSearch" type="search" placeholder="Team name, e.g. West Jam">
+<div id="clubResults" class="scroll" aria-live="polite"></div>
+<details id="moves"><summary id="moveCount">Possible moves between providers</summary>
+<p>Shortlist of teams with matching names and 1–180 days from their last rated game anywhere with one provider to their first with another. We ignore capitalisation, extra spaces and common 5aside.org kit colours in brackets. Check format and travel distance before assuming a transfer. Missing fixtures or unrelated teams with popular names can create false matches. A league comparison needs a confirmed identity, the same format and at least ten games each side. These suggestions do not carry Elo across providers or count towards league gaps.</p>
+<div class="scroll"><table><thead><tr><th>Team</th><th>Last recorded game</th><th>First recorded game</th><th>Gap</th><th>Format</th></tr></thead><tbody id="moveRows"></tbody></table></div></details>
 <label>Find a league<input id="filter" type="search" placeholder="Venue, weekday or league ID"></label><p id="noResults" hidden>No matches. Showing all leagues.</p><br><div class="fields"><label>League<select id="one"></select></label><label>Compare with<select id="two"></select></label></div>
 <label style="margin-top:16px"><input type="checkbox" id="shortWindow" style="width:auto"> Limit comparisons to ten games on each side</label>
 <p id="gap" aria-live="polite"></p>
 <div id="evidence"></div>
 <details><summary>How to read the comparison</summary>
 <p>Each team starts at 1,500. Local Elo stays in its league. Travelling Elo follows the team in the same format. Entry and exit show travelling Elo before its first and after its last recorded game in that league. Teams can play in several leagues at once. Fewer than ten games is provisional.</p>
-<p>We use PlayFootball team IDs and confirmed renames. Matching names with different IDs count as inferred transfers if registration histories do not overlap. Common names can still be wrong. Inferred transfers retain travelling Elo and are excluded from league comparisons.</p>
+<p>We use each provider’s own team IDs and confirmed renames. Matching names with different IDs count as inferred transfers if registration histories do not overlap. Common names can still be wrong. Inferred transfers retain travelling Elo and are excluded from league comparisons.</p>
 <p>One team with a matching ID or confirmed rename can support a preliminary estimate. It needs at least ten rated games in each league and a gap of 1 to 180 days between leagues. Estimates based on one or two teams are preliminary. We use the shorter league history to set the sample size, taking the last games before the move and the first games after. The ten-game option limits that sample. The table always covers each team’s full history in that league.</p>
 <p>Each win earns one point and each draw earns half. For every game we calculate how many points a 1,500-rated team would expect against that opponent, using their local Elo before kick-off. We add those expectations and subtract the total from the points earned. A positive difference means the team beat that benchmark.</p>
 <p>Estimated strength is the Elo that best explains the team’s results against those opponents, with a starting assumption of 1,500 that matters less as evidence builds. Games against opponents with fewer than ten prior matches have half weight in this estimate. The points totals above count every eligible game equally.</p>
@@ -36,4 +42,4 @@
 <h2 id="title"></h2><p id="dates"></p>
 <label>Find a team<input id="query" type="search" placeholder="Search current and former names"></label>
 <div class="scroll"><table><thead><tr><th>Team</th><th>Games</th><th>Local Elo</th><th>Est. strength</th><th>Local peak</th><th>Entry</th><th>Exit</th><th>Last game</th><th>Other leagues</th></tr></thead><tbody id="rows"></tbody></table></div>
-</div></section></main><script src="compare.js?v=gap1"></script></body></html>
+</div></section></main><script src="compare.js?v=l5a"></script></body></html>
