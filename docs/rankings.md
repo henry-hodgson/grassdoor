@@ -1,10 +1,30 @@
 # Grassfloor team rankings
-The initial Oval Wednesday 7-a-side pilot is a derived snapshot of 200 rated fixtures across three 2026 seasons, 11 March through 16 December. 16 teams (14 active). The input was the previously calculated 2026 Elo and match-by-match rating history CSV; this site publishes derived ratings and last-match-of-month points, not the bulk fixture records. West Jam is a user-confirmed alias of AFC Jest Wam. Current divisions reflect the last rated division. Ratings start at 1500, K=32, W/D/L only. Peak includes the initial rating. Exclude empty slots and known administrative results; further walkover audit required. Teams with fewer than ten matches are provisional.
 
-## Before public launch
-Confirm permission or other appropriate basis for reuse of PlayFootball data; do not perform bulk automated collection without reviewing provider terms and database rights. The six-year archive has not been imported. The 2026 ratings are not definitive all-time records. This is not a live feed.
+The Oval Wednesday 7-a-side snapshot covers 9 December 2020 to 16 December 2026. It contains 1,612 rated matches in 21 seasons, 41 teams and 14 current members. The first season is partial (five Premier League results). Both divisions are represented from 2021. The 2026 season 3 snapshot is in progress.
 
-## Backfill / future updates
+## Reproduction
+
+Use PlayFootball league 3786 and the [standings](https://portal.playfootball.net/Leagues/Standings?LeagueId=3786&SeasonId=187&DivisionId=15247) results tables. Replace SeasonId and DivisionId with the values below. In each row the IDs are season, Premier League, Championship.
+
+```text
+2020   158/11843/-
+2021   164/11934/11935 166/12226/12227 167/12411/12412
+2022   169/12598/12599 170/12794/12795 171/12964/12965 172/13156/13157
+2023   174/13384/13385 175/13569/13570 176/13846/13847
+2024   180/14042/14043 181/14237/14238 182/14460/14461 183/14640/14641
+2025   185/14878/14879 186/15068/15069 187/15247/15248
+2026   190/15486/15487 191/16660/16661 192/16866/16867
+```
+
+Use scored matches only. Deduplicate by scoreboard fixture ID. Of 1,660 scored rows, six were duplicates and 41 additional matches involved advertised vacancies. Preserve the pilot exclusion of apparent forfeit 680638. Retain other numeric results between named teams, including 8–0 scores that might be administrative. Check these if confirmed forfeit data becomes available.
+
+Use provider team IDs for identity and retain West Jam as an alias of AFC Jest Wam. Replay by date and kickoff from 1500 with K=32, standard 400-point Elo scale and win/draw/loss only. Keep full precision until display or export. Peak includes the starting value. Record the first date of a new peak and the last rating of each played month. Teams with fewer than ten matches are provisional. Use membership of season 192 for active status and last rated division for former teams.
+
+The three 2026 seasons alone reproduce the old 200-match snapshot's final and peak ratings to two decimals. With earlier seasons included, Ball Bashers FC (45719) have 81 matches, peak 1761.64 on 12 November 2025 and last match 4 March 2026.
+
+
+## Future updates
+
 Use stable competition and team IDs, verified aliases, provider fixture IDs and source URLs; ingest only completed genuine matches, deduplicate, replay all results in chronological order (deterministic ordering for same-day games), and regenerate every rating and peak. Use actual date-based monthly history and current league membership from verified standings. Recalculate from the earliest available date rather than appending earlier games to existing ratings. The JSON contract is competition metadata plus teams with id, name, aliases, active, division, elo, peak, matches, lastRated and history [{month,rating}]. Update coverage copy and SEO descriptions when adding new periods or venues. Store permissioned raw fixtures separately from the public snapshot. Keep the legacy database score column and analytics session key unchanged for compatibility; user-facing brand is Grassfloor.
 
 ## Smoke test
