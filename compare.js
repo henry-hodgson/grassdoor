@@ -2,7 +2,7 @@
 const el=id=>document.getElementById(id)
 const write=(id,value)=>{el(id).textContent=value}
 const when=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
-const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/comparison.json'
+const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/comparison.json?v=b23a595'
 async function get(path){
   const response=await fetch(path,{signal:AbortSignal.timeout(12000)})
   if(!response.ok)throw Error('Archive unavailable')
@@ -14,7 +14,7 @@ function show({leagues:L,teams:T,status:s},backup){
   const one=el('one'),two=el('two'),query=el('query')
   const ids=Object.keys(L).sort((i,j)=>L[i].name.localeCompare(L[j].name))
   const label=i=>L[i].name+' · '+i
-  write('coverage',(backup?'Saved copy · ':'')+when(s.date)+' · '+s.rated.toLocaleString('en-GB')+' rated matches · '+ids.length+' leagues · '+s.tables+' tables checked. '+(s.pending?'Partial archive · '+s.pending+' pages queued. ':'End of linked pages. ')+(s.errors?s.errors+' fetch errors. ':'')+(s.unresolved?s.unresolved+' unresolved rows. ':'')+(s.halted?'Import paused.':''))
+  write('coverage',(backup?'Saved copy · ':'')+when(s.date)+' · '+s.rated.toLocaleString('en-GB')+' rated matches · '+ids.length+' leagues · '+s.tables+' tables checked. Partial historical coverage. '+(s.profilesExcluded?'Team profiles excluded by site crawl rules. ':'')+(s.pending?s.pending+' pages queued. ':'All indexed tables attempted. ')+(s.errors?s.errors+' fetch errors. ':'')+(s.unresolved?s.unresolved+' unresolved rows. ':'')+(s.halted?'Import paused.':''))
   for(const i of ids)one.add(new Option(label(i),i))
   one.value='3786'
   function aliases(t){
@@ -46,7 +46,7 @@ function show({leagues:L,teams:T,status:s},backup){
         const btn=document.createElement('button')
         btn.type='button'
         btn.textContent=L[i].name
-        btn.onclick=()=>{const old=one.value;one.value=i;choose(old);query.value=t.name;render();one.focus()}
+        btn.onclick=()=>{const old=one.value;el('filter').value='';el('filter').oninput();one.value=i;choose(old);query.value=t.name;render();one.focus()}
         other.append(btn,document.createElement('br'))
       }
     }
@@ -79,6 +79,17 @@ function show({leagues:L,teams:T,status:s},backup){
     query.value=''
     compare()
     render()
+  }
+  el('filter').oninput=()=>{
+    const term=el('filter').value.trim().toLowerCase()
+    const matching=ids.filter(i=>label(i).toLowerCase().includes(term))
+    one.replaceChildren()
+    for(const i of matching)one.add(new Option(label(i),i))
+    el('noResults').hidden=matching.length>0
+    if(!matching.length){
+      for(const i of ids)one.add(new Option(label(i),i))
+    }
+    choose()
   }
   one.onchange=()=>choose()
   two.onchange=compare
