@@ -20,7 +20,7 @@ jobs:
       - run: |
           git config user.name "Grassfloor rankings"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for count in 0 24 36 65; do
+          for count in 18; do
             python3 tools/playfootball/london5.py "$count"
             git add data/london5
           git diff --cached --quiet || git commit -m "Save London 5-a-side coverage"

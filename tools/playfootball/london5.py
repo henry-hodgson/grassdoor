@@ -28,7 +28,7 @@ def get(host,path):
 
 from collections import Counter
 from import_results import CACHE, EMPTY
-from compare import calculate
+from compare import calculate, format_of
 OFFSET=1000000
 KIT=re.compile(r'\s*\((?:(?:light|dark|royal|navy|sky|black|blue|white|red|purple|yellow|green|claret|gold|orange|pink|grey|gray|maroon|turquoise|lime|shirts?|stripes?|and|/|&|-|\s)+)\)\s*$',re.I)
 def side(node,key):
@@ -98,7 +98,7 @@ def discover(limit):
         by_league.setdefault(seeds[tid][1][1],[]).append(tid)
     for tid in [ts[i] for i in range(len(seeds)) for ts in by_league.values() if i<len(ts)]:
         cached=(CACHE/'london5'/'past'/f'{tid}.json').exists()
-        if not cached and calls>=limit:continue
+        if not cached and (calls>=limit or seeds[tid][1][1] not in (51,52,65,67,68,69,102,115,116,125)):continue
         try:
             if not cached:calls+=1
             links.update(past(tid,seeds[tid][1]))
@@ -128,10 +128,17 @@ def collect(links):
         if re.search(r"[567][- ]a[- ]side",label,re.I):
             name+=' '+re.search(r"[567][- ]a[- ]side",label,re.I)[0] if not re.search(r"[567][- ]a[- ]side",name,re.I) else ''
         if name:labels.setdefault(l,name)
-        if re.search(r'202[12]',label) or (400<=s<600):keys[d,l,s]=None
+        if re.search(r'202[12]',label) or (400<=s<600) or (l in (51,52,65,67,68,69,102,115,116,125) and '2023' in label):keys[d,l,s]=None
     for league_id,title in {"8":"Battersea (Harris Academy) Monday 5-a-side","9":"Battersea (Harris Academy) Wednesday Premiership 5-a-side","13":"Clapham North Tuesday League","28":"Clapham Junction Thursday","35":"Brixton Sunday Premiership","63":"Brixton EGA Thursday 5-a-side","65":"London Bridge Monday Premiership","67":"London Bridge (Marl. Gardens) Tuesday Championship 5-a-side","69":"London Bridge Thursday (MG) Tier 2","70":"Brixton MLC Monday 5-a-side","76":"Battersea Wednesday Championship","84":"Shoreditch Thursday Premiership 5-a-side","129":"Kings Cross (Calthorpe Garden)"}.items():
         if int(league_id) not in labels or 'a-side' in title:
             labels[int(league_id)]=title
+    formats={}
+    for token,label in links.items():
+        size=format_of(label)
+        if size:formats.setdefault(int(token.split('/')[1]),set()).add(size)
+    for league,sizes in formats.items():
+        if len(sizes)==1 and league in labels and not format_of(labels[league]):
+            labels[league]+=f' {next(iter(sizes))}-a-side'
     stats=Counter()
     yearCounts=Counter()
     west=[]
@@ -159,7 +166,7 @@ def collect(links):
         for date,a,x,b,y,z in rows:
             if any(re.search(r'^bye\b|^team name tbc|^tbc$|^no (game|fixture)',n,re.I) for n in [x,y]):
                 stats['byes']+=1;continue
-            if any(re.search('west.{0,5}jam|jest.{0,5}wam|westham|west ham|jam fc',n,re.I) for n in [x,y]):west.append([token,title,date,a,x,b,y,z])
+            if any(re.search(r'west.{0,5}jam|jest.{0,5}wam|westham|west ham|jam fc|we[s5]t\s*j|\bjam\b',n,re.I) for n in [x,y]):west.append([token,title,date,a,x,b,y,z])
             signature=(league,date,a,b,z)
             if signature in seen:stats['duplicates']+=1;continue
             seen.add(signature)
@@ -172,6 +179,6 @@ def collect(links):
 
 if __name__=='__main__':
     import sys
-    data=collect(discover(int(sys.argv[1])))
+    data=collect(discover(int(sys.argv[1]) if len(sys.argv)>1 else 0))
     output=calculate(data)
     save(OUT/'comparison.json',output)
