@@ -21,4 +21,15 @@ class Tests(unittest.TestCase):
             out=calculate(dict(games=games,titles={'1/1/1':"Cup 7's",'2/1/1':f"League {size}'s"},status={}))
             self.assertEqual(out['teams'][2][0]['start'],out['teams'][1][0]['travel'] if carry else 1500)
             self.assertEqual(out['leagues'][2]['links'],int(carry))
-            self.assertEqual(out['leagues'][2]['offset']>0,carry)
+            self.assertNotIn('offset',out['leagues'][2])
+            if carry:
+                self.assertEqual(out['teams'][1][0]['closing']['w'],6)
+                self.assertEqual(out['teams'][2][0]['opening']['l'],6)
+
+    def test_late_form_does_not_change_transfer(self):
+        games=[[l*100+i,f'2025-0{l}-{i:02}','12:00',l,1,1,1,'Club',l+10,'Opp'+str(l),1 if i>10 else -1]
+               for l in [1,2] for i in range(1,21)]
+        out=calculate(dict(games=games,titles={'1/1/1':"Cup 7's",'2/1/1':"League 7's"},status={}))
+        self.assertEqual(out['teams'][1][0]['closing']['w'],10)
+        self.assertEqual(out['teams'][2][0]['opening']['l'],10)
+        self.assertEqual(out['teams'][2][0]['opening']['last'],'2025-02-10')

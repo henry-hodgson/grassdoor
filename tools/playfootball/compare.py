@@ -1,8 +1,7 @@
-"""Replay results by format and estimate differences between connected leagues."""
+"""Replay results by format and summarise results around transfers."""
 from collections import defaultdict
 from itertools import combinations
 import re, json, unicodedata
-from datetime import date
 from import_results import CACHE, OUT, save, clean
 
 def format_of(title):
@@ -45,6 +44,7 @@ def calculate(data):
         return k if links.get(k) in blocked else links.get(k,k)
     local=defaultdict(lambda:1500.)
     shared=defaultdict(lambda:1500.)
+    results=defaultdict(list)
     history=defaultdict(dict)
     def update(pool,i,j,z):
         delta=32*((1+z)/2-1/(1+10**((pool[j]-pool[i])/400)))
@@ -58,6 +58,8 @@ def calculate(data):
             r=history[key].setdefault(l,dict(first=day,peak=1500.,date=day,games=0,start=round(shared[key]),ids=set()))
             r.update(name=n,last=day,games=r['games']+1)
             r['ids'].add(tid)
+        results[l,i].append((day,z))
+        results[l,j].append((day,-z))
         update(shared,i,j,z)
         update(local,(l,i),(l,j),z)
         for key in (i,j):
@@ -73,26 +75,21 @@ def calculate(data):
         for l,r in records.items():
             r.update(peak=round(r['peak']),ids=sorted(r['ids']),club=k,other=[m for m in records if m!=l],
                      match='Name inferred' if inferred else 'Confirmed rename' if {44810,46397}<=allids else 'Overlap · separate' if any(identity(i) in uncertain for i in allids) else 'Team ID')
+            if len(records)>1:
+                series=results[l,(f,k)]
+                def form(window):
+                    return dict(first=window[0][0],last=window[-1][0],
+                                w=sum(z==1 for _,z in window),d=sum(z==0 for _,z in window),
+                                l=sum(z==-1 for _,z in window))
+                r.update(opening=form(series[:10]),closing=form(series[-10:]))
             rows[l].append(r)
         for (l,a),(m,b) in combinations(records.items(),2):
             n=min(a['games'],b['games'])
             if n<5:continue
-            gap=max(0,(date.fromisoformat(b['first'])-date.fromisoformat(a['last'])).days)
-            w=min(n/15,1)*(.35 if inferred else 1)/(len(records)-1)/(1+gap/365)
-            # strength(l) + local(l) = strength(m) + local(m)
-            diff=b['elo']-a['elo']
-            edges[l].append((m,w,diff))
-            edges[m].append((l,w,-diff))
+            edges[l].append(m)
+            edges[m].append(l)
             counts[l].add(k)
             counts[m].add(k)
-    offsets=dict.fromkeys(leagues,0.)
-    for _ in range(150):
-        change=0
-        for l in leagues:
-            val=sum(w*(offsets[m]+d) for m,w,d in edges[l])/(1+sum(w for m,w,d in edges[l]))
-            change=max(change,abs(val-offsets[l]))
-            offsets[l]=val
-        if change<.001:break
     for l,info in leagues.items():
         seen=set()
         todo=[l]
@@ -100,8 +97,8 @@ def calculate(data):
             v=todo.pop()
             if v not in seen:
                 seen.add(v)
-                todo.extend(m for m,w,d in edges[v])
-        info.update(group=min(seen),links=len(counts[l]),offset=round(offsets[l]),direct=sorted(set(m for m,w,d in edges[l])))
+                todo.extend(edges[v])
+        info.update(group=min(seen),links=len(counts[l]),direct=sorted(set(edges[l])))
     return dict(status=data['status'],leagues=leagues,teams=rows)
 if __name__=='__main__':
     result=calculate(json.loads((CACHE/'input.json').read_text()))
