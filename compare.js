@@ -2,7 +2,7 @@
 const el=id=>document.getElementById(id)
 const write=(id,value)=>{el(id).textContent=value}
 const when=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
-const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/comparison.json?v=b23a595'
+const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/comparison.json?v=transfer10'
 async function get(path){
   const response=await fetch(path,{signal:AbortSignal.timeout(12000)})
   if(!response.ok)throw Error('Archive unavailable')
@@ -55,15 +55,39 @@ function show({leagues:L,teams:T,status:s},backup){
   function compare(){
     const a=L[one.value],b=L[two.value]
     write('evidence','')
-    if(!b || a.group!==b.group){
-      write('gap','No reliable comparison yet. These leagues need a chain of shared teams in the same format with at least five games per league.')
+    if(!b){write('gap','No second league available in this format.');return}
+    const pairs=T[one.value].map(t=>[t,T[two.value].find(r=>r.club===t.club)]).filter(([t,r])=>r)
+    const changes=[]
+    const form=f=>f.w+'W '+f.d+'D '+f.l+'L'
+    const score=f=>10*f.w+5*f.d
+    for(const [t,r] of pairs){
+      const [old,next,from,to]=t.first<=r.first?[t,r,a,b]:[r,t,b,a]
+      const label=old.name+(old.name===next.name?'':' → '+next.name)+' · '+old.match
+      const p=document.createElement('p')
+      el('evidence').append(p)
+      if(old.last>=next.first){
+        p.textContent=label+' · Overlapping dates, excluded from comparison.'
+        continue
+      }
+      const x=old.closing,y=next.opening
+      if(!x||!y){p.textContent=label+' · Transfer results unavailable.';continue}
+      const reason=old.match==='Name inferred'?'Inferred identity':Math.min(old.games,next.games)<10?'Fewer than ten games on one side':Date.parse(next.first)-Date.parse(old.last)>180*86400000?'More than 180 days between leagues':''
+      p.textContent=label+(reason?' · '+reason+' (excluded)':'')
+      for(const [league,f] of [[from,x],[to,y]]){
+        const line=document.createElement('small')
+        line.textContent=league.name+' · '+form(f)+' · '+when(f.first)+' – '+when(f.last)
+        p.append(line)
+      }
+      if(!reason)changes.push(t===old?score(x)-score(y):score(y)-score(x))
+    }
+    if(changes.length<3){
+      write('gap','Insufficient evidence to rank these leagues. '+(changes.length===1?'Only one qualifying team links them.':changes.length+' qualifying teams link them.')+' At least three are needed.')
       return
     }
-    const pairs=T[one.value].map(t=>[t,T[two.value].find(r=>r.club===t.club)]).filter(([t,r])=>r&&Math.min(t.games,r.games)>=5)
-    const diff=a.offset-b.offset
-    const desc=pairs.length===0?'Indirect estimate':pairs.length<3?'Tentative estimate':'Historical estimate'
-    write('gap',desc+' · '+(diff?(diff>0?a.name:b.name)+' rates about '+Math.abs(diff)+' Elo points higher.':'The estimated gap rounds to zero.'))
-    write('evidence',pairs.length?pairs.length+' shared '+(pairs.length===1?'team':'teams')+' with 5+ games each — '+pairs.map(([t,r])=>t.name+(r.name!==t.name?' / '+r.name:'')+' ('+t.match+')').join(', '):'These leagues are connected through other leagues. They have no qualifying team in common.')
+    changes.sort((x,y)=>x-y)
+    const mid=Math.floor(changes.length/2)
+    const diff=(changes[mid]+changes[changes.length-1-mid])/2
+    write('gap',changes.length+' qualifying teams · '+(diff?'Median result share was '+Math.abs(diff)+' percentage points higher in '+(diff>0?a.name:b.name)+'.':'Median difference in result share was zero.')+' This describes team performance around moves. Opponents and squads can differ.')
   }
   function choose(preferred){
     const a=L[one.value]

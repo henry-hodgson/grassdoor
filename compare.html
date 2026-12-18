@@ -15,20 +15,20 @@
 <main>
 <section class="rank-hero"><div class="container rank-hero-inner">
 <p class="eyebrow">PlayFootball · Experimental</p><h1>Compare leagues</h1>
-<p class="lead">See how teams performed before and after a move. Shared teams help estimate the gap between leagues.</p>
+<p class="lead">See how teams performed before and after a move. Compare their last ten games in one league with their first ten in the next.</p>
 <nav class="league-links"><a href="rankings.html">← London rankings</a><a href="https://portal.playfootball.net/ActionController/LeagueList">Source tables ↗</a></nav></div></section>
 <section class="container compare">
 <p id="coverage" role="status">Loading the latest archive…</p>
 <div id="panel" hidden>
 <label>Find a league<input id="filter" type="search" placeholder="Venue, weekday or league ID"></label><p id="noResults" hidden>No matches. Showing all leagues.</p><br><div class="fields"><label>League<select id="one"></select></label><label>Compare with<select id="two"></select></label></div>
 <p id="gap" aria-live="polite"></p>
-<p id="evidence"></p>
-<details><summary>How to read these estimates</summary>
+<div id="evidence"></div>
+<details><summary>How to read the comparison</summary>
 <p>Each team starts at 1,500. Local Elo stays in its league. Travelling Elo follows the team in the same format. Entry and exit show travelling Elo before its first and after its last recorded game in that league. Teams can play in several leagues at once. Fewer than ten games is provisional.</p>
-<p>We use PlayFootball team IDs and confirmed renames. Matching names with different IDs count as inferred transfers if registration histories do not overlap. Common names can still be wrong. Inferred transfers carry less weight in the estimate.</p>
-<p>We compare final local Elo for teams with at least five rated matches in each league, reducing the weight of long gaps and small samples. Estimates move towards zero when evidence is limited. They cover the full recorded history, so squad changes and different seasons can distort them. A connection through another league is indirect.</p>
+<p>We use PlayFootball team IDs and confirmed renames. Matching names with different IDs count as inferred transfers if registration histories do not overlap. Common names can still be wrong. Inferred transfers retain travelling Elo and are excluded from league comparisons.</p>
+<p>We show a summary only when at least three teams with matching IDs or confirmed renames played ten rated games in each league and moved within 180 days without overlapping dates. Each team's final ten results before the move and first ten after it count equally. Result share gives one point for a win and half for a draw, expressed as a percentage of available points. We use the median of the teams’ differences. Individual records below ten games show all available results. Later form cannot change the first ten.</p>
 <p>Wins, draws and losses count equally regardless of margin. We skip exact 8–0 and 0–8 results, known vacancies and one flagged forfeit. Some genuine wins may be excluded. The archive follows published links and may miss older or discontinued leagues.</p></details>
 <h2 id="title"></h2><p id="dates"></p>
 <label>Find a team<input id="query" type="search" placeholder="Search current and former names"></label>
 <div class="scroll"><table><thead><tr><th>Team</th><th>Games</th><th>Local Elo</th><th>Local peak</th><th>Entry</th><th>Exit</th><th>Last game</th><th>Other leagues</th></tr></thead><tbody id="rows"></tbody></table></div>
-</div></section></main><script src="compare.js?v=2"></script></body></html>
+</div></section></main><script src="compare.js?v=transfer10"></script></body></html>
