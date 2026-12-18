@@ -11,6 +11,11 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        with:
+          path: .grassfloor-cache/london5
+          key: london5-v1-${{ github.run_id }}
+          restore-keys: london5-v1-
       - run: python3 -m pip install beautifulsoup4==4.13.4
       - run: python3 tools/playfootball/london5.py
       - run: |
