@@ -14,6 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
-      - uses: actions/checkout@v4
-      - name: Verify the directory and sample three tables
-        run: python3 tools/playfootball/import_results.py --limit 3
+      - uses: actions/checkout@v5
+      - uses: actions/cache/restore@v4
+        with:
+          path: .grassfloor-cache
+          key: pf1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: pf1-
+      - run: python3 tools/playfootball/import_results.py --limit 70
+      - uses: actions/cache/save@v4
+        with:
+          path: .grassfloor-cache
+          key: pf1-${{ github.run_id }}-${{ github.run_attempt }}

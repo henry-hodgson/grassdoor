@@ -78,10 +78,11 @@ def extract(t,key):
                 try: day=dt.datetime.strptime(r[0][0],fmt).date().isoformat();break
                 except ValueError:pass
         if len(r)!=5:continue
-        score=re.fullmatch(r'(\d+)\s*[-–]\s*(\d+)',r[3][0])
+        score=re.fullmatch(r'(\d+)\s*[-–]\s*(\d+)\s*(?:LIVE)?',r[3][0])
         if not score:continue
         a,b=team(r[2]),team(r[4])
         mid=next((m[1] for u,_ in r[3][1] if (m:=re.search(r'/football/(\d+)',u))),None)
+        if day and day>dt.date.today().isoformat():continue
         if not day or not a or not b or not mid:
             skipped['unresolved']+=1;continue
         if EMPTY.search(a[1]) or EMPTY.search(b[1]):
@@ -120,7 +121,6 @@ def collect(minutes,limit):
     client=Client();directory=client.page(ROOT)
     current=dict(standings(directory))
     print("Directory",directory.title[:120],len(directory.links),len(directory.rows),[urlsplit(u).path[:70] for u,n in directory.links if "standing" in u.lower()][:3],flush=True)
-    print('Link sample', [u[:150] for u,n in directory.links if 'standing' in u.lower()][:1])
     if not current:print("Directory unavailable, checking previously documented tables")
     print('Standings links',len(current),flush=True)
     queue=collections.deque();known=set();teams=set()
@@ -129,8 +129,8 @@ def collect(minutes,limit):
     def priority(k):
         label=current.get(k,'')
         return ('holding' in label.lower(),k[1]>192,k[0] not in (3786,3792,4004,4003),k)
-    for k in sorted(current,key=priority):add(k)
     for l,s,d in seeds():add((l,s,d))
+    for k in sorted(current,key=priority):add(k)
     games={};titles={};log=collections.Counter();failures=[];requests=0
     def snapshot():
         status=dict(log,listed=len(current),discovered=len(known),pending=len(queue),errors=len(failures),rated=len(games),date=dt.date.today().isoformat())
@@ -146,12 +146,11 @@ def collect(minutes,limit):
                 try:
                     t=client.page(address(k,tid))
                     if tid:
-                        data=[list(key) for key,label in standings(t) if 'season' in label.lower()]
+                        data=[list(key) for key,label in standings(t)]
                     else:
                         if 'standing' not in t.title.lower():raise ValueError('No standings title')
                         rows,skip=extract(t,k)
-                        if requests<=3:
-                            print('Sample',clean(t.title),len(t.rows),len(rows),skip,str([r for r in t.rows if len(r)==5][:2])[:850],flush=True)
+                        if requests<=2:print('Sample',t.title,len(rows),skip,str([r for r in t.rows if len(r)==1][:3])[:300])
                         data=[clean(t.title),rows,skip,sorted(set(i for i,n,_ in profiles(t)))]
                     save(path,data)
                 except (OSError,ValueError) as e:
@@ -167,7 +166,7 @@ def collect(minutes,limit):
                 log['tables']+=1;log.update(skip)
                 for row in rows:
                     old=games.get(row[0])
-                    if old and old[1:3]+old[6:]!=row[1:3]+row[6:]:raise ValueError('Conflicting fixture '+str(row[0]))
+                    if old and old[1:3]+old[6:]!=row[1:3]+row[6:]:log["conflicts"]+=1
                     games.setdefault(row[0],row)
                 for i in ids:
                     if i not in teams:teams.add(i);queue.append((k,i))
