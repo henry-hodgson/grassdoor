@@ -2,12 +2,12 @@
 const el=id=>document.getElementById(id)
 const write=(id,value)=>{el(id).textContent=value}
 const when=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
-const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/comparison.json?v=transfer10'
+const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/comparison.json?v=4574286'
 async function get(path){
   const response=await fetch(path,{signal:AbortSignal.timeout(12000)})
   if(!response.ok)throw Error('Archive unavailable')
   const d=await response.json()
-  if(!d.teams?.[3786]?.length || !d.status?.rated)throw Error('Incomplete archive')
+  if(!d.teams?.[3786]?.length || !d.status?.rated || !Object.values(d.teams).some(rows=>rows.some(t=>t.opening && t.closing)))throw Error('Incomplete archive')
   return d
 }
 function show({leagues:L,teams:T,status:s},backup){
@@ -121,4 +121,4 @@ function show({leagues:L,teams:T,status:s},backup){
   choose('3792')
   el('panel').hidden=false
 }
-get(remote).then(d=>show(d,false)).catch(()=>get('data/playfootball/comparison.json').then(d=>show(d,true))).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))
+get(remote).then(d=>show(d,false)).catch(()=>get('data/playfootball/comparison.json?v=4574286').then(d=>show(d,true))).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))
