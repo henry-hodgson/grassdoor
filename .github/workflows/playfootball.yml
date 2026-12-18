@@ -15,15 +15,5 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-      - name: Collect public results and build comparisons
-        run: |
-          python3 tools/playfootball/import_results.py --minutes 330
-          python3 tools/playfootball/compare.py
-      - name: Save derived rankings to the archive branch
-        if: github.ref == 'refs/heads/grassfloor/playfootball-archive'
-        run: |
-          git config user.name "Grassfloor rankings"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/playfootball
-          git diff --cached --quiet || git commit -m "Refresh PlayFootball coverage and comparisons"
-          git push origin HEAD:refs/heads/grassfloor/playfootball-archive
+      - name: Verify the directory and sample three tables
+        run: python3 tools/playfootball/import_results.py --limit 3
