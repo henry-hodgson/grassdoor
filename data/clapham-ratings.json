@@ -3,7 +3,7 @@
   "competition": "Clapham Junction Tuesday 6-a-side",
   "from": "2024-08-06",
   "through": "2026-12-08",
-  "ratedMatches": 580,
+  "ratedMatches": 579,
   "seasons": 7,
   "startingElo": 1500,
   "k": 32,
@@ -14,8 +14,8 @@
       "aliases": [],
       "active": true,
       "division": "Tuesday 6-a-side",
-      "elo": 1721.44,
-      "peak": 1721.44,
+      "elo": 1721.15,
+      "peak": 1721.15,
       "matches": 97,
       "history": [
         {
@@ -80,59 +80,59 @@
         },
         {
           "month": "2025-11",
-          "rating": 1549.39
+          "rating": 1549.41
         },
         {
           "month": "2025-12",
-          "rating": 1536.96
+          "rating": 1536.98
         },
         {
           "month": "2026-01",
-          "rating": 1552.32
+          "rating": 1553.06
         },
         {
           "month": "2026-02",
-          "rating": 1564.26
+          "rating": 1564.96
         },
         {
           "month": "2026-03",
-          "rating": 1618.59
+          "rating": 1619.06
         },
         {
           "month": "2026-04",
-          "rating": 1643.04
+          "rating": 1643.48
         },
         {
           "month": "2026-05",
-          "rating": 1635.13
+          "rating": 1635.52
         },
         {
           "month": "2026-06",
-          "rating": 1661.32
+          "rating": 1661.61
         },
         {
           "month": "2026-07",
-          "rating": 1704.96
+          "rating": 1705
         },
         {
           "month": "2026-08",
-          "rating": 1691.47
+          "rating": 1691.59
         },
         {
           "month": "2026-09",
-          "rating": 1673.65
+          "rating": 1673.59
         },
         {
           "month": "2026-10",
-          "rating": 1650.03
+          "rating": 1649.85
         },
         {
           "month": "2026-11",
-          "rating": 1694.51
+          "rating": 1694.32
         },
         {
           "month": "2026-12",
-          "rating": 1721.44
+          "rating": 1721.15
         }
       ],
       "firstRated": "2024-08-06",
@@ -145,9 +145,9 @@
       "aliases": [],
       "active": true,
       "division": "Tuesday 6-a-side",
-      "elo": 1715.13,
-      "peak": 1736.38,
-      "matches": 49,
+      "elo": 1713.04,
+      "peak": 1733.85,
+      "matches": 48,
       "history": [
         {
           "month": "2025-09",
@@ -155,63 +155,63 @@
         },
         {
           "month": "2025-10",
-          "rating": 1569.78
+          "rating": 1557.15
         },
         {
           "month": "2025-11",
-          "rating": 1566.67
+          "rating": 1555.85
         },
         {
           "month": "2025-12",
-          "rating": 1575.75
+          "rating": 1565.36
         },
         {
           "month": "2026-01",
-          "rating": 1623.75
+          "rating": 1614.76
         },
         {
           "month": "2026-02",
-          "rating": 1622.61
+          "rating": 1615.1
         },
         {
           "month": "2026-03",
-          "rating": 1650.47
+          "rating": 1644.08
         },
         {
           "month": "2026-04",
-          "rating": 1661.42
+          "rating": 1655.74
         },
         {
           "month": "2026-05",
-          "rating": 1696.69
+          "rating": 1691.81
         },
         {
           "month": "2026-06",
-          "rating": 1688.5
+          "rating": 1684.08
         },
         {
           "month": "2026-07",
-          "rating": 1701.47
+          "rating": 1697.68
         },
         {
           "month": "2026-08",
-          "rating": 1696.31
+          "rating": 1692.9
         },
         {
           "month": "2026-09",
-          "rating": 1704.51
+          "rating": 1701.59
         },
         {
           "month": "2026-10",
-          "rating": 1736.38
+          "rating": 1733.85
         },
         {
           "month": "2026-11",
-          "rating": 1721.72
+          "rating": 1719.46
         },
         {
           "month": "2026-12",
-          "rating": 1715.13
+          "rating": 1713.04
         }
       ],
       "firstRated": "2025-09-30",
@@ -224,7 +224,7 @@
       "aliases": [],
       "active": true,
       "division": "Tuesday 6-a-side",
-      "elo": 1656.98,
+      "elo": 1656.59,
       "peak": 1679.48,
       "matches": 97,
       "history": [
@@ -290,59 +290,59 @@
         },
         {
           "month": "2025-11",
-          "rating": 1667.86
+          "rating": 1667.36
         },
         {
           "month": "2025-12",
-          "rating": 1649.71
+          "rating": 1649.24
         },
         {
           "month": "2026-01",
-          "rating": 1666.4
+          "rating": 1666.25
         },
         {
           "month": "2026-02",
-          "rating": 1641.68
+          "rating": 1641.16
         },
         {
           "month": "2026-03",
-          "rating": 1589.6
+          "rating": 1589.18
         },
         {
           "month": "2026-04",
-          "rating": 1566.9
+          "rating": 1566.76
         },
         {
           "month": "2026-05",
-          "rating": 1575.28
+          "rating": 1574.93
         },
         {
           "month": "2026-06",
-          "rating": 1604.8
+          "rating": 1604.32
         },
         {
           "month": "2026-07",
-          "rating": 1598.9
+          "rating": 1598.47
         },
         {
           "month": "2026-08",
-          "rating": 1611.43
+          "rating": 1611.11
         },
         {
           "month": "2026-09",
-          "rating": 1626.05
+          "rating": 1625.64
         },
         {
           "month": "2026-10",
-          "rating": 1631.62
+          "rating": 1631.28
         },
         {
           "month": "2026-11",
-          "rating": 1651.24
+          "rating": 1650.82
         },
         {
           "month": "2026-12",
-          "rating": 1656.98
+          "rating": 1656.59
         }
       ],
       "firstRated": "2024-08-06",
@@ -355,8 +355,8 @@
       "aliases": [],
       "active": true,
       "division": "Tuesday 6-a-side",
-      "elo": 1618.15,
-      "peak": 1638.11,
+      "elo": 1617.8,
+      "peak": 1637.69,
       "matches": 64,
       "history": [
         {
@@ -389,55 +389,55 @@
         },
         {
           "month": "2025-12",
-          "rating": 1598.41
+          "rating": 1598.78
         },
         {
           "month": "2026-01",
-          "rating": 1559.09
+          "rating": 1558.99
         },
         {
           "month": "2026-02",
-          "rating": 1595.58
+          "rating": 1595.46
         },
         {
           "month": "2026-03",
-          "rating": 1611.27
+          "rating": 1610.85
         },
         {
           "month": "2026-04",
-          "rating": 1628.83
+          "rating": 1628.43
         },
         {
           "month": "2026-05",
-          "rating": 1630.21
+          "rating": 1630.03
         },
         {
           "month": "2026-06",
-          "rating": 1601.93
+          "rating": 1601.79
         },
         {
           "month": "2026-07",
-          "rating": 1582.31
+          "rating": 1582.01
         },
         {
           "month": "2026-08",
-          "rating": 1638.11
+          "rating": 1637.69
         },
         {
           "month": "2026-09",
-          "rating": 1577.55
+          "rating": 1577.16
         },
         {
           "month": "2026-10",
-          "rating": 1630.79
+          "rating": 1630.54
         },
         {
           "month": "2026-11",
-          "rating": 1633.33
+          "rating": 1632.98
         },
         {
           "month": "2026-12",
-          "rating": 1618.15
+          "rating": 1617.8
         }
       ],
       "firstRated": "2025-05-20",
@@ -450,49 +450,49 @@
       "aliases": [],
       "active": true,
       "division": "Tuesday 6-a-side",
-      "elo": 1603.44,
-      "peak": 1660.09,
+      "elo": 1603.17,
+      "peak": 1659.85,
       "matches": 33,
       "history": [
         {
           "month": "2026-03",
-          "rating": 1498.47
+          "rating": 1498.2
         },
         {
           "month": "2026-04",
-          "rating": 1506.17
+          "rating": 1505.92
         },
         {
           "month": "2026-05",
-          "rating": 1540.01
+          "rating": 1539.81
         },
         {
           "month": "2026-06",
-          "rating": 1550.87
+          "rating": 1550.7
         },
         {
           "month": "2026-07",
-          "rating": 1558.87
+          "rating": 1558.69
         },
         {
           "month": "2026-08",
-          "rating": 1589.34
+          "rating": 1589.04
         },
         {
           "month": "2026-09",
-          "rating": 1653.56
+          "rating": 1653.3
         },
         {
           "month": "2026-10",
-          "rating": 1615.73
+          "rating": 1615.55
         },
         {
           "month": "2026-11",
-          "rating": 1602.27
+          "rating": 1602.07
         },
         {
           "month": "2026-12",
-          "rating": 1603.44
+          "rating": 1603.17
         }
       ],
       "firstRated": "2026-03-10",
@@ -505,8 +505,8 @@
       "aliases": [],
       "active": false,
       "division": "Tuesday 6-a-side",
-      "elo": 1596.56,
-      "peak": 1653.17,
+      "elo": 1596.09,
+      "peak": 1653.5,
       "matches": 64,
       "history": [
         {
@@ -575,15 +575,15 @@
         },
         {
           "month": "2025-12",
-          "rating": 1653.17
+          "rating": 1653.5
         },
         {
           "month": "2026-01",
-          "rating": 1629.8
+          "rating": 1629.69
         },
         {
           "month": "2026-02",
-          "rating": 1596.56
+          "rating": 1596.09
         }
       ],
       "firstRated": "2024-08-06",
@@ -651,8 +651,8 @@
       "aliases": [],
       "active": true,
       "division": "Tuesday 6-a-side",
-      "elo": 1538.47,
-      "peak": 1700.99,
+      "elo": 1538.03,
+      "peak": 1700.59,
       "matches": 95,
       "history": [
         {
@@ -713,63 +713,63 @@
         },
         {
           "month": "2025-10",
-          "rating": 1607.27
+          "rating": 1606.69
         },
         {
           "month": "2025-11",
-          "rating": 1617.95
+          "rating": 1617.88
         },
         {
           "month": "2025-12",
-          "rating": 1640.69
+          "rating": 1640.63
         },
         {
           "month": "2026-01",
-          "rating": 1647.95
+          "rating": 1647.89
         },
         {
           "month": "2026-02",
-          "rating": 1652.63
+          "rating": 1652.18
         },
         {
           "month": "2026-03",
-          "rating": 1678.89
+          "rating": 1678.45
         },
         {
           "month": "2026-04",
-          "rating": 1687.95
+          "rating": 1687.78
         },
         {
           "month": "2026-05",
-          "rating": 1677.55
+          "rating": 1677.16
         },
         {
           "month": "2026-06",
-          "rating": 1681.62
+          "rating": 1681.28
         },
         {
           "month": "2026-07",
-          "rating": 1660.27
+          "rating": 1659.78
         },
         {
           "month": "2026-08",
-          "rating": 1608.9
+          "rating": 1608.44
         },
         {
           "month": "2026-09",
-          "rating": 1619.35
+          "rating": 1619.06
         },
         {
           "month": "2026-10",
-          "rating": 1586.61
+          "rating": 1586.23
         },
         {
           "month": "2026-11",
-          "rating": 1548.1
+          "rating": 1547.65
         },
         {
           "month": "2026-12",
-          "rating": 1538.47
+          "rating": 1538.03
         }
       ],
       "firstRated": "2024-08-06",
@@ -782,7 +782,7 @@
       "aliases": [],
       "active": false,
       "division": "Tuesday 6-a-side",
-      "elo": 1529.39,
+      "elo": 1529.55,
       "peak": 1586.92,
       "matches": 96,
       "history": [
@@ -848,59 +848,59 @@
         },
         {
           "month": "2025-11",
-          "rating": 1550.83
+          "rating": 1551.3
         },
         {
           "month": "2025-12",
-          "rating": 1555.46
+          "rating": 1555.91
         },
         {
           "month": "2026-01",
-          "rating": 1537.49
+          "rating": 1537.44
         },
         {
           "month": "2026-02",
-          "rating": 1555.43
+          "rating": 1555.02
         },
         {
           "month": "2026-03",
-          "rating": 1493.19
+          "rating": 1493.2
         },
         {
           "month": "2026-04",
-          "rating": 1512.71
+          "rating": 1512.49
         },
         {
           "month": "2026-05",
-          "rating": 1513.79
+          "rating": 1513.6
         },
         {
           "month": "2026-06",
-          "rating": 1505.9
+          "rating": 1505.75
         },
         {
           "month": "2026-07",
-          "rating": 1523.58
+          "rating": 1523.61
         },
         {
           "month": "2026-08",
-          "rating": 1500.16
+          "rating": 1500.17
         },
         {
           "month": "2026-09",
-          "rating": 1490.99
+          "rating": 1491.04
         },
         {
           "month": "2026-10",
-          "rating": 1494.09
+          "rating": 1494.12
         },
         {
           "month": "2026-11",
-          "rating": 1516.03
+          "rating": 1516.19
         },
         {
           "month": "2026-12",
-          "rating": 1529.39
+          "rating": 1529.55
         }
       ],
       "firstRated": "2024-08-06",
@@ -913,13 +913,13 @@
       "aliases": [],
       "active": true,
       "division": "Tuesday 6-a-side",
-      "elo": 1488.12,
+      "elo": 1488.11,
       "peak": 1500,
       "matches": 1,
       "history": [
         {
           "month": "2026-12",
-          "rating": 1488.12
+          "rating": 1488.11
         }
       ],
       "firstRated": "2026-12-08",
@@ -966,13 +966,13 @@
       "aliases": [],
       "active": true,
       "division": "Tuesday 6-a-side",
-      "elo": 1479.23,
+      "elo": 1479.32,
       "peak": 1500,
       "matches": 1,
       "history": [
         {
           "month": "2026-12",
-          "rating": 1479.23
+          "rating": 1479.32
         }
       ],
       "firstRated": "2026-12-08",
@@ -1018,8 +1018,8 @@
       "aliases": [],
       "active": true,
       "division": "Tuesday 6-a-side",
-      "elo": 1454.25,
-      "peak": 1530.23,
+      "elo": 1454.62,
+      "peak": 1530.24,
       "matches": 65,
       "history": [
         {
@@ -1044,63 +1044,63 @@
         },
         {
           "month": "2025-10",
-          "rating": 1462.58
+          "rating": 1463.16
         },
         {
           "month": "2025-11",
-          "rating": 1488.83
+          "rating": 1488.86
         },
         {
           "month": "2025-12",
-          "rating": 1502.67
+          "rating": 1502.68
         },
         {
           "month": "2026-01",
-          "rating": 1530.23
+          "rating": 1530.24
         },
         {
           "month": "2026-02",
-          "rating": 1503.55
+          "rating": 1503.92
         },
         {
           "month": "2026-03",
-          "rating": 1526.6
+          "rating": 1527.19
         },
         {
           "month": "2026-04",
-          "rating": 1466.88
+          "rating": 1467.12
         },
         {
           "month": "2026-05",
-          "rating": 1464.42
+          "rating": 1464.65
         },
         {
           "month": "2026-06",
-          "rating": 1438.19
+          "rating": 1438.57
         },
         {
           "month": "2026-07",
-          "rating": 1454.6
+          "rating": 1455.12
         },
         {
           "month": "2026-08",
-          "rating": 1452.46
+          "rating": 1452.84
         },
         {
           "month": "2026-09",
-          "rating": 1438.09
+          "rating": 1438.42
         },
         {
           "month": "2026-10",
-          "rating": 1459.73
+          "rating": 1460.1
         },
         {
           "month": "2026-11",
-          "rating": 1458.06
+          "rating": 1458.43
         },
         {
           "month": "2026-12",
-          "rating": 1454.25
+          "rating": 1454.62
         }
       ],
       "firstRated": "2025-05-20",
@@ -1113,49 +1113,49 @@
       "aliases": [],
       "active": true,
       "division": "Tuesday 6-a-side",
-      "elo": 1440.51,
+      "elo": 1440.85,
       "peak": 1500,
       "matches": 33,
       "history": [
         {
           "month": "2026-03",
-          "rating": 1434.57
+          "rating": 1434.91
         },
         {
           "month": "2026-04",
-          "rating": 1442.03
+          "rating": 1442.18
         },
         {
           "month": "2026-05",
-          "rating": 1423.93
+          "rating": 1424.06
         },
         {
           "month": "2026-06",
-          "rating": 1464.75
+          "rating": 1464.88
         },
         {
           "month": "2026-07",
-          "rating": 1441.75
+          "rating": 1442.05
         },
         {
           "month": "2026-08",
-          "rating": 1461.96
+          "rating": 1462.39
         },
         {
           "month": "2026-09",
-          "rating": 1417.19
+          "rating": 1417.46
         },
         {
           "month": "2026-10",
-          "rating": 1417.64
+          "rating": 1417.91
         },
         {
           "month": "2026-11",
-          "rating": 1422.3
+          "rating": 1422.66
         },
         {
           "month": "2026-12",
-          "rating": 1440.51
+          "rating": 1440.85
         }
       ],
       "firstRated": "2026-03-03",
@@ -1167,9 +1167,9 @@
       "aliases": [],
       "active": true,
       "division": "Tuesday 6-a-side",
-      "elo": 1413.88,
+      "elo": 1415.9,
       "peak": 1516,
-      "matches": 97,
+      "matches": 96,
       "history": [
         {
           "month": "2024-08",
@@ -1229,63 +1229,63 @@
         },
         {
           "month": "2025-10",
-          "rating": 1462.48
+          "rating": 1474.51
         },
         {
           "month": "2025-11",
-          "rating": 1422.5
+          "rating": 1433.07
         },
         {
           "month": "2025-12",
-          "rating": 1406.91
+          "rating": 1416.76
         },
         {
           "month": "2026-01",
-          "rating": 1426.03
+          "rating": 1434.44
         },
         {
           "month": "2026-02",
-          "rating": 1433.97
+          "rating": 1441.42
         },
         {
           "month": "2026-03",
-          "rating": 1478.11
+          "rating": 1484.36
         },
         {
           "month": "2026-04",
-          "rating": 1436.66
+          "rating": 1442.23
         },
         {
           "month": "2026-05",
-          "rating": 1432.47
+          "rating": 1437.28
         },
         {
           "month": "2026-06",
-          "rating": 1401.39
+          "rating": 1405.62
         },
         {
           "month": "2026-07",
-          "rating": 1345.06
+          "rating": 1348.65
         },
         {
           "month": "2026-08",
-          "rating": 1341.63
+          "rating": 1344.94
         },
         {
           "month": "2026-09",
-          "rating": 1355.88
+          "rating": 1358.71
         },
         {
           "month": "2026-10",
-          "rating": 1360.33
+          "rating": 1362.79
         },
         {
           "month": "2026-11",
-          "rating": 1393.11
+          "rating": 1395.21
         },
         {
           "month": "2026-12",
-          "rating": 1413.88
+          "rating": 1415.9
         }
       ],
       "firstRated": "2024-08-06",
@@ -1298,7 +1298,7 @@
       "aliases": [],
       "active": false,
       "division": "Tuesday 6-a-side",
-      "elo": 1371.9,
+      "elo": 1372.3,
       "peak": 1563.79,
       "matches": 64,
       "history": [
@@ -1360,23 +1360,23 @@
         },
         {
           "month": "2025-10",
-          "rating": 1448.78
+          "rating": 1449.36
         },
         {
           "month": "2025-11",
-          "rating": 1413.2
+          "rating": 1413.24
         },
         {
           "month": "2025-12",
-          "rating": 1390.72
+          "rating": 1390.74
         },
         {
           "month": "2026-01",
-          "rating": 1351.51
+          "rating": 1351.92
         },
         {
           "month": "2026-02",
-          "rating": 1371.9
+          "rating": 1372.3
         }
       ],
       "firstRated": "2024-08-06",
@@ -1460,7 +1460,7 @@
       "aliases": [],
       "active": true,
       "division": "Tuesday 6-a-side",
-      "elo": 1286.62,
+      "elo": 1287.13,
       "peak": 1500,
       "matches": 96,
       "history": [
@@ -1526,59 +1526,59 @@
         },
         {
           "month": "2025-11",
-          "rating": 1405.75
+          "rating": 1406.26
         },
         {
           "month": "2025-12",
-          "rating": 1413.16
+          "rating": 1413.24
         },
         {
           "month": "2026-01",
-          "rating": 1349.64
+          "rating": 1349.72
         },
         {
           "month": "2026-02",
-          "rating": 1346.94
+          "rating": 1347.35
         },
         {
           "month": "2026-03",
-          "rating": 1323.4
+          "rating": 1323.77
         },
         {
           "month": "2026-04",
-          "rating": 1312.68
+          "rating": 1313.22
         },
         {
           "month": "2026-05",
-          "rating": 1299.26
+          "rating": 1299.75
         },
         {
           "month": "2026-06",
-          "rating": 1273.51
+          "rating": 1273.89
         },
         {
           "month": "2026-07",
-          "rating": 1306.19
+          "rating": 1306.7
         },
         {
           "month": "2026-08",
-          "rating": 1311.71
+          "rating": 1312.17
         },
         {
           "month": "2026-09",
-          "rating": 1331.73
+          "rating": 1332.27
         },
         {
           "month": "2026-10",
-          "rating": 1311.44
+          "rating": 1311.9
         },
         {
           "month": "2026-11",
-          "rating": 1296.17
+          "rating": 1296.68
         },
         {
           "month": "2026-12",
-          "rating": 1286.62
+          "rating": 1287.13
         }
       ],
       "firstRated": "2024-08-06",
@@ -1590,7 +1590,7 @@
       "aliases": [],
       "active": false,
       "division": "Tuesday 6-a-side",
-      "elo": 1244.52,
+      "elo": 1244.95,
       "peak": 1515.26,
       "matches": 96,
       "history": [
@@ -1652,27 +1652,27 @@
         },
         {
           "month": "2025-10",
-          "rating": 1257.04
+          "rating": 1257.06
         },
         {
           "month": "2025-11",
-          "rating": 1242.35
+          "rating": 1242.11
         },
         {
           "month": "2025-12",
-          "rating": 1234.99
+          "rating": 1234.78
         },
         {
           "month": "2026-01",
-          "rating": 1284.38
+          "rating": 1284.21
         },
         {
           "month": "2026-02",
-          "rating": 1273.48
+          "rating": 1273.63
         },
         {
           "month": "2026-03",
-          "rating": 1286.98
+          "rating": 1286.96
         },
         {
           "month": "2026-04",
@@ -1680,40 +1680,41 @@
         },
         {
           "month": "2026-05",
-          "rating": 1301.39
+          "rating": 1301.61
         },
         {
           "month": "2026-06",
-          "rating": 1317.34
+          "rating": 1317.72
         },
         {
           "month": "2026-07",
-          "rating": 1312.18
+          "rating": 1312.47
         },
         {
           "month": "2026-08",
-          "rating": 1286.65
+          "rating": 1286.92
         },
         {
           "month": "2026-09",
-          "rating": 1301.58
+          "rating": 1301.95
         },
         {
           "month": "2026-10",
-          "rating": 1295.74
+          "rating": 1296.09
         },
         {
           "month": "2026-11",
-          "rating": 1253.3
+          "rating": 1253.73
         },
         {
           "month": "2026-12",
-          "rating": 1244.52
+          "rating": 1244.95
         }
       ],
       "firstRated": "2024-08-13",
       "lastRated": "2026-12-01",
       "peakDate": "2024-08-13"
     }
-  ]
+  ],
+  "excludedEightNil": 1
 }

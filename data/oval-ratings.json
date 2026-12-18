@@ -3,7 +3,7 @@
   "id": "oval-wednesday-7",
   "from": "2020-12-09",
   "through": "2026-12-16",
-  "ratedMatches": 1612,
+  "ratedMatches": 1461,
   "seasons": 21,
   "startingElo": 1500,
   "k": 32,
@@ -12,11 +12,10 @@
       "id": "exiles-athletic",
       "name": "Exiles Athletic",
       "aliases": [],
-      "elo": 1842.29,
-      "matches": 233,
-      "peak": 1932.54,
+      "elo": 1838.43,
+      "matches": 213,
+      "peak": 1895.52,
       "active": true,
-      "firstRated": "2021-03-31",
       "history": [
         {
           "month": "2021-03",
@@ -32,371 +31,372 @@
         },
         {
           "month": "2021-06",
-          "rating": 1517.94
+          "rating": 1517.53
         },
         {
           "month": "2021-07",
-          "rating": 1534.43
+          "rating": 1534.03
         },
         {
           "month": "2021-08",
-          "rating": 1560.88
+          "rating": 1560.49
         },
         {
           "month": "2021-09",
-          "rating": 1587.91
+          "rating": 1586.59
         },
         {
           "month": "2021-10",
-          "rating": 1599.36
+          "rating": 1588.28
         },
         {
           "month": "2021-11",
-          "rating": 1644.87
+          "rating": 1621.38
         },
         {
           "month": "2021-12",
-          "rating": 1648.1
+          "rating": 1626.37
         },
         {
           "month": "2022-01",
-          "rating": 1599.01
+          "rating": 1580.75
         },
         {
           "month": "2022-02",
-          "rating": 1617.98
+          "rating": 1601.36
         },
         {
           "month": "2022-03",
-          "rating": 1637.04
+          "rating": 1612.5
         },
         {
           "month": "2022-04",
-          "rating": 1642.5
+          "rating": 1619.96
         },
         {
           "month": "2022-05",
-          "rating": 1622.66
+          "rating": 1601.48
         },
         {
           "month": "2022-06",
-          "rating": 1620.01
+          "rating": 1598.44
         },
         {
           "month": "2022-07",
-          "rating": 1606.48
+          "rating": 1586.06
         },
         {
           "month": "2022-08",
-          "rating": 1620.59
+          "rating": 1601.07
         },
         {
           "month": "2022-09",
-          "rating": 1616.82
+          "rating": 1596.97
         },
         {
           "month": "2022-10",
-          "rating": 1593.6
+          "rating": 1587.72
         },
         {
           "month": "2022-11",
-          "rating": 1591.21
+          "rating": 1583.58
         },
         {
           "month": "2022-12",
-          "rating": 1611.98
+          "rating": 1603.36
         },
         {
           "month": "2023-01",
-          "rating": 1626.95
+          "rating": 1617.26
         },
         {
           "month": "2023-02",
-          "rating": 1694.53
+          "rating": 1666.62
         },
         {
           "month": "2023-03",
-          "rating": 1709.64
+          "rating": 1677.43
         },
         {
           "month": "2023-04",
-          "rating": 1638.82
+          "rating": 1609.25
         },
         {
           "month": "2023-05",
-          "rating": 1666.96
+          "rating": 1640.17
         },
         {
           "month": "2023-06",
-          "rating": 1675.23
+          "rating": 1649.77
         },
         {
           "month": "2023-07",
-          "rating": 1667.14
+          "rating": 1646.86
         },
         {
           "month": "2023-08",
-          "rating": 1713.99
+          "rating": 1694.16
         },
         {
           "month": "2023-09",
-          "rating": 1754.62
+          "rating": 1736.31
         },
         {
           "month": "2023-10",
-          "rating": 1757.07
+          "rating": 1738.72
         },
         {
           "month": "2023-11",
-          "rating": 1746.46
+          "rating": 1750.84
         },
         {
           "month": "2023-12",
-          "rating": 1774.28
+          "rating": 1779.86
         },
         {
           "month": "2024-01",
-          "rating": 1730.82
+          "rating": 1730.68
         },
         {
           "month": "2024-02",
-          "rating": 1741.57
+          "rating": 1738.82
         },
         {
           "month": "2024-03",
-          "rating": 1737.09
+          "rating": 1733.34
         },
         {
           "month": "2024-04",
-          "rating": 1716.79
+          "rating": 1711.22
         },
         {
           "month": "2024-05",
-          "rating": 1734.8
+          "rating": 1722.38
         },
         {
           "month": "2024-06",
-          "rating": 1775.38
+          "rating": 1763.25
         },
         {
           "month": "2024-07",
-          "rating": 1780.98
+          "rating": 1769.22
         },
         {
           "month": "2024-08",
-          "rating": 1789.64
+          "rating": 1766
         },
         {
           "month": "2024-09",
-          "rating": 1784.23
+          "rating": 1763.21
         },
         {
           "month": "2024-10",
-          "rating": 1802.64
+          "rating": 1782.09
         },
         {
           "month": "2024-11",
-          "rating": 1776.45
+          "rating": 1757.9
         },
         {
           "month": "2024-12",
-          "rating": 1788.24
+          "rating": 1769.86
         },
         {
           "month": "2025-01",
-          "rating": 1819.84
+          "rating": 1801.96
         },
         {
           "month": "2025-02",
-          "rating": 1853.76
+          "rating": 1830.79
         },
         {
           "month": "2025-03",
-          "rating": 1848.18
+          "rating": 1826.17
         },
         {
           "month": "2025-04",
-          "rating": 1873.71
+          "rating": 1842.34
         },
         {
           "month": "2025-05",
-          "rating": 1889.16
+          "rating": 1858.76
         },
         {
           "month": "2025-06",
-          "rating": 1883.8
+          "rating": 1855.99
         },
         {
           "month": "2025-07",
-          "rating": 1914.57
+          "rating": 1889.23
         },
         {
           "month": "2025-08",
-          "rating": 1904.36
+          "rating": 1867.94
         },
         {
           "month": "2025-09",
-          "rating": 1827.86
+          "rating": 1792.87
         },
         {
           "month": "2025-10",
-          "rating": 1851.14
+          "rating": 1818.18
         },
         {
           "month": "2025-11",
-          "rating": 1849.13
+          "rating": 1817.43
         },
         {
           "month": "2025-12",
-          "rating": 1877.04
+          "rating": 1839.34
         },
         {
           "month": "2026-01",
-          "rating": 1884.62
+          "rating": 1849.99
         },
         {
           "month": "2026-02",
-          "rating": 1897.12
+          "rating": 1863.56
         },
         {
           "month": "2026-03",
-          "rating": 1841.14
+          "rating": 1831.56
         },
         {
           "month": "2026-04",
-          "rating": 1807.28
+          "rating": 1819.62
         },
         {
           "month": "2026-05",
-          "rating": 1793
+          "rating": 1794.53
         },
         {
           "month": "2026-06",
-          "rating": 1792.03
+          "rating": 1814.28
         },
         {
           "month": "2026-07",
-          "rating": 1808.32
+          "rating": 1825.36
         },
         {
           "month": "2026-08",
-          "rating": 1834.07
+          "rating": 1845.2
         },
         {
           "month": "2026-09",
-          "rating": 1796.13
+          "rating": 1804.17
         },
         {
           "month": "2026-10",
-          "rating": 1821.24
+          "rating": 1827.18
         },
         {
           "month": "2026-11",
-          "rating": 1841.45
+          "rating": 1841.88
         },
         {
           "month": "2026-12",
-          "rating": 1842.29
+          "rating": 1838.43
         }
       ],
-      "peakDate": "2025-08-20",
+      "division": "Premier League",
+      "firstRated": "2021-03-31",
       "lastRated": "2026-12-16",
-      "division": "Premier League"
+      "peakDate": "2025-08-06"
     },
     {
       "id": "fc-cafe-sol",
       "name": "FC Café Sol",
       "aliases": [],
-      "elo": 1769.16,
-      "matches": 72,
-      "peak": 1772.09,
+      "elo": 1729.82,
+      "matches": 64,
+      "peak": 1732.71,
       "active": false,
-      "firstRated": "2021-07-14",
       "history": [
         {
           "month": "2021-07",
-          "rating": 1528.79
+          "rating": 1510.63
         },
         {
           "month": "2021-08",
-          "rating": 1577.77
+          "rating": 1563.81
         },
         {
           "month": "2021-09",
-          "rating": 1614.02
+          "rating": 1601.9
         },
         {
           "month": "2021-10",
-          "rating": 1648.22
+          "rating": 1628.07
         },
         {
           "month": "2021-11",
-          "rating": 1599.54
+          "rating": 1582
         },
         {
           "month": "2021-12",
-          "rating": 1617.65
+          "rating": 1600.6
         },
         {
           "month": "2022-01",
-          "rating": 1656.94
+          "rating": 1642.07
         },
         {
           "month": "2022-02",
-          "rating": 1633.56
+          "rating": 1620.09
         },
         {
           "month": "2022-03",
-          "rating": 1678.75
+          "rating": 1657.58
         },
         {
           "month": "2022-04",
-          "rating": 1675.28
+          "rating": 1655.51
         },
         {
           "month": "2022-05",
-          "rating": 1669.56
+          "rating": 1651.56
         },
         {
           "month": "2022-06",
-          "rating": 1683.86
+          "rating": 1656.28
         },
         {
           "month": "2022-07",
-          "rating": 1722.76
+          "rating": 1696.25
         },
         {
           "month": "2022-08",
-          "rating": 1662.83
+          "rating": 1654.26
         },
         {
           "month": "2022-09",
-          "rating": 1637.56
+          "rating": 1627.27
         },
         {
           "month": "2022-10",
-          "rating": 1672.74
+          "rating": 1660.69
         },
         {
           "month": "2022-11",
-          "rating": 1670.11
+          "rating": 1657.49
         },
         {
           "month": "2023-01",
-          "rating": 1693.15
+          "rating": 1679.51
         },
         {
           "month": "2023-02",
-          "rating": 1725.79
+          "rating": 1705.2
         },
         {
           "month": "2023-03",
-          "rating": 1769.16
+          "rating": 1729.82
         }
       ],
-      "peakDate": "2023-03-22",
+      "division": "Premier League",
+      "firstRated": "2021-07-28",
       "lastRated": "2023-03-29",
-      "division": "Premier League"
+      "peakDate": "2023-03-08"
     },
     {
       "id": "afc-jest-wam",
@@ -404,834 +404,829 @@
       "aliases": [
         "West Jam"
       ],
-      "elo": 1756.27,
-      "matches": 96,
-      "peak": 1756.27,
+      "elo": 1725.98,
+      "matches": 92,
+      "peak": 1725.98,
       "active": true,
-      "firstRated": "2024-07-24",
       "history": [
         {
           "month": "2024-07",
-          "rating": 1464.64
+          "rating": 1462.57
         },
         {
           "month": "2024-08",
-          "rating": 1529.03
+          "rating": 1509.53
         },
         {
           "month": "2024-09",
-          "rating": 1540.75
+          "rating": 1522.08
         },
         {
           "month": "2024-10",
-          "rating": 1585.04
+          "rating": 1565.05
         },
         {
           "month": "2024-11",
-          "rating": 1575
+          "rating": 1552.53
         },
         {
           "month": "2024-12",
-          "rating": 1561.09
+          "rating": 1539.7
         },
         {
           "month": "2025-01",
-          "rating": 1614.3
+          "rating": 1595.2
         },
         {
           "month": "2025-02",
-          "rating": 1607.15
+          "rating": 1571.64
         },
         {
           "month": "2025-03",
-          "rating": 1606.4
+          "rating": 1573.93
         },
         {
           "month": "2025-04",
-          "rating": 1590.92
+          "rating": 1560.59
         },
         {
           "month": "2025-05",
-          "rating": 1601.99
+          "rating": 1574.6
         },
         {
           "month": "2025-06",
-          "rating": 1608.84
+          "rating": 1581.44
         },
         {
           "month": "2025-07",
-          "rating": 1596.34
+          "rating": 1571.55
         },
         {
           "month": "2025-08",
-          "rating": 1586.31
+          "rating": 1563.74
         },
         {
           "month": "2025-09",
-          "rating": 1639.01
+          "rating": 1617.29
         },
         {
           "month": "2025-10",
-          "rating": 1646.97
+          "rating": 1625.38
         },
         {
           "month": "2025-11",
-          "rating": 1677.73
+          "rating": 1657.84
         },
         {
           "month": "2025-12",
-          "rating": 1701.5
+          "rating": 1682.39
         },
         {
           "month": "2026-01",
-          "rating": 1696.35
+          "rating": 1676.2
         },
         {
           "month": "2026-02",
-          "rating": 1651.31
+          "rating": 1633.18
         },
         {
           "month": "2026-03",
-          "rating": 1652.96
+          "rating": 1634.62
         },
         {
           "month": "2026-04",
-          "rating": 1703.56
+          "rating": 1685.69
         },
         {
           "month": "2026-05",
-          "rating": 1701.92
+          "rating": 1681.7
         },
         {
           "month": "2026-06",
-          "rating": 1704.86
+          "rating": 1670.72
         },
         {
           "month": "2026-07",
-          "rating": 1716.97
+          "rating": 1685.14
         },
         {
           "month": "2026-08",
-          "rating": 1720.4
+          "rating": 1687.92
         },
         {
           "month": "2026-09",
-          "rating": 1734.52
+          "rating": 1698.04
         },
         {
           "month": "2026-10",
-          "rating": 1729.2
+          "rating": 1694.96
         },
         {
           "month": "2026-11",
-          "rating": 1742.72
+          "rating": 1710.74
         },
         {
           "month": "2026-12",
-          "rating": 1756.27
+          "rating": 1725.98
         }
       ],
-      "lastRated": "2026-12-16",
       "division": "Premier League",
+      "firstRated": "2024-07-24",
+      "lastRated": "2026-12-16",
       "peakDate": "2026-12-16"
     },
     {
       "id": "netflix-skill",
       "name": "Netflix & Skill",
       "aliases": [],
-      "elo": 1731.11,
-      "matches": 208,
-      "peak": 1799.28,
+      "elo": 1713.18,
+      "matches": 187,
+      "peak": 1801.13,
       "active": true,
-      "firstRated": "2021-10-27",
       "history": [
         {
           "month": "2021-10",
-          "rating": 1512.34
+          "rating": 1512.81
         },
         {
           "month": "2021-11",
-          "rating": 1545.48
+          "rating": 1545.3
         },
         {
           "month": "2021-12",
-          "rating": 1574.81
+          "rating": 1574.48
         },
         {
           "month": "2022-01",
-          "rating": 1601.13
+          "rating": 1594.72
         },
         {
           "month": "2022-02",
-          "rating": 1614.27
+          "rating": 1606.97
         },
         {
           "month": "2022-03",
-          "rating": 1562.78
+          "rating": 1555.1
         },
         {
           "month": "2022-04",
-          "rating": 1600.88
+          "rating": 1592.59
         },
         {
           "month": "2022-05",
-          "rating": 1628.2
+          "rating": 1612.42
         },
         {
           "month": "2022-06",
-          "rating": 1667.73
+          "rating": 1623.93
         },
         {
           "month": "2022-07",
-          "rating": 1642.66
+          "rating": 1617.97
         },
         {
           "month": "2022-08",
-          "rating": 1674.02
+          "rating": 1633.67
         },
         {
           "month": "2022-09",
-          "rating": 1680.36
+          "rating": 1644.59
         },
         {
           "month": "2022-10",
-          "rating": 1682.16
+          "rating": 1649.03
         },
         {
           "month": "2022-11",
-          "rating": 1698.08
+          "rating": 1667.29
         },
         {
           "month": "2022-12",
-          "rating": 1677.31
+          "rating": 1647.5
         },
         {
           "month": "2023-01",
-          "rating": 1722.47
+          "rating": 1694.67
         },
         {
           "month": "2023-02",
-          "rating": 1715.64
+          "rating": 1689.1
         },
         {
           "month": "2023-03",
-          "rating": 1673.46
+          "rating": 1661
         },
         {
           "month": "2023-04",
-          "rating": 1720.73
+          "rating": 1692.23
         },
         {
           "month": "2023-05",
-          "rating": 1701.29
+          "rating": 1675.19
         },
         {
           "month": "2023-06",
-          "rating": 1705.68
+          "rating": 1680.68
         },
         {
           "month": "2023-07",
-          "rating": 1738.69
+          "rating": 1715.73
         },
         {
           "month": "2023-08",
-          "rating": 1725.95
+          "rating": 1705.25
         },
         {
           "month": "2023-09",
-          "rating": 1689.9
+          "rating": 1670.3
         },
         {
           "month": "2023-10",
-          "rating": 1732.19
+          "rating": 1704.23
         },
         {
           "month": "2023-11",
-          "rating": 1684.15
+          "rating": 1658.2
         },
         {
           "month": "2023-12",
-          "rating": 1662.6
+          "rating": 1638.69
         },
         {
           "month": "2024-01",
-          "rating": 1713.89
+          "rating": 1692.57
         },
         {
           "month": "2024-02",
-          "rating": 1711.06
+          "rating": 1707.5
         },
         {
           "month": "2024-03",
-          "rating": 1717.15
+          "rating": 1711.68
         },
         {
           "month": "2024-04",
-          "rating": 1695.82
+          "rating": 1688.69
         },
         {
           "month": "2024-05",
-          "rating": 1727.16
+          "rating": 1719.44
         },
         {
           "month": "2024-06",
-          "rating": 1684.07
+          "rating": 1676.52
         },
         {
           "month": "2024-07",
-          "rating": 1668.77
-        },
-        {
-          "month": "2024-08",
-          "rating": 1634.64
-        },
-        {
-          "month": "2024-09",
-          "rating": 1672.35
-        },
-        {
-          "month": "2024-10",
-          "rating": 1659.62
-        },
-        {
-          "month": "2024-11",
-          "rating": 1707.69
-        },
-        {
-          "month": "2024-12",
-          "rating": 1692.04
-        },
-        {
-          "month": "2025-01",
-          "rating": 1684.99
-        },
-        {
-          "month": "2025-02",
-          "rating": 1673.24
-        },
-        {
-          "month": "2025-03",
-          "rating": 1716.97
-        },
-        {
-          "month": "2025-04",
-          "rating": 1728.73
-        },
-        {
-          "month": "2025-05",
-          "rating": 1730.36
-        },
-        {
-          "month": "2025-06",
-          "rating": 1782.88
-        },
-        {
-          "month": "2025-07",
-          "rating": 1776.61
-        },
-        {
-          "month": "2025-08",
-          "rating": 1764.26
-        },
-        {
-          "month": "2025-09",
-          "rating": 1729.17
-        },
-        {
-          "month": "2025-10",
-          "rating": 1714.73
-        },
-        {
-          "month": "2025-11",
-          "rating": 1695.24
-        },
-        {
-          "month": "2025-12",
-          "rating": 1676.9
-        },
-        {
-          "month": "2026-01",
-          "rating": 1690.16
-        },
-        {
-          "month": "2026-02",
-          "rating": 1682.8
-        },
-        {
-          "month": "2026-03",
-          "rating": 1721.7
-        },
-        {
-          "month": "2026-04",
-          "rating": 1724.84
-        },
-        {
-          "month": "2026-05",
-          "rating": 1751.13
-        },
-        {
-          "month": "2026-06",
-          "rating": 1727.29
-        },
-        {
-          "month": "2026-07",
-          "rating": 1708.42
-        },
-        {
-          "month": "2026-08",
-          "rating": 1719.65
-        },
-        {
-          "month": "2026-09",
-          "rating": 1774.21
-        },
-        {
-          "month": "2026-10",
-          "rating": 1741.76
-        },
-        {
-          "month": "2026-11",
-          "rating": 1736.52
-        },
-        {
-          "month": "2026-12",
-          "rating": 1731.11
-        }
-      ],
-      "peakDate": "2025-07-16",
-      "lastRated": "2026-12-09",
-      "division": "Premier League"
-    },
-    {
-      "id": "old-kimboltonians-fc",
-      "name": "Old Kimboltonians FC",
-      "aliases": [],
-      "elo": 1697.62,
-      "matches": 41,
-      "peak": 1703.74,
-      "active": true,
-      "firstRated": "2025-11-19",
-      "history": [
-        {
-          "month": "2025-11",
-          "rating": 1503.12
-        },
-        {
-          "month": "2025-12",
-          "rating": 1509.66
-        },
-        {
-          "month": "2026-01",
-          "rating": 1565.67
-        },
-        {
-          "month": "2026-02",
-          "rating": 1622.3
-        },
-        {
-          "month": "2026-03",
-          "rating": 1605.9
-        },
-        {
-          "month": "2026-04",
-          "rating": 1649.62
-        },
-        {
-          "month": "2026-05",
-          "rating": 1612.12
-        },
-        {
-          "month": "2026-06",
-          "rating": 1671.32
-        },
-        {
-          "month": "2026-07",
-          "rating": 1703.74
-        },
-        {
-          "month": "2026-08",
-          "rating": 1684.95
-        },
-        {
-          "month": "2026-09",
-          "rating": 1678.29
-        },
-        {
-          "month": "2026-10",
-          "rating": 1664.16
-        },
-        {
-          "month": "2026-11",
-          "rating": 1684.09
-        },
-        {
-          "month": "2026-12",
-          "rating": 1697.62
-        }
-      ],
-      "lastRated": "2026-12-09",
-      "division": "Premier League",
-      "peakDate": "2026-07-29"
-    },
-    {
-      "id": "mk-leila",
-      "name": "MK Leila",
-      "aliases": [],
-      "elo": 1670.51,
-      "matches": 181,
-      "peak": 1721.9,
-      "active": false,
-      "firstRated": "2021-06-09",
-      "history": [
-        {
-          "month": "2021-06",
-          "rating": 1540.03
-        },
-        {
-          "month": "2021-07",
-          "rating": 1557.06
-        },
-        {
-          "month": "2021-08",
-          "rating": 1557.95
-        },
-        {
-          "month": "2021-09",
-          "rating": 1521.55
-        },
-        {
-          "month": "2021-10",
-          "rating": 1551.46
-        },
-        {
-          "month": "2021-11",
-          "rating": 1596.06
-        },
-        {
-          "month": "2021-12",
-          "rating": 1604.07
-        },
-        {
-          "month": "2022-01",
-          "rating": 1648.88
-        },
-        {
-          "month": "2022-02",
-          "rating": 1669.71
-        },
-        {
-          "month": "2022-03",
-          "rating": 1663.84
-        },
-        {
-          "month": "2022-04",
-          "rating": 1641.47
-        },
-        {
-          "month": "2022-05",
-          "rating": 1644.97
-        },
-        {
-          "month": "2022-06",
-          "rating": 1622.13
-        },
-        {
-          "month": "2022-07",
-          "rating": 1632.22
-        },
-        {
-          "month": "2022-08",
-          "rating": 1684.83
-        },
-        {
-          "month": "2022-09",
-          "rating": 1689.82
-        },
-        {
-          "month": "2022-10",
-          "rating": 1699.9
-        },
-        {
-          "month": "2022-11",
-          "rating": 1690.58
-        },
-        {
-          "month": "2022-12",
-          "rating": 1707.16
-        },
-        {
-          "month": "2023-01",
-          "rating": 1708.71
-        },
-        {
-          "month": "2023-02",
-          "rating": 1657.72
-        },
-        {
-          "month": "2023-03",
-          "rating": 1666.26
-        },
-        {
-          "month": "2023-04",
-          "rating": 1655.1
-        },
-        {
-          "month": "2023-05",
-          "rating": 1662.88
-        },
-        {
-          "month": "2023-06",
-          "rating": 1633.39
-        },
-        {
-          "month": "2023-07",
-          "rating": 1645.25
-        },
-        {
-          "month": "2023-08",
           "rating": 1682.63
         },
         {
-          "month": "2023-09",
-          "rating": 1699.64
-        },
-        {
-          "month": "2023-10",
-          "rating": 1697.15
-        },
-        {
-          "month": "2023-11",
-          "rating": 1715.41
-        },
-        {
-          "month": "2023-12",
-          "rating": 1687.58
-        },
-        {
-          "month": "2024-01",
-          "rating": 1617.58
-        },
-        {
-          "month": "2024-02",
-          "rating": 1628.72
-        },
-        {
-          "month": "2024-03",
-          "rating": 1617.25
-        },
-        {
-          "month": "2024-04",
-          "rating": 1609.4
-        },
-        {
-          "month": "2024-05",
-          "rating": 1586.62
-        },
-        {
-          "month": "2024-06",
-          "rating": 1563.42
-        },
-        {
-          "month": "2024-07",
-          "rating": 1554.83
-        },
-        {
           "month": "2024-08",
-          "rating": 1594.2
+          "rating": 1670.31
         },
         {
           "month": "2024-09",
-          "rating": 1590.49
+          "rating": 1699.23
         },
         {
           "month": "2024-10",
-          "rating": 1626.41
+          "rating": 1679.45
         },
         {
           "month": "2024-11",
-          "rating": 1620.8
+          "rating": 1723.09
         },
         {
           "month": "2024-12",
-          "rating": 1634.71
+          "rating": 1706.22
         },
         {
           "month": "2025-01",
-          "rating": 1637.41
+          "rating": 1694.68
         },
         {
           "month": "2025-02",
-          "rating": 1635.15
+          "rating": 1680.31
         },
         {
           "month": "2025-03",
-          "rating": 1663.08
+          "rating": 1720.69
         },
         {
           "month": "2025-04",
-          "rating": 1646.99
+          "rating": 1740.65
         },
         {
           "month": "2025-05",
-          "rating": 1598.77
+          "rating": 1738.09
         },
         {
           "month": "2025-06",
-          "rating": 1572.39
+          "rating": 1786.89
         },
         {
           "month": "2025-07",
-          "rating": 1614.74
+          "rating": 1776.03
         },
         {
           "month": "2025-08",
-          "rating": 1636.52
+          "rating": 1761.15
         },
         {
           "month": "2025-09",
-          "rating": 1642.09
+          "rating": 1725.03
         },
         {
           "month": "2025-10",
-          "rating": 1661.48
+          "rating": 1710.44
         },
         {
           "month": "2025-11",
-          "rating": 1670.51
+          "rating": 1688.6
+        },
+        {
+          "month": "2025-12",
+          "rating": 1670.01
+        },
+        {
+          "month": "2026-01",
+          "rating": 1680.69
+        },
+        {
+          "month": "2026-02",
+          "rating": 1693.2
+        },
+        {
+          "month": "2026-03",
+          "rating": 1706.73
+        },
+        {
+          "month": "2026-04",
+          "rating": 1707.11
+        },
+        {
+          "month": "2026-05",
+          "rating": 1733.07
+        },
+        {
+          "month": "2026-06",
+          "rating": 1704.07
+        },
+        {
+          "month": "2026-07",
+          "rating": 1692.98
+        },
+        {
+          "month": "2026-08",
+          "rating": 1705.07
+        },
+        {
+          "month": "2026-09",
+          "rating": 1757.44
+        },
+        {
+          "month": "2026-10",
+          "rating": 1724.41
+        },
+        {
+          "month": "2026-11",
+          "rating": 1717.32
+        },
+        {
+          "month": "2026-12",
+          "rating": 1713.18
         }
       ],
-      "peakDate": "2023-11-15",
-      "lastRated": "2025-11-05",
-      "division": "Championship"
+      "division": "Premier League",
+      "firstRated": "2021-10-27",
+      "lastRated": "2026-12-09",
+      "peakDate": "2025-07-16"
     },
     {
       "id": "ball-bashers-fc",
       "name": "Ball Bashers FC",
       "aliases": [],
-      "elo": 1649.37,
-      "matches": 81,
-      "peak": 1761.64,
+      "elo": 1668.06,
+      "matches": 79,
+      "peak": 1746.84,
       "active": false,
-      "firstRated": "2024-02-21",
       "history": [
         {
           "month": "2024-02",
-          "rating": 1521.8
+          "rating": 1520.61
         },
         {
           "month": "2024-03",
-          "rating": 1543.51
+          "rating": 1541.05
         },
         {
           "month": "2024-04",
-          "rating": 1564.68
+          "rating": 1559.59
         },
         {
           "month": "2024-05",
-          "rating": 1547.91
+          "rating": 1542.08
         },
         {
           "month": "2024-06",
-          "rating": 1612.8
+          "rating": 1604.91
         },
         {
           "month": "2024-07",
-          "rating": 1624.67
+          "rating": 1616.31
         },
         {
           "month": "2024-08",
-          "rating": 1648.17
+          "rating": 1639.58
         },
         {
           "month": "2024-09",
-          "rating": 1659.61
+          "rating": 1652.02
         },
         {
           "month": "2024-10",
-          "rating": 1677.66
+          "rating": 1668.12
         },
         {
           "month": "2024-11",
-          "rating": 1715.25
+          "rating": 1704.29
         },
         {
           "month": "2024-12",
-          "rating": 1730.9
+          "rating": 1721.15
         },
         {
           "month": "2025-01",
-          "rating": 1728.83
+          "rating": 1719.45
         },
         {
           "month": "2025-02",
-          "rating": 1729.53
+          "rating": 1719.68
         },
         {
           "month": "2025-03",
-          "rating": 1711.87
+          "rating": 1702.53
         },
         {
           "month": "2025-04",
-          "rating": 1704.84
+          "rating": 1692.5
         },
         {
           "month": "2025-05",
-          "rating": 1710.2
+          "rating": 1697.87
         },
         {
           "month": "2025-06",
-          "rating": 1680.27
+          "rating": 1667.66
         },
         {
           "month": "2025-07",
-          "rating": 1664.35
+          "rating": 1651.02
         },
         {
           "month": "2025-08",
-          "rating": 1691.86
+          "rating": 1677.48
         },
         {
           "month": "2025-09",
-          "rating": 1721.55
+          "rating": 1707.64
         },
         {
           "month": "2025-10",
-          "rating": 1734.51
+          "rating": 1719.52
         },
         {
           "month": "2025-11",
-          "rating": 1759.34
+          "rating": 1744.96
         },
         {
           "month": "2025-12",
-          "rating": 1708.33
+          "rating": 1713.11
         },
         {
           "month": "2026-01",
-          "rating": 1696.86
+          "rating": 1697.76
         },
         {
           "month": "2026-02",
-          "rating": 1675.37
+          "rating": 1695.05
         },
         {
           "month": "2026-03",
-          "rating": 1649.37
+          "rating": 1668.06
         }
       ],
-      "peakDate": "2025-11-12",
+      "division": "Premier League",
+      "firstRated": "2024-02-21",
       "lastRated": "2026-03-04",
-      "division": "Premier League"
+      "peakDate": "2025-11-12"
+    },
+    {
+      "id": "mk-leila",
+      "name": "MK Leila",
+      "aliases": [],
+      "elo": 1650.19,
+      "matches": 168,
+      "peak": 1743,
+      "active": false,
+      "history": [
+        {
+          "month": "2021-06",
+          "rating": 1540
+        },
+        {
+          "month": "2021-07",
+          "rating": 1557.03
+        },
+        {
+          "month": "2021-08",
+          "rating": 1557.51
+        },
+        {
+          "month": "2021-09",
+          "rating": 1520.85
+        },
+        {
+          "month": "2021-10",
+          "rating": 1549.75
+        },
+        {
+          "month": "2021-11",
+          "rating": 1594.22
+        },
+        {
+          "month": "2021-12",
+          "rating": 1601.5
+        },
+        {
+          "month": "2022-01",
+          "rating": 1645.4
+        },
+        {
+          "month": "2022-02",
+          "rating": 1665.05
+        },
+        {
+          "month": "2022-03",
+          "rating": 1659.05
+        },
+        {
+          "month": "2022-04",
+          "rating": 1635.28
+        },
+        {
+          "month": "2022-05",
+          "rating": 1638.14
+        },
+        {
+          "month": "2022-06",
+          "rating": 1628.33
+        },
+        {
+          "month": "2022-07",
+          "rating": 1620.41
+        },
+        {
+          "month": "2022-08",
+          "rating": 1665.62
+        },
+        {
+          "month": "2022-09",
+          "rating": 1670.17
+        },
+        {
+          "month": "2022-10",
+          "rating": 1681.26
+        },
+        {
+          "month": "2022-11",
+          "rating": 1672
+        },
+        {
+          "month": "2022-12",
+          "rating": 1688.68
+        },
+        {
+          "month": "2023-01",
+          "rating": 1682.95
+        },
+        {
+          "month": "2023-02",
+          "rating": 1650.08
+        },
+        {
+          "month": "2023-03",
+          "rating": 1657.29
+        },
+        {
+          "month": "2023-04",
+          "rating": 1657.86
+        },
+        {
+          "month": "2023-05",
+          "rating": 1675.97
+        },
+        {
+          "month": "2023-06",
+          "rating": 1643.58
+        },
+        {
+          "month": "2023-07",
+          "rating": 1651.66
+        },
+        {
+          "month": "2023-08",
+          "rating": 1687.78
+        },
+        {
+          "month": "2023-09",
+          "rating": 1697.87
+        },
+        {
+          "month": "2023-10",
+          "rating": 1722.55
+        },
+        {
+          "month": "2023-11",
+          "rating": 1733.48
+        },
+        {
+          "month": "2023-12",
+          "rating": 1704.47
+        },
+        {
+          "month": "2024-01",
+          "rating": 1640.44
+        },
+        {
+          "month": "2024-02",
+          "rating": 1644.93
+        },
+        {
+          "month": "2024-03",
+          "rating": 1633.52
+        },
+        {
+          "month": "2024-04",
+          "rating": 1620.72
+        },
+        {
+          "month": "2024-05",
+          "rating": 1588.83
+        },
+        {
+          "month": "2024-06",
+          "rating": 1563.57
+        },
+        {
+          "month": "2024-07",
+          "rating": 1552.83
+        },
+        {
+          "month": "2024-08",
+          "rating": 1589.41
+        },
+        {
+          "month": "2024-09",
+          "rating": 1600.4
+        },
+        {
+          "month": "2024-10",
+          "rating": 1630.54
+        },
+        {
+          "month": "2024-11",
+          "rating": 1622.17
+        },
+        {
+          "month": "2024-12",
+          "rating": 1635.01
+        },
+        {
+          "month": "2025-01",
+          "rating": 1635.77
+        },
+        {
+          "month": "2025-02",
+          "rating": 1633.11
+        },
+        {
+          "month": "2025-03",
+          "rating": 1659.38
+        },
+        {
+          "month": "2025-04",
+          "rating": 1642.81
+        },
+        {
+          "month": "2025-05",
+          "rating": 1590.75
+        },
+        {
+          "month": "2025-06",
+          "rating": 1564.14
+        },
+        {
+          "month": "2025-07",
+          "rating": 1603.38
+        },
+        {
+          "month": "2025-08",
+          "rating": 1623.68
+        },
+        {
+          "month": "2025-09",
+          "rating": 1628.02
+        },
+        {
+          "month": "2025-10",
+          "rating": 1641.2
+        },
+        {
+          "month": "2025-11",
+          "rating": 1650.19
+        }
+      ],
+      "division": "Championship",
+      "firstRated": "2021-06-09",
+      "lastRated": "2025-11-05",
+      "peakDate": "2023-11-15"
+    },
+    {
+      "id": "old-kimboltonians-fc",
+      "name": "Old Kimboltonians FC",
+      "aliases": [],
+      "elo": 1633.41,
+      "matches": 33,
+      "peak": 1633.41,
+      "active": true,
+      "history": [
+        {
+          "month": "2025-11",
+          "rating": 1501.69
+        },
+        {
+          "month": "2025-12",
+          "rating": 1507.24
+        },
+        {
+          "month": "2026-01",
+          "rating": 1561.55
+        },
+        {
+          "month": "2026-02",
+          "rating": 1596.41
+        },
+        {
+          "month": "2026-03",
+          "rating": 1563.88
+        },
+        {
+          "month": "2026-04",
+          "rating": 1588.68
+        },
+        {
+          "month": "2026-05",
+          "rating": 1556.11
+        },
+        {
+          "month": "2026-06",
+          "rating": 1593.86
+        },
+        {
+          "month": "2026-07",
+          "rating": 1613.87
+        },
+        {
+          "month": "2026-08",
+          "rating": 1604.77
+        },
+        {
+          "month": "2026-09",
+          "rating": 1605.01
+        },
+        {
+          "month": "2026-11",
+          "rating": 1615.44
+        },
+        {
+          "month": "2026-12",
+          "rating": 1633.41
+        }
+      ],
+      "division": "Premier League",
+      "firstRated": "2025-11-19",
+      "lastRated": "2026-12-09",
+      "peakDate": "2026-12-09"
     },
     {
       "id": "ob-fc",
       "name": "OB FC",
       "aliases": [],
-      "elo": 1637.46,
-      "matches": 218,
-      "peak": 1807.37,
+      "elo": 1627.48,
+      "matches": 206,
+      "peak": 1785.74,
       "active": false,
-      "firstRated": "2020-12-09",
       "history": [
         {
           "month": "2020-12",
@@ -1251,271 +1246,390 @@
         },
         {
           "month": "2021-06",
-          "rating": 1566.21
+          "rating": 1566.15
         },
         {
           "month": "2021-07",
-          "rating": 1533.3
+          "rating": 1532.8
         },
         {
           "month": "2021-08",
-          "rating": 1579.65
+          "rating": 1578.83
         },
         {
           "month": "2021-09",
-          "rating": 1573.71
+          "rating": 1573.58
         },
         {
           "month": "2021-10",
-          "rating": 1591.39
+          "rating": 1590.63
         },
         {
           "month": "2021-11",
-          "rating": 1594.46
+          "rating": 1592.19
         },
         {
           "month": "2021-12",
-          "rating": 1562.21
+          "rating": 1560.49
         },
         {
           "month": "2022-01",
-          "rating": 1564.71
+          "rating": 1561.53
         },
         {
           "month": "2022-02",
-          "rating": 1611.09
+          "rating": 1607.95
         },
         {
           "month": "2022-03",
-          "rating": 1624.26
+          "rating": 1618.92
         },
         {
           "month": "2022-04",
-          "rating": 1603.75
+          "rating": 1597.81
         },
         {
           "month": "2022-05",
-          "rating": 1614.68
+          "rating": 1600.64
         },
         {
           "month": "2022-06",
-          "rating": 1616.06
+          "rating": 1601.75
         },
         {
           "month": "2022-07",
-          "rating": 1630.31
+          "rating": 1614.59
         },
         {
           "month": "2022-08",
-          "rating": 1611.75
+          "rating": 1596.18
         },
         {
           "month": "2022-09",
-          "rating": 1645.74
+          "rating": 1630.52
         },
         {
           "month": "2022-10",
-          "rating": 1652.19
+          "rating": 1636.64
         },
         {
           "month": "2022-11",
-          "rating": 1703.13
+          "rating": 1686.81
         },
         {
           "month": "2022-12",
-          "rating": 1686.55
+          "rating": 1670.12
         },
         {
           "month": "2023-01",
-          "rating": 1673.21
+          "rating": 1649.46
         },
         {
           "month": "2023-02",
-          "rating": 1674.76
+          "rating": 1651.38
         },
         {
           "month": "2023-03",
-          "rating": 1710.64
+          "rating": 1672.01
         },
         {
           "month": "2023-04",
-          "rating": 1730.39
+          "rating": 1695.8
         },
         {
           "month": "2023-05",
-          "rating": 1749.61
+          "rating": 1721.81
         },
         {
           "month": "2023-06",
-          "rating": 1734.39
+          "rating": 1707.49
         },
         {
           "month": "2023-07",
-          "rating": 1723.65
+          "rating": 1697.61
         },
         {
           "month": "2023-08",
-          "rating": 1739.55
+          "rating": 1716.76
         },
         {
           "month": "2023-09",
-          "rating": 1744.96
+          "rating": 1723.78
         },
         {
           "month": "2023-10",
-          "rating": 1746.57
+          "rating": 1727.12
         },
         {
           "month": "2023-11",
-          "rating": 1721.16
+          "rating": 1703.58
         },
         {
           "month": "2023-12",
-          "rating": 1731.13
+          "rating": 1711.29
         },
         {
           "month": "2024-01",
-          "rating": 1735.03
+          "rating": 1705.18
         },
         {
           "month": "2024-02",
-          "rating": 1728.13
+          "rating": 1699.74
         },
         {
           "month": "2024-03",
-          "rating": 1728.35
+          "rating": 1701.92
         },
         {
           "month": "2024-04",
-          "rating": 1774.66
+          "rating": 1750.92
         },
         {
           "month": "2024-05",
-          "rating": 1807.37
+          "rating": 1785.74
         },
         {
           "month": "2024-06",
-          "rating": 1748.48
+          "rating": 1727.65
         },
         {
           "month": "2024-07",
-          "rating": 1745.05
+          "rating": 1726.56
         },
         {
           "month": "2024-08",
-          "rating": 1704.64
+          "rating": 1687.04
         },
         {
           "month": "2024-09",
-          "rating": 1699.49
+          "rating": 1681.6
         },
         {
           "month": "2024-10",
-          "rating": 1709.44
+          "rating": 1693.82
         },
         {
           "month": "2024-11",
-          "rating": 1682.8
+          "rating": 1668.33
         },
         {
           "month": "2024-12",
-          "rating": 1671.01
+          "rating": 1656.36
         },
         {
           "month": "2025-01",
-          "rating": 1646.11
+          "rating": 1632.2
         },
         {
           "month": "2025-02",
-          "rating": 1667.27
+          "rating": 1653.51
         },
         {
           "month": "2025-03",
-          "rating": 1619.6
+          "rating": 1606.35
         },
         {
           "month": "2025-04",
-          "rating": 1645.16
+          "rating": 1632.03
         },
         {
           "month": "2025-05",
-          "rating": 1660.96
+          "rating": 1646.86
         },
         {
           "month": "2025-06",
-          "rating": 1649.73
+          "rating": 1635.36
         },
         {
           "month": "2025-07",
-          "rating": 1672.8
+          "rating": 1644.35
         },
         {
           "month": "2025-08",
-          "rating": 1620.55
+          "rating": 1594.36
         },
         {
           "month": "2025-09",
-          "rating": 1639.09
+          "rating": 1613.94
         },
         {
           "month": "2025-10",
-          "rating": 1621.02
+          "rating": 1597.27
         },
         {
           "month": "2025-11",
-          "rating": 1569.16
+          "rating": 1547.92
         },
         {
           "month": "2025-12",
-          "rating": 1580.49
+          "rating": 1550.26
         },
         {
           "month": "2026-01",
-          "rating": 1606.46
+          "rating": 1577.83
         },
         {
           "month": "2026-02",
-          "rating": 1625.29
+          "rating": 1598.78
         },
         {
           "month": "2026-03",
-          "rating": 1662.69
+          "rating": 1636.31
         },
         {
           "month": "2026-04",
-          "rating": 1660.04
+          "rating": 1632.31
         },
         {
           "month": "2026-05",
-          "rating": 1675.08
+          "rating": 1636.25
         },
         {
           "month": "2026-06",
-          "rating": 1649.95
-        },
-        {
-          "month": "2026-07",
-          "rating": 1637.46
+          "rating": 1627.48
         }
       ],
-      "peakDate": "2024-05-29",
-      "lastRated": "2026-07-08",
-      "division": "Premier League"
+      "division": "Premier League",
+      "firstRated": "2020-12-09",
+      "lastRated": "2026-06-10",
+      "peakDate": "2024-05-29"
+    },
+    {
+      "id": "dynamoval-kiev",
+      "name": "Dynamoval Kiev",
+      "aliases": [],
+      "elo": 1601.29,
+      "matches": 93,
+      "peak": 1704.84,
+      "active": false,
+      "history": [
+        {
+          "month": "2022-10",
+          "rating": 1516.66
+        },
+        {
+          "month": "2022-11",
+          "rating": 1545.77
+        },
+        {
+          "month": "2022-12",
+          "rating": 1565.07
+        },
+        {
+          "month": "2023-01",
+          "rating": 1568.06
+        },
+        {
+          "month": "2023-02",
+          "rating": 1573.68
+        },
+        {
+          "month": "2023-03",
+          "rating": 1608.62
+        },
+        {
+          "month": "2023-04",
+          "rating": 1634.1
+        },
+        {
+          "month": "2023-05",
+          "rating": 1593.26
+        },
+        {
+          "month": "2023-06",
+          "rating": 1635.48
+        },
+        {
+          "month": "2023-07",
+          "rating": 1634.31
+        },
+        {
+          "month": "2023-08",
+          "rating": 1612.2
+        },
+        {
+          "month": "2023-09",
+          "rating": 1605.94
+        },
+        {
+          "month": "2023-10",
+          "rating": 1599.78
+        },
+        {
+          "month": "2023-11",
+          "rating": 1601.2
+        },
+        {
+          "month": "2023-12",
+          "rating": 1620.71
+        },
+        {
+          "month": "2024-01",
+          "rating": 1637.42
+        },
+        {
+          "month": "2024-02",
+          "rating": 1672.52
+        },
+        {
+          "month": "2024-03",
+          "rating": 1677.32
+        },
+        {
+          "month": "2024-04",
+          "rating": 1653.45
+        },
+        {
+          "month": "2024-05",
+          "rating": 1649.58
+        },
+        {
+          "month": "2024-06",
+          "rating": 1657.81
+        },
+        {
+          "month": "2024-07",
+          "rating": 1651.18
+        },
+        {
+          "month": "2024-08",
+          "rating": 1675.61
+        },
+        {
+          "month": "2024-09",
+          "rating": 1684.34
+        },
+        {
+          "month": "2024-10",
+          "rating": 1685.13
+        },
+        {
+          "month": "2024-11",
+          "rating": 1662.04
+        },
+        {
+          "month": "2025-01",
+          "rating": 1611.09
+        },
+        {
+          "month": "2025-02",
+          "rating": 1601.29
+        }
+      ],
+      "division": "Premier League",
+      "firstRated": "2022-10-05",
+      "lastRated": "2025-02-12",
+      "peakDate": "2024-10-09"
     },
     {
       "id": "booben-kazan",
       "name": "Booben Kazan",
       "aliases": [],
-      "elo": 1607.31,
-      "matches": 13,
-      "peak": 1607.31,
+      "elo": 1598.47,
+      "matches": 12,
+      "peak": 1598.47,
       "active": false,
-      "firstRated": "2020-12-16",
       "history": [
-        {
-          "month": "2020-12",
-          "rating": 1516
-        },
         {
           "month": "2021-03",
           "rating": 1530.53
@@ -1526,582 +1640,215 @@
         },
         {
           "month": "2021-05",
-          "rating": 1589.25
+          "rating": 1578.67
         },
         {
           "month": "2021-06",
-          "rating": 1607.31
+          "rating": 1598.47
         }
       ],
-      "peakDate": "2021-06-30",
+      "division": "Premier League",
+      "firstRated": "2021-03-15",
       "lastRated": "2021-06-30",
-      "division": "Premier League"
-    },
-    {
-      "id": "dynamoval-kiev",
-      "name": "Dynamoval Kiev",
-      "aliases": [],
-      "elo": 1596,
-      "matches": 101,
-      "peak": 1731.3,
-      "active": false,
-      "firstRated": "2022-09-28",
-      "history": [
-        {
-          "month": "2022-09",
-          "rating": 1482.37
-        },
-        {
-          "month": "2022-10",
-          "rating": 1503.77
-        },
-        {
-          "month": "2022-11",
-          "rating": 1535.77
-        },
-        {
-          "month": "2022-12",
-          "rating": 1556.04
-        },
-        {
-          "month": "2023-01",
-          "rating": 1561.63
-        },
-        {
-          "month": "2023-02",
-          "rating": 1569.7
-        },
-        {
-          "month": "2023-03",
-          "rating": 1611.32
-        },
-        {
-          "month": "2023-04",
-          "rating": 1636.73
-        },
-        {
-          "month": "2023-05",
-          "rating": 1613.76
-        },
-        {
-          "month": "2023-06",
-          "rating": 1655.35
-        },
-        {
-          "month": "2023-07",
-          "rating": 1653.84
-        },
-        {
-          "month": "2023-08",
-          "rating": 1606.6
-        },
-        {
-          "month": "2023-09",
-          "rating": 1603.46
-        },
-        {
-          "month": "2023-10",
-          "rating": 1598.99
-        },
-        {
-          "month": "2023-11",
-          "rating": 1603.36
-        },
-        {
-          "month": "2023-12",
-          "rating": 1624.92
-        },
-        {
-          "month": "2024-01",
-          "rating": 1644.96
-        },
-        {
-          "month": "2024-02",
-          "rating": 1697.54
-        },
-        {
-          "month": "2024-03",
-          "rating": 1699.86
-        },
-        {
-          "month": "2024-04",
-          "rating": 1673.86
-        },
-        {
-          "month": "2024-05",
-          "rating": 1669.38
-        },
-        {
-          "month": "2024-06",
-          "rating": 1677.41
-        },
-        {
-          "month": "2024-07",
-          "rating": 1668.53
-        },
-        {
-          "month": "2024-08",
-          "rating": 1706.77
-        },
-        {
-          "month": "2024-09",
-          "rating": 1711.74
-        },
-        {
-          "month": "2024-10",
-          "rating": 1708.59
-        },
-        {
-          "month": "2024-11",
-          "rating": 1684.11
-        },
-        {
-          "month": "2025-01",
-          "rating": 1630.62
-        },
-        {
-          "month": "2025-02",
-          "rating": 1596
-        }
-      ],
-      "lastRated": "2025-02-26",
-      "division": "Premier League",
-      "peakDate": "2024-09-11"
-    },
-    {
-      "id": "atletico-leila",
-      "name": "Atletico Leila",
-      "aliases": [],
-      "elo": 1578.26,
-      "matches": 19,
-      "peak": 1597.91,
-      "active": true,
-      "firstRated": "2026-06-24",
-      "history": [
-        {
-          "month": "2026-06",
-          "rating": 1492.64
-        },
-        {
-          "month": "2026-07",
-          "rating": 1493.05
-        },
-        {
-          "month": "2026-08",
-          "rating": 1500.34
-        },
-        {
-          "month": "2026-09",
-          "rating": 1564.15
-        },
-        {
-          "month": "2026-10",
-          "rating": 1584.71
-        },
-        {
-          "month": "2026-11",
-          "rating": 1576.18
-        },
-        {
-          "month": "2026-12",
-          "rating": 1578.26
-        }
-      ],
-      "lastRated": "2026-12-09",
-      "division": "Premier League",
-      "peakDate": "2026-11-04"
+      "peakDate": "2021-06-30"
     },
     {
       "id": "boka-juniors",
       "name": "Boka Juniors",
       "aliases": [],
-      "elo": 1570.29,
-      "matches": 86,
-      "peak": 1653.83,
+      "elo": 1590.69,
+      "matches": 71,
+      "peak": 1634.62,
       "active": false,
-      "firstRated": "2024-05-01",
       "history": [
         {
           "month": "2024-05",
-          "rating": 1481.7
+          "rating": 1477.97
         },
         {
           "month": "2024-06",
-          "rating": 1496.55
+          "rating": 1489.15
         },
         {
           "month": "2024-07",
-          "rating": 1509.09
+          "rating": 1499.29
         },
         {
           "month": "2024-08",
-          "rating": 1516.32
+          "rating": 1503.91
         },
         {
           "month": "2024-09",
-          "rating": 1497.08
+          "rating": 1465.52
         },
         {
           "month": "2024-10",
-          "rating": 1457.91
+          "rating": 1427.16
         },
         {
           "month": "2024-11",
-          "rating": 1497.05
-        },
-        {
-          "month": "2024-12",
-          "rating": 1509.91
+          "rating": 1466.47
         },
         {
           "month": "2025-01",
-          "rating": 1533.88
+          "rating": 1492.51
         },
         {
           "month": "2025-02",
-          "rating": 1549.78
+          "rating": 1509.44
         },
         {
           "month": "2025-03",
-          "rating": 1561.11
+          "rating": 1521.79
         },
         {
           "month": "2025-04",
-          "rating": 1563.58
+          "rating": 1527.16
         },
         {
           "month": "2025-05",
-          "rating": 1585.87
+          "rating": 1552.73
         },
         {
           "month": "2025-06",
-          "rating": 1618.47
+          "rating": 1586.89
         },
         {
           "month": "2025-07",
-          "rating": 1574.69
+          "rating": 1558.01
         },
         {
           "month": "2025-08",
-          "rating": 1613.48
+          "rating": 1605.21
         },
         {
           "month": "2025-09",
-          "rating": 1643.44
+          "rating": 1634.62
         },
         {
           "month": "2025-10",
-          "rating": 1636.35
+          "rating": 1626.93
         },
         {
           "month": "2025-11",
-          "rating": 1647.34
+          "rating": 1627.61
         },
         {
           "month": "2025-12",
-          "rating": 1646.67
+          "rating": 1613
         },
         {
           "month": "2026-01",
-          "rating": 1618.34
+          "rating": 1589.16
         },
         {
           "month": "2026-02",
-          "rating": 1640.92
+          "rating": 1592.35
         },
         {
           "month": "2026-03",
-          "rating": 1628.7
+          "rating": 1599.43
         },
         {
           "month": "2026-04",
-          "rating": 1574.72
+          "rating": 1562.95
         },
         {
           "month": "2026-05",
-          "rating": 1579.45
+          "rating": 1585.2
         },
         {
           "month": "2026-06",
-          "rating": 1570.29
+          "rating": 1590.69
         }
       ],
-      "peakDate": "2025-12-10",
+      "division": "Premier League",
+      "firstRated": "2024-05-01",
       "lastRated": "2026-06-10",
-      "division": "Premier League"
+      "peakDate": "2025-09-24"
     },
     {
-      "id": "raiders-sons",
-      "name": "Raiders & Sons",
+      "id": "atletico-leila",
+      "name": "Atletico Leila",
       "aliases": [],
-      "elo": 1564.98,
-      "matches": 44,
-      "peak": 1598.96,
+      "elo": 1558.55,
+      "matches": 16,
+      "peak": 1577.73,
       "active": true,
-      "firstRated": "2025-11-19",
       "history": [
         {
-          "month": "2025-11",
-          "rating": 1530.53
-        },
-        {
-          "month": "2025-12",
-          "rating": 1521.13
-        },
-        {
-          "month": "2026-01",
-          "rating": 1537
-        },
-        {
-          "month": "2026-02",
-          "rating": 1556.98
-        },
-        {
-          "month": "2026-03",
-          "rating": 1573.22
-        },
-        {
-          "month": "2026-04",
-          "rating": 1566.25
-        },
-        {
-          "month": "2026-05",
-          "rating": 1573.61
-        },
-        {
           "month": "2026-06",
-          "rating": 1583.82
+          "rating": 1491.6
         },
         {
           "month": "2026-07",
-          "rating": 1579.41
+          "rating": 1489.97
         },
         {
           "month": "2026-08",
-          "rating": 1555.02
+          "rating": 1494.96
         },
         {
           "month": "2026-09",
-          "rating": 1562.51
+          "rating": 1542.48
         },
         {
           "month": "2026-10",
-          "rating": 1572.75
+          "rating": 1563.46
         },
         {
           "month": "2026-11",
-          "rating": 1590.36
+          "rating": 1568.34
         },
         {
           "month": "2026-12",
-          "rating": 1564.98
+          "rating": 1558.55
         }
       ],
-      "peakDate": "2026-07-22",
-      "lastRated": "2026-12-16",
-      "division": "Championship"
+      "division": "Premier League",
+      "firstRated": "2026-06-24",
+      "lastRated": "2026-12-09",
+      "peakDate": "2026-11-04"
     },
     {
       "id": "the-bobs",
       "name": "The Bobs",
       "aliases": [],
-      "elo": 1552.85,
+      "elo": 1542.93,
       "matches": 12,
-      "peak": 1564.32,
+      "peak": 1554.71,
       "active": false,
-      "firstRated": "2025-04-23",
       "history": [
         {
           "month": "2025-04",
-          "rating": 1496.92
+          "rating": 1494.22
         },
         {
           "month": "2025-05",
-          "rating": 1514.48
+          "rating": 1508.93
         },
         {
           "month": "2025-06",
-          "rating": 1553.99
+          "rating": 1545.95
         },
         {
           "month": "2025-07",
-          "rating": 1552.85
+          "rating": 1542.93
         }
       ],
+      "division": "Championship",
+      "firstRated": "2025-04-23",
       "lastRated": "2025-07-23",
-      "division": "Championship",
       "peakDate": "2025-07-02"
-    },
-    {
-      "id": "beer-leverkusen",
-      "name": "Beer Leverkusen",
-      "aliases": [],
-      "elo": 1545.55,
-      "matches": 26,
-      "peak": 1545.55,
-      "active": true,
-      "firstRated": "2026-04-29",
-      "history": [
-        {
-          "month": "2026-04",
-          "rating": 1511.98
-        },
-        {
-          "month": "2026-05",
-          "rating": 1484.35
-        },
-        {
-          "month": "2026-06",
-          "rating": 1474.21
-        },
-        {
-          "month": "2026-07",
-          "rating": 1491.65
-        },
-        {
-          "month": "2026-08",
-          "rating": 1472.47
-        },
-        {
-          "month": "2026-09",
-          "rating": 1474.38
-        },
-        {
-          "month": "2026-10",
-          "rating": 1482.63
-        },
-        {
-          "month": "2026-11",
-          "rating": 1521.01
-        },
-        {
-          "month": "2026-12",
-          "rating": 1545.55
-        }
-      ],
-      "peakDate": "2026-12-16",
-      "lastRated": "2026-12-16",
-      "division": "Championship"
-    },
-    {
-      "id": "shene-old-grammarians",
-      "name": "Shene Old Grammarians",
-      "aliases": [],
-      "elo": 1533.4,
-      "matches": 18,
-      "peak": 1533.4,
-      "active": false,
-      "firstRated": "2025-09-17",
-      "history": [
-        {
-          "month": "2025-09",
-          "rating": 1460.1
-        },
-        {
-          "month": "2025-10",
-          "rating": 1437.46
-        },
-        {
-          "month": "2025-11",
-          "rating": 1486.23
-        },
-        {
-          "month": "2025-12",
-          "rating": 1514.12
-        },
-        {
-          "month": "2026-01",
-          "rating": 1509.69
-        },
-        {
-          "month": "2026-02",
-          "rating": 1521.49
-        },
-        {
-          "month": "2026-03",
-          "rating": 1533.4
-        }
-      ],
-      "lastRated": "2026-03-04",
-      "division": "Championship",
-      "peakDate": "2026-03-04"
-    },
-    {
-      "id": "la-fc",
-      "name": "LA FC",
-      "aliases": [],
-      "elo": 1533.23,
-      "matches": 46,
-      "peak": 1656.36,
-      "active": false,
-      "firstRated": "2023-04-26",
-      "history": [
-        {
-          "month": "2023-04",
-          "rating": 1477.05
-        },
-        {
-          "month": "2023-05",
-          "rating": 1470.56
-        },
-        {
-          "month": "2023-06",
-          "rating": 1513.13
-        },
-        {
-          "month": "2023-07",
-          "rating": 1516.45
-        },
-        {
-          "month": "2023-08",
-          "rating": 1538.65
-        },
-        {
-          "month": "2023-09",
-          "rating": 1554.62
-        },
-        {
-          "month": "2023-10",
-          "rating": 1523.87
-        },
-        {
-          "month": "2023-11",
-          "rating": 1625.1
-        },
-        {
-          "month": "2024-01",
-          "rating": 1656.36
-        },
-        {
-          "month": "2024-02",
-          "rating": 1590.49
-        },
-        {
-          "month": "2024-03",
-          "rating": 1589.5
-        },
-        {
-          "month": "2024-04",
-          "rating": 1553.89
-        },
-        {
-          "month": "2024-05",
-          "rating": 1533.23
-        }
-      ],
-      "lastRated": "2024-05-15",
-      "division": "Premier League",
-      "peakDate": "2024-01-31"
     },
     {
       "id": "ca-mocha-juniors",
       "name": "CA Mocha Juniors",
       "aliases": [],
-      "elo": 1506.7,
-      "matches": 138,
-      "peak": 1572.38,
+      "elo": 1529.73,
+      "matches": 123,
+      "peak": 1564.64,
       "active": false,
-      "firstRated": "2021-03-31",
       "history": [
         {
           "month": "2021-03",
@@ -2121,520 +1868,331 @@
         },
         {
           "month": "2021-07",
-          "rating": 1421.6
+          "rating": 1422.35
         },
         {
           "month": "2021-08",
-          "rating": 1439.22
+          "rating": 1424.39
         },
         {
           "month": "2021-09",
-          "rating": 1476.32
+          "rating": 1464.95
         },
         {
           "month": "2021-10",
-          "rating": 1452.91
+          "rating": 1452.06
         },
         {
           "month": "2021-11",
-          "rating": 1424.27
+          "rating": 1422.56
         },
         {
           "month": "2021-12",
-          "rating": 1414.24
+          "rating": 1412.28
         },
         {
           "month": "2022-01",
-          "rating": 1421.18
+          "rating": 1418.55
         },
         {
           "month": "2022-02",
-          "rating": 1461.92
+          "rating": 1459.04
         },
         {
           "month": "2022-03",
-          "rating": 1458.87
+          "rating": 1446.66
         },
         {
           "month": "2022-04",
-          "rating": 1495.52
+          "rating": 1484.93
         },
         {
           "month": "2022-05",
-          "rating": 1520.15
+          "rating": 1500.3
         },
         {
           "month": "2022-06",
-          "rating": 1510.22
+          "rating": 1491.1
         },
         {
           "month": "2022-07",
-          "rating": 1467.4
+          "rating": 1450.05
         },
         {
           "month": "2022-08",
-          "rating": 1461.78
+          "rating": 1452.5
         },
         {
           "month": "2022-09",
-          "rating": 1518.2
+          "rating": 1482.79
         },
         {
           "month": "2022-10",
-          "rating": 1502.89
+          "rating": 1471.8
         },
         {
           "month": "2022-11",
-          "rating": 1501.24
+          "rating": 1473.9
         },
         {
           "month": "2022-12",
-          "rating": 1511.52
+          "rating": 1485.24
         },
         {
           "month": "2023-01",
-          "rating": 1525.88
+          "rating": 1502.27
         },
         {
           "month": "2023-02",
-          "rating": 1483.85
+          "rating": 1487.22
         },
         {
           "month": "2023-03",
-          "rating": 1504.48
+          "rating": 1506.73
         },
         {
           "month": "2023-04",
-          "rating": 1513.14
+          "rating": 1497.15
         },
         {
           "month": "2023-05",
-          "rating": 1509.65
+          "rating": 1497.6
         },
         {
           "month": "2023-06",
-          "rating": 1462.76
+          "rating": 1451.07
         },
         {
           "month": "2023-07",
-          "rating": 1458.75
+          "rating": 1447.4
         },
         {
           "month": "2023-08",
-          "rating": 1461.13
+          "rating": 1470.48
         },
         {
           "month": "2023-09",
-          "rating": 1476.4
+          "rating": 1482.78
         },
         {
           "month": "2023-10",
-          "rating": 1492.04
+          "rating": 1496.69
         },
         {
           "month": "2023-11",
-          "rating": 1546.29
+          "rating": 1538.43
         },
         {
           "month": "2023-12",
-          "rating": 1551.71
+          "rating": 1544.77
         },
         {
           "month": "2024-01",
-          "rating": 1529.76
+          "rating": 1523.85
         },
         {
           "month": "2024-02",
-          "rating": 1551.17
+          "rating": 1545.42
         },
         {
           "month": "2024-03",
-          "rating": 1526.3
+          "rating": 1519.34
         },
         {
           "month": "2024-04",
-          "rating": 1562.06
+          "rating": 1554.63
         },
         {
           "month": "2024-05",
-          "rating": 1552.41
+          "rating": 1544.25
         },
         {
           "month": "2024-06",
-          "rating": 1513.86
+          "rating": 1521.66
         },
         {
           "month": "2024-07",
-          "rating": 1506.7
+          "rating": 1529.73
         }
       ],
-      "peakDate": "2024-01-10",
+      "division": "Championship",
+      "firstRated": "2021-03-31",
       "lastRated": "2024-07-17",
-      "division": "Championship"
+      "peakDate": "2024-04-17"
     },
     {
-      "id": "no-comment",
-      "name": "No Comment",
+      "id": "beer-leverkusen",
+      "name": "Beer Leverkusen",
       "aliases": [],
-      "elo": 1505.59,
+      "elo": 1526.09,
       "matches": 25,
-      "peak": 1553.75,
+      "peak": 1526.09,
       "active": true,
-      "firstRated": "2026-05-06",
       "history": [
         {
+          "month": "2026-04",
+          "rating": 1511.4
+        },
+        {
           "month": "2026-05",
-          "rating": 1497.99
+          "rating": 1481.98
         },
         {
           "month": "2026-06",
-          "rating": 1529.18
+          "rating": 1471.87
         },
         {
           "month": "2026-07",
-          "rating": 1539.96
+          "rating": 1486.51
         },
         {
           "month": "2026-08",
-          "rating": 1535.97
+          "rating": 1463.76
         },
         {
           "month": "2026-09",
-          "rating": 1527.12
+          "rating": 1451.01
         },
         {
           "month": "2026-10",
-          "rating": 1523.31
+          "rating": 1459.58
         },
         {
           "month": "2026-11",
-          "rating": 1497.73
+          "rating": 1500.84
         },
         {
           "month": "2026-12",
-          "rating": 1505.59
+          "rating": 1526.09
         }
       ],
-      "peakDate": "2026-08-05",
+      "division": "Championship",
+      "firstRated": "2026-04-29",
       "lastRated": "2026-12-16",
-      "division": "Premier League"
+      "peakDate": "2026-12-16"
     },
     {
-      "id": "ferndale-fc",
-      "name": "Ferndale FC",
+      "id": "raiders-sons",
+      "name": "Raiders & Sons",
       "aliases": [],
-      "elo": 1493.83,
-      "matches": 68,
-      "peak": 1646.59,
-      "active": false,
-      "firstRated": "2022-03-16",
+      "elo": 1524.32,
+      "matches": 40,
+      "peak": 1562.06,
+      "active": true,
       "history": [
         {
-          "month": "2022-03",
-          "rating": 1510.79
+          "month": "2025-11",
+          "rating": 1528.27
         },
         {
-          "month": "2022-04",
-          "rating": 1534.02
+          "month": "2025-12",
+          "rating": 1518.05
         },
         {
-          "month": "2022-05",
-          "rating": 1546.43
+          "month": "2026-01",
+          "rating": 1532.52
         },
         {
-          "month": "2022-06",
-          "rating": 1579.57
+          "month": "2026-02",
+          "rating": 1550.56
         },
         {
-          "month": "2022-07",
-          "rating": 1606.47
+          "month": "2026-03",
+          "rating": 1555.5
         },
         {
-          "month": "2022-08",
-          "rating": 1618.13
+          "month": "2026-04",
+          "rating": 1531.68
         },
         {
-          "month": "2022-09",
-          "rating": 1631.26
+          "month": "2026-05",
+          "rating": 1541.18
         },
         {
-          "month": "2022-10",
-          "rating": 1617.45
+          "month": "2026-06",
+          "rating": 1536.57
         },
         {
-          "month": "2022-11",
-          "rating": 1586.43
+          "month": "2026-07",
+          "rating": 1534.83
         },
         {
-          "month": "2022-12",
-          "rating": 1561.49
+          "month": "2026-08",
+          "rating": 1515.98
         },
         {
-          "month": "2023-01",
-          "rating": 1571.33
+          "month": "2026-09",
+          "rating": 1511.48
         },
         {
-          "month": "2023-02",
-          "rating": 1573.04
+          "month": "2026-10",
+          "rating": 1525.25
         },
         {
-          "month": "2023-03",
-          "rating": 1570.93
+          "month": "2026-11",
+          "rating": 1546.24
         },
         {
-          "month": "2023-04",
-          "rating": 1548.38
-        },
-        {
-          "month": "2023-05",
-          "rating": 1569.67
-        },
-        {
-          "month": "2023-06",
-          "rating": 1590.92
-        },
-        {
-          "month": "2023-07",
-          "rating": 1549.17
-        },
-        {
-          "month": "2023-08",
-          "rating": 1494.24
-        },
-        {
-          "month": "2023-09",
-          "rating": 1514.9
-        },
-        {
-          "month": "2023-10",
-          "rating": 1493.83
+          "month": "2026-12",
+          "rating": 1524.32
         }
       ],
-      "lastRated": "2023-10-18",
-      "division": "Premier League",
-      "peakDate": "2022-10-05"
+      "division": "Championship",
+      "firstRated": "2025-11-19",
+      "lastRated": "2026-12-16",
+      "peakDate": "2026-04-01"
     },
     {
-      "id": "united-colleges",
-      "name": "United Colleges",
+      "id": "shene-old-grammarians",
+      "name": "Shene Old Grammarians",
       "aliases": [],
-      "elo": 1484.83,
-      "matches": 10,
-      "peak": 1521.32,
+      "elo": 1523.06,
+      "matches": 18,
+      "peak": 1523.06,
       "active": false,
-      "firstRated": "2025-08-13",
       "history": [
-        {
-          "month": "2025-08",
-          "rating": 1518.53
-        },
         {
           "month": "2025-09",
-          "rating": 1499.23
+          "rating": 1457.27
         },
         {
           "month": "2025-10",
-          "rating": 1494.64
+          "rating": 1433.37
         },
         {
           "month": "2025-11",
-          "rating": 1484.83
+          "rating": 1478.55
+        },
+        {
+          "month": "2025-12",
+          "rating": 1506.27
+        },
+        {
+          "month": "2026-01",
+          "rating": 1500.98
+        },
+        {
+          "month": "2026-02",
+          "rating": 1510.97
+        },
+        {
+          "month": "2026-03",
+          "rating": 1523.06
         }
       ],
-      "peakDate": "2025-08-13",
-      "lastRated": "2025-11-05",
-      "division": "Premier League"
-    },
-    {
-      "id": "5alive",
-      "name": "#5ALIVE",
-      "aliases": [],
-      "elo": 1480.33,
-      "matches": 1,
-      "peak": 1500,
-      "active": false,
-      "firstRated": "2022-09-07",
-      "history": [
-        {
-          "month": "2022-09",
-          "rating": 1480.33
-        }
-      ],
-      "lastRated": "2022-09-07",
-      "division": "Championship"
-    },
-    {
-      "id": "sregnir-fc",
-      "name": "SREGNIR FC",
-      "aliases": [],
-      "elo": 1471.95,
-      "matches": 2,
-      "peak": 1500,
-      "active": false,
-      "firstRated": "2022-09-14",
-      "history": [
-        {
-          "month": "2022-09",
-          "rating": 1471.95
-        }
-      ],
-      "lastRated": "2022-09-21",
-      "division": "Championship"
-    },
-    {
-      "id": "mamadou-ball-sakhos",
-      "name": "Mamadou Ball Sakhos",
-      "aliases": [],
-      "elo": 1463.73,
-      "matches": 8,
-      "peak": 1510.04,
-      "active": true,
-      "firstRated": "2026-10-14",
-      "history": [
-        {
-          "month": "2026-10",
-          "rating": 1510.04
-        },
-        {
-          "month": "2026-11",
-          "rating": 1473.12
-        },
-        {
-          "month": "2026-12",
-          "rating": 1463.73
-        }
-      ],
-      "peakDate": "2026-10-21",
-      "lastRated": "2026-12-16",
-      "division": "Championship"
-    },
-    {
-      "id": "puyol-pants-down",
-      "name": "Puyol Pants Down",
-      "aliases": [],
-      "elo": 1463.05,
-      "matches": 42,
-      "peak": 1587.8,
-      "active": false,
-      "firstRated": "2020-12-09",
-      "history": [
-        {
-          "month": "2020-12",
-          "rating": 1500
-        },
-        {
-          "month": "2021-03",
-          "rating": 1484
-        },
-        {
-          "month": "2021-04",
-          "rating": 1474.18
-        },
-        {
-          "month": "2021-05",
-          "rating": 1453.76
-        },
-        {
-          "month": "2021-06",
-          "rating": 1494.68
-        },
-        {
-          "month": "2021-07",
-          "rating": 1484.22
-        },
-        {
-          "month": "2021-08",
-          "rating": 1522.63
-        },
-        {
-          "month": "2021-09",
-          "rating": 1552.16
-        },
-        {
-          "month": "2021-10",
-          "rating": 1530.65
-        },
-        {
-          "month": "2021-11",
-          "rating": 1542.22
-        },
-        {
-          "month": "2021-12",
-          "rating": 1587.8
-        },
-        {
-          "month": "2022-01",
-          "rating": 1545.44
-        },
-        {
-          "month": "2022-02",
-          "rating": 1482.16
-        },
-        {
-          "month": "2022-03",
-          "rating": 1463.05
-        }
-      ],
-      "peakDate": "2021-12-15",
-      "lastRated": "2022-03-09",
-      "division": "Premier League"
-    },
-    {
-      "id": "partizan-1999",
-      "name": "Partizan 1999",
-      "aliases": [],
-      "elo": 1445.17,
-      "matches": 24,
-      "peak": 1585.66,
-      "active": false,
-      "firstRated": "2021-03-31",
-      "history": [
-        {
-          "month": "2021-03",
-          "rating": 1514.53
-        },
-        {
-          "month": "2021-04",
-          "rating": 1558.36
-        },
-        {
-          "month": "2021-05",
-          "rating": 1546.49
-        },
-        {
-          "month": "2021-06",
-          "rating": 1565.68
-        },
-        {
-          "month": "2021-07",
-          "rating": 1545.4
-        },
-        {
-          "month": "2021-08",
-          "rating": 1479.66
-        },
-        {
-          "month": "2021-09",
-          "rating": 1464.32
-        },
-        {
-          "month": "2021-10",
-          "rating": 1445.17
-        }
-      ],
-      "peakDate": "2021-05-12",
-      "lastRated": "2021-10-13",
-      "division": "Premier League"
+      "division": "Championship",
+      "firstRated": "2025-09-17",
+      "lastRated": "2026-03-04",
+      "peakDate": "2026-03-04"
     },
     {
       "id": "murder-on-zidanes-floor",
       "name": "Murder on Zidanes Floor",
       "aliases": [],
-      "elo": 1443.64,
-      "matches": 131,
-      "peak": 1534.54,
+      "elo": 1515.94,
+      "matches": 105,
+      "peak": 1584.65,
       "active": false,
-      "firstRated": "2020-12-09",
       "history": [
         {
           "month": "2020-12",
@@ -2654,158 +2212,646 @@
         },
         {
           "month": "2021-06",
-          "rating": 1376.38
+          "rating": 1376.02
         },
         {
           "month": "2021-07",
-          "rating": 1369.18
+          "rating": 1368.09
         },
         {
           "month": "2021-08",
-          "rating": 1392.87
+          "rating": 1407.14
         },
         {
           "month": "2021-09",
-          "rating": 1361.69
+          "rating": 1374.73
         },
         {
           "month": "2021-10",
-          "rating": 1361.99
+          "rating": 1385.43
         },
         {
           "month": "2021-11",
-          "rating": 1390.15
+          "rating": 1410.51
         },
         {
           "month": "2021-12",
-          "rating": 1362.08
+          "rating": 1395.13
         },
         {
           "month": "2022-01",
-          "rating": 1375.29
+          "rating": 1409.28
         },
         {
           "month": "2022-02",
-          "rating": 1341.94
+          "rating": 1396.3
         },
         {
           "month": "2022-03",
-          "rating": 1367.07
+          "rating": 1423.34
         },
         {
           "month": "2022-04",
-          "rating": 1366.35
+          "rating": 1428.48
         },
         {
           "month": "2022-05",
-          "rating": 1353.96
+          "rating": 1418.96
         },
         {
           "month": "2022-06",
-          "rating": 1331.86
+          "rating": 1385.47
         },
         {
           "month": "2022-07",
-          "rating": 1362.17
+          "rating": 1409.34
         },
         {
           "month": "2022-08",
-          "rating": 1418.88
+          "rating": 1447.55
         },
         {
           "month": "2022-09",
-          "rating": 1482.14
+          "rating": 1471.91
         },
         {
           "month": "2022-10",
-          "rating": 1485.64
+          "rating": 1474.77
         },
         {
           "month": "2022-11",
-          "rating": 1486.97
-        },
-        {
-          "month": "2022-12",
-          "rating": 1499.56
+          "rating": 1476.62
         },
         {
           "month": "2023-01",
-          "rating": 1465.63
+          "rating": 1458.93
         },
         {
           "month": "2023-02",
-          "rating": 1473.27
+          "rating": 1472.15
         },
         {
           "month": "2023-03",
-          "rating": 1444.71
+          "rating": 1456.14
         },
         {
           "month": "2023-04",
-          "rating": 1477.93
+          "rating": 1506.7
         },
         {
           "month": "2023-05",
-          "rating": 1483.22
+          "rating": 1525.02
         },
         {
           "month": "2023-06",
-          "rating": 1485.98
+          "rating": 1546.14
         },
         {
           "month": "2023-07",
-          "rating": 1523.94
+          "rating": 1570.86
         },
         {
           "month": "2023-08",
-          "rating": 1527.82
+          "rating": 1564.06
         },
         {
           "month": "2023-09",
-          "rating": 1528.45
+          "rating": 1559.49
         },
         {
           "month": "2023-10",
-          "rating": 1518.72
+          "rating": 1571.78
         },
         {
           "month": "2023-11",
-          "rating": 1489.82
+          "rating": 1532.36
         },
         {
           "month": "2023-12",
-          "rating": 1499.07
+          "rating": 1540.24
         },
         {
           "month": "2024-01",
-          "rating": 1469.98
+          "rating": 1501.41
         },
         {
           "month": "2024-02",
-          "rating": 1447.04
+          "rating": 1491.57
         },
         {
           "month": "2024-03",
-          "rating": 1468.59
+          "rating": 1505.6
         },
         {
           "month": "2024-04",
-          "rating": 1443.64
+          "rating": 1515.94
         }
       ],
-      "lastRated": "2024-04-17",
       "division": "Championship",
+      "firstRated": "2020-12-09",
+      "lastRated": "2024-04-03",
       "peakDate": "2023-07-19"
+    },
+    {
+      "id": "la-fc",
+      "name": "LA FC",
+      "aliases": [],
+      "elo": 1510.81,
+      "matches": 44,
+      "peak": 1626.22,
+      "active": false,
+      "history": [
+        {
+          "month": "2023-04",
+          "rating": 1477.64
+        },
+        {
+          "month": "2023-05",
+          "rating": 1469.71
+        },
+        {
+          "month": "2023-06",
+          "rating": 1510.99
+        },
+        {
+          "month": "2023-07",
+          "rating": 1516.69
+        },
+        {
+          "month": "2023-08",
+          "rating": 1528.36
+        },
+        {
+          "month": "2023-09",
+          "rating": 1546
+        },
+        {
+          "month": "2023-10",
+          "rating": 1516.44
+        },
+        {
+          "month": "2023-11",
+          "rating": 1590.87
+        },
+        {
+          "month": "2024-01",
+          "rating": 1626.22
+        },
+        {
+          "month": "2024-02",
+          "rating": 1563.84
+        },
+        {
+          "month": "2024-03",
+          "rating": 1563.79
+        },
+        {
+          "month": "2024-04",
+          "rating": 1529.96
+        },
+        {
+          "month": "2024-05",
+          "rating": 1510.81
+        }
+      ],
+      "division": "Premier League",
+      "firstRated": "2023-04-26",
+      "lastRated": "2024-05-15",
+      "peakDate": "2024-01-31"
+    },
+    {
+      "id": "no-comment",
+      "name": "No Comment",
+      "aliases": [],
+      "elo": 1503.99,
+      "matches": 18,
+      "peak": 1525.72,
+      "active": true,
+      "history": [
+        {
+          "month": "2026-05",
+          "rating": 1488.14
+        },
+        {
+          "month": "2026-06",
+          "rating": 1494.96
+        },
+        {
+          "month": "2026-07",
+          "rating": 1498.22
+        },
+        {
+          "month": "2026-08",
+          "rating": 1498.13
+        },
+        {
+          "month": "2026-09",
+          "rating": 1519.29
+        },
+        {
+          "month": "2026-10",
+          "rating": 1525.72
+        },
+        {
+          "month": "2026-11",
+          "rating": 1496.96
+        },
+        {
+          "month": "2026-12",
+          "rating": 1503.99
+        }
+      ],
+      "division": "Premier League",
+      "firstRated": "2026-05-06",
+      "lastRated": "2026-12-16",
+      "peakDate": "2026-10-07"
+    },
+    {
+      "id": "ferndale-fc",
+      "name": "Ferndale FC",
+      "aliases": [],
+      "elo": 1493.71,
+      "matches": 62,
+      "peak": 1623.76,
+      "active": false,
+      "history": [
+        {
+          "month": "2022-03",
+          "rating": 1510.27
+        },
+        {
+          "month": "2022-04",
+          "rating": 1532.6
+        },
+        {
+          "month": "2022-05",
+          "rating": 1542.79
+        },
+        {
+          "month": "2022-06",
+          "rating": 1570.77
+        },
+        {
+          "month": "2022-07",
+          "rating": 1599.89
+        },
+        {
+          "month": "2022-08",
+          "rating": 1612.78
+        },
+        {
+          "month": "2022-09",
+          "rating": 1623.76
+        },
+        {
+          "month": "2022-10",
+          "rating": 1595.35
+        },
+        {
+          "month": "2022-11",
+          "rating": 1565.38
+        },
+        {
+          "month": "2022-12",
+          "rating": 1540.71
+        },
+        {
+          "month": "2023-01",
+          "rating": 1553.71
+        },
+        {
+          "month": "2023-02",
+          "rating": 1556.67
+        },
+        {
+          "month": "2023-03",
+          "rating": 1549.98
+        },
+        {
+          "month": "2023-04",
+          "rating": 1545.22
+        },
+        {
+          "month": "2023-05",
+          "rating": 1564.62
+        },
+        {
+          "month": "2023-06",
+          "rating": 1575.54
+        },
+        {
+          "month": "2023-07",
+          "rating": 1536.22
+        },
+        {
+          "month": "2023-08",
+          "rating": 1498.28
+        },
+        {
+          "month": "2023-09",
+          "rating": 1516.81
+        },
+        {
+          "month": "2023-10",
+          "rating": 1493.71
+        }
+      ],
+      "division": "Premier League",
+      "firstRated": "2022-03-16",
+      "lastRated": "2023-10-18",
+      "peakDate": "2022-09-28"
+    },
+    {
+      "id": "united-colleges",
+      "name": "United Colleges",
+      "aliases": [],
+      "elo": 1492.46,
+      "matches": 8,
+      "peak": 1520.31,
+      "active": false,
+      "history": [
+        {
+          "month": "2025-08",
+          "rating": 1520.31
+        },
+        {
+          "month": "2025-09",
+          "rating": 1498.79
+        },
+        {
+          "month": "2025-10",
+          "rating": 1492.46
+        }
+      ],
+      "division": "Premier League",
+      "firstRated": "2025-08-13",
+      "lastRated": "2025-10-29",
+      "peakDate": "2025-08-13"
+    },
+    {
+      "id": "puyol-pants-down",
+      "name": "Puyol Pants Down",
+      "aliases": [],
+      "elo": 1486.08,
+      "matches": 39,
+      "peak": 1596.51,
+      "active": false,
+      "history": [
+        {
+          "month": "2020-12",
+          "rating": 1500
+        },
+        {
+          "month": "2021-03",
+          "rating": 1484
+        },
+        {
+          "month": "2021-04",
+          "rating": 1474.18
+        },
+        {
+          "month": "2021-05",
+          "rating": 1453.76
+        },
+        {
+          "month": "2021-06",
+          "rating": 1494.66
+        },
+        {
+          "month": "2021-07",
+          "rating": 1483.79
+        },
+        {
+          "month": "2021-08",
+          "rating": 1522.22
+        },
+        {
+          "month": "2021-09",
+          "rating": 1551.44
+        },
+        {
+          "month": "2021-10",
+          "rating": 1529.37
+        },
+        {
+          "month": "2021-11",
+          "rating": 1552.66
+        },
+        {
+          "month": "2021-12",
+          "rating": 1596.51
+        },
+        {
+          "month": "2022-01",
+          "rating": 1551.19
+        },
+        {
+          "month": "2022-02",
+          "rating": 1486.08
+        }
+      ],
+      "division": "Premier League",
+      "firstRated": "2020-12-09",
+      "lastRated": "2022-02-23",
+      "peakDate": "2021-12-15"
+    },
+    {
+      "id": "partizan-1999",
+      "name": "Partizan 1999",
+      "aliases": [],
+      "elo": 1468.86,
+      "matches": 22,
+      "peak": 1585.66,
+      "active": false,
+      "history": [
+        {
+          "month": "2021-03",
+          "rating": 1514.53
+        },
+        {
+          "month": "2021-04",
+          "rating": 1558.36
+        },
+        {
+          "month": "2021-05",
+          "rating": 1546.49
+        },
+        {
+          "month": "2021-06",
+          "rating": 1565.68
+        },
+        {
+          "month": "2021-07",
+          "rating": 1545.38
+        },
+        {
+          "month": "2021-08",
+          "rating": 1497.3
+        },
+        {
+          "month": "2021-09",
+          "rating": 1478.66
+        },
+        {
+          "month": "2021-10",
+          "rating": 1468.86
+        }
+      ],
+      "division": "Premier League",
+      "firstRated": "2021-03-31",
+      "lastRated": "2021-10-13",
+      "peakDate": "2021-05-12"
+    },
+    {
+      "id": "mamadou-ball-sakhos",
+      "name": "Mamadou Ball Sakhos",
+      "aliases": [],
+      "elo": 1457.64,
+      "matches": 8,
+      "peak": 1507.09,
+      "active": true,
+      "history": [
+        {
+          "month": "2026-10",
+          "rating": 1507.09
+        },
+        {
+          "month": "2026-11",
+          "rating": 1469.43
+        },
+        {
+          "month": "2026-12",
+          "rating": 1457.64
+        }
+      ],
+      "division": "Championship",
+      "firstRated": "2026-10-14",
+      "lastRated": "2026-12-16",
+      "peakDate": "2026-10-21"
+    },
+    {
+      "id": "tpaynefc",
+      "name": "TPAYNEFC",
+      "aliases": [],
+      "elo": 1445.66,
+      "matches": 21,
+      "peak": 1523.09,
+      "active": false,
+      "history": [
+        {
+          "month": "2024-05",
+          "rating": 1499.8
+        },
+        {
+          "month": "2024-06",
+          "rating": 1519.67
+        },
+        {
+          "month": "2024-07",
+          "rating": 1482.39
+        },
+        {
+          "month": "2024-08",
+          "rating": 1465.39
+        },
+        {
+          "month": "2024-09",
+          "rating": 1448.34
+        },
+        {
+          "month": "2024-10",
+          "rating": 1454.17
+        },
+        {
+          "month": "2024-11",
+          "rating": 1445.66
+        }
+      ],
+      "division": "Championship",
+      "firstRated": "2024-05-22",
+      "lastRated": "2024-11-13",
+      "peakDate": "2024-06-19"
+    },
+    {
+      "id": "stella-courtois",
+      "name": "Stella Courtois",
+      "aliases": [],
+      "elo": 1445.45,
+      "matches": 9,
+      "peak": 1500,
+      "active": false,
+      "history": [
+        {
+          "month": "2021-03",
+          "rating": 1469.47
+        },
+        {
+          "month": "2021-04",
+          "rating": 1417.03
+        },
+        {
+          "month": "2021-05",
+          "rating": 1455.95
+        },
+        {
+          "month": "2021-06",
+          "rating": 1445.45
+        }
+      ],
+      "division": "Premier League",
+      "firstRated": "2021-03-15",
+      "lastRated": "2021-06-02"
+    },
+    {
+      "id": "raven-fc",
+      "name": "Raven FC",
+      "aliases": [],
+      "elo": 1438.66,
+      "matches": 20,
+      "peak": 1500,
+      "active": false,
+      "history": [
+        {
+          "month": "2023-08",
+          "rating": 1452.4
+        },
+        {
+          "month": "2023-09",
+          "rating": 1422.9
+        },
+        {
+          "month": "2023-10",
+          "rating": 1410.54
+        },
+        {
+          "month": "2023-11",
+          "rating": 1441.68
+        },
+        {
+          "month": "2023-12",
+          "rating": 1435.34
+        },
+        {
+          "month": "2024-01",
+          "rating": 1423.45
+        },
+        {
+          "month": "2024-02",
+          "rating": 1438.66
+        }
+      ],
+      "division": "Championship",
+      "firstRated": "2023-08-16",
+      "lastRated": "2024-02-07"
     },
     {
       "id": "fairmile-fc",
       "name": "Fairmile FC",
       "aliases": [],
-      "elo": 1440.35,
-      "matches": 229,
-      "peak": 1650.1,
+      "elo": 1433.42,
+      "matches": 203,
+      "peak": 1644.66,
       "active": true,
-      "firstRated": "2021-03-31",
       "history": [
         {
           "month": "2021-03",
@@ -2821,358 +2867,278 @@
         },
         {
           "month": "2021-06",
-          "rating": 1580.25
+          "rating": 1570.47
         },
         {
           "month": "2021-07",
-          "rating": 1607.13
+          "rating": 1598.2
         },
         {
           "month": "2021-08",
-          "rating": 1580.4
+          "rating": 1572.55
         },
         {
           "month": "2021-09",
-          "rating": 1627.2
+          "rating": 1620.89
         },
         {
           "month": "2021-10",
-          "rating": 1633.24
+          "rating": 1627.09
         },
         {
           "month": "2021-11",
-          "rating": 1605.8
+          "rating": 1600.24
         },
         {
           "month": "2021-12",
-          "rating": 1573.14
+          "rating": 1567.49
         },
         {
           "month": "2022-01",
-          "rating": 1571.05
+          "rating": 1565.74
         },
         {
           "month": "2022-02",
-          "rating": 1555.7
+          "rating": 1541.75
         },
         {
           "month": "2022-03",
-          "rating": 1582.23
+          "rating": 1557.88
         },
         {
           "month": "2022-04",
-          "rating": 1585.69
+          "rating": 1565.09
         },
         {
           "month": "2022-05",
-          "rating": 1598.19
+          "rating": 1580.4
         },
         {
           "month": "2022-06",
-          "rating": 1578.41
+          "rating": 1585.11
         },
         {
           "month": "2022-07",
-          "rating": 1596.58
+          "rating": 1599.61
         },
         {
           "month": "2022-08",
-          "rating": 1582.6
+          "rating": 1581.64
         },
         {
           "month": "2022-09",
-          "rating": 1619.34
+          "rating": 1607.37
         },
         {
           "month": "2022-10",
-          "rating": 1631.8
+          "rating": 1619.08
         },
         {
           "month": "2022-11",
-          "rating": 1630.9
+          "rating": 1618.41
         },
         {
           "month": "2022-12",
-          "rating": 1610.62
+          "rating": 1599.11
         },
         {
           "month": "2023-01",
-          "rating": 1573.18
+          "rating": 1560.1
         },
         {
           "month": "2023-02",
-          "rating": 1521.59
+          "rating": 1508.34
         },
         {
           "month": "2023-03",
-          "rating": 1489.43
+          "rating": 1489.18
         },
         {
           "month": "2023-04",
-          "rating": 1451.44
+          "rating": 1451.82
         },
         {
           "month": "2023-05",
-          "rating": 1406.74
+          "rating": 1406.39
         },
         {
           "month": "2023-06",
-          "rating": 1413.37
+          "rating": 1398.59
         },
         {
           "month": "2023-07",
-          "rating": 1428.31
+          "rating": 1414.84
         },
         {
           "month": "2023-08",
-          "rating": 1424.2
+          "rating": 1412.41
         },
         {
           "month": "2023-09",
-          "rating": 1449.28
+          "rating": 1439.54
         },
         {
           "month": "2023-10",
-          "rating": 1497.04
+          "rating": 1470.77
         },
         {
           "month": "2023-11",
-          "rating": 1455.53
+          "rating": 1435.65
         },
         {
           "month": "2024-01",
-          "rating": 1455.96
+          "rating": 1442.09
         },
         {
           "month": "2024-02",
-          "rating": 1474.99
+          "rating": 1447.09
         },
         {
           "month": "2024-03",
-          "rating": 1451.54
+          "rating": 1425.51
         },
         {
           "month": "2024-04",
-          "rating": 1473.81
+          "rating": 1436.04
         },
         {
           "month": "2024-05",
-          "rating": 1464.24
+          "rating": 1434.65
         },
         {
           "month": "2024-06",
-          "rating": 1475.94
+          "rating": 1448.98
         },
         {
           "month": "2024-07",
-          "rating": 1494.66
+          "rating": 1443.97
         },
         {
           "month": "2024-08",
-          "rating": 1459.43
+          "rating": 1414.74
         },
         {
           "month": "2024-09",
-          "rating": 1476.29
+          "rating": 1434.08
         },
         {
           "month": "2024-10",
-          "rating": 1451.44
+          "rating": 1427.91
         },
         {
           "month": "2024-11",
-          "rating": 1448.29
-        },
-        {
-          "month": "2024-12",
-          "rating": 1428.59
+          "rating": 1410.25
         },
         {
           "month": "2025-01",
-          "rating": 1431.47
+          "rating": 1411.08
         },
         {
           "month": "2025-02",
-          "rating": 1424.74
+          "rating": 1401.95
         },
         {
           "month": "2025-03",
-          "rating": 1385.13
+          "rating": 1373.43
         },
         {
           "month": "2025-04",
-          "rating": 1408.78
+          "rating": 1404.84
         },
         {
           "month": "2025-05",
-          "rating": 1424.16
+          "rating": 1418.61
         },
         {
           "month": "2025-06",
-          "rating": 1455.26
+          "rating": 1445.67
         },
         {
           "month": "2025-07",
-          "rating": 1448.54
+          "rating": 1438.44
         },
         {
           "month": "2025-08",
-          "rating": 1441.56
+          "rating": 1430.64
         },
         {
           "month": "2025-09",
-          "rating": 1450.59
+          "rating": 1437.24
         },
         {
           "month": "2025-10",
-          "rating": 1411.64
+          "rating": 1403.11
         },
         {
           "month": "2025-11",
-          "rating": 1410.9
+          "rating": 1401.39
         },
         {
           "month": "2025-12",
-          "rating": 1434.75
+          "rating": 1431.92
         },
         {
           "month": "2026-01",
-          "rating": 1430.46
+          "rating": 1425.27
         },
         {
           "month": "2026-02",
-          "rating": 1430.73
+          "rating": 1424.2
         },
         {
           "month": "2026-03",
-          "rating": 1446.46
+          "rating": 1438.84
         },
         {
           "month": "2026-04",
-          "rating": 1418.44
+          "rating": 1430.19
         },
         {
           "month": "2026-05",
-          "rating": 1453.94
+          "rating": 1462.73
         },
         {
           "month": "2026-06",
-          "rating": 1482.85
+          "rating": 1489.5
         },
         {
           "month": "2026-07",
-          "rating": 1468.21
+          "rating": 1470.45
         },
         {
           "month": "2026-08",
-          "rating": 1468.17
+          "rating": 1466.66
         },
         {
           "month": "2026-09",
-          "rating": 1466.43
+          "rating": 1470.3
         },
         {
           "month": "2026-10",
-          "rating": 1487.1
+          "rating": 1466.21
         },
         {
           "month": "2026-11",
-          "rating": 1472.78
+          "rating": 1456.27
         },
         {
           "month": "2026-12",
-          "rating": 1440.35
+          "rating": 1433.42
         }
       ],
-      "peakDate": "2021-10-20",
+      "division": "Premier League",
+      "firstRated": "2021-03-31",
       "lastRated": "2026-12-16",
-      "division": "Premier League"
-    },
-    {
-      "id": "raven-fc",
-      "name": "Raven FC",
-      "aliases": [],
-      "elo": 1435.76,
-      "matches": 21,
-      "peak": 1500,
-      "active": false,
-      "firstRated": "2023-08-16",
-      "history": [
-        {
-          "month": "2023-08",
-          "rating": 1452.67
-        },
-        {
-          "month": "2023-09",
-          "rating": 1417.26
-        },
-        {
-          "month": "2023-10",
-          "rating": 1404.49
-        },
-        {
-          "month": "2023-11",
-          "rating": 1437.97
-        },
-        {
-          "month": "2023-12",
-          "rating": 1432.55
-        },
-        {
-          "month": "2024-01",
-          "rating": 1419.95
-        },
-        {
-          "month": "2024-02",
-          "rating": 1435.76
-        }
-      ],
-      "lastRated": "2024-02-07",
-      "division": "Championship"
-    },
-    {
-      "id": "stella-courtois",
-      "name": "Stella Courtois",
-      "aliases": [],
-      "elo": 1435.31,
-      "matches": 10,
-      "peak": 1500,
-      "active": false,
-      "firstRated": "2020-12-16",
-      "history": [
-        {
-          "month": "2020-12",
-          "rating": 1484
-        },
-        {
-          "month": "2021-03",
-          "rating": 1469.47
-        },
-        {
-          "month": "2021-04",
-          "rating": 1417.03
-        },
-        {
-          "month": "2021-05",
-          "rating": 1445.38
-        },
-        {
-          "month": "2021-06",
-          "rating": 1435.31
-        }
-      ],
-      "lastRated": "2021-06-02",
-      "division": "Premier League"
+      "peakDate": "2021-10-20"
     },
     {
       "id": "atletico-softboi",
       "name": "Atlético Softboi",
       "aliases": [],
-      "elo": 1417.26,
-      "matches": 231,
+      "elo": 1420.27,
+      "matches": 213,
       "peak": 1500,
       "active": true,
-      "firstRated": "2021-04-07",
       "history": [
         {
           "month": "2021-04",
@@ -3187,637 +3153,648 @@
           "rating": 1455.02
         },
         {
-          "month": "2021-07",
-          "rating": 1470.78
-        },
-        {
           "month": "2021-08",
-          "rating": 1467.53
+          "rating": 1454.36
         },
         {
           "month": "2021-09",
-          "rating": 1427.38
+          "rating": 1416.33
         },
         {
           "month": "2021-10",
-          "rating": 1442.6
+          "rating": 1417.23
         },
         {
           "month": "2021-11",
-          "rating": 1443.74
+          "rating": 1423.94
         },
         {
           "month": "2021-12",
-          "rating": 1454.09
+          "rating": 1437.78
         },
         {
           "month": "2022-01",
-          "rating": 1429.61
+          "rating": 1416.74
         },
         {
           "month": "2022-02",
-          "rating": 1454.74
+          "rating": 1443.18
         },
         {
           "month": "2022-03",
-          "rating": 1443
+          "rating": 1431.19
         },
         {
           "month": "2022-04",
-          "rating": 1422.56
+          "rating": 1410.86
         },
         {
           "month": "2022-05",
-          "rating": 1393.96
+          "rating": 1397.57
         },
         {
           "month": "2022-06",
-          "rating": 1396.36
+          "rating": 1389.18
         },
         {
           "month": "2022-07",
-          "rating": 1412.2
+          "rating": 1408.07
         },
         {
           "month": "2022-08",
-          "rating": 1391.17
+          "rating": 1379.48
         },
         {
           "month": "2022-09",
-          "rating": 1358.76
+          "rating": 1348.35
         },
         {
           "month": "2022-10",
-          "rating": 1408.2
+          "rating": 1399.65
         },
         {
           "month": "2022-11",
-          "rating": 1411.65
-        },
-        {
-          "month": "2022-12",
-          "rating": 1399.07
+          "rating": 1403.78
         },
         {
           "month": "2023-01",
-          "rating": 1408.67
+          "rating": 1410.92
         },
         {
           "month": "2023-02",
-          "rating": 1397.66
+          "rating": 1399.22
         },
         {
           "month": "2023-03",
-          "rating": 1336.16
+          "rating": 1354.18
         },
         {
           "month": "2023-04",
-          "rating": 1361.28
+          "rating": 1376.19
         },
         {
           "month": "2023-05",
-          "rating": 1393.64
+          "rating": 1403.42
         },
         {
           "month": "2023-06",
-          "rating": 1389.54
+          "rating": 1390.9
         },
         {
           "month": "2023-07",
-          "rating": 1382.55
+          "rating": 1381.74
         },
         {
           "month": "2023-08",
-          "rating": 1395.05
+          "rating": 1374.29
         },
         {
           "month": "2023-09",
-          "rating": 1376.49
+          "rating": 1358.49
         },
         {
           "month": "2023-10",
-          "rating": 1358.24
+          "rating": 1341.92
         },
         {
           "month": "2023-11",
-          "rating": 1378.87
+          "rating": 1366.92
         },
         {
           "month": "2023-12",
-          "rating": 1365.06
+          "rating": 1352.51
         },
         {
           "month": "2024-01",
-          "rating": 1415.67
+          "rating": 1406.34
         },
         {
           "month": "2024-02",
-          "rating": 1411.9
+          "rating": 1406.34
         },
         {
           "month": "2024-03",
-          "rating": 1443.99
+          "rating": 1422.23
         },
         {
           "month": "2024-04",
-          "rating": 1420.64
+          "rating": 1398.33
         },
         {
           "month": "2024-05",
-          "rating": 1404.7
+          "rating": 1369.95
         },
         {
           "month": "2024-06",
-          "rating": 1356.95
+          "rating": 1324.49
         },
         {
           "month": "2024-07",
-          "rating": 1397.81
+          "rating": 1368.49
         },
         {
           "month": "2024-08",
-          "rating": 1381.22
+          "rating": 1353.92
         },
         {
           "month": "2024-09",
-          "rating": 1397.2
+          "rating": 1371.14
         },
         {
           "month": "2024-10",
-          "rating": 1345.65
+          "rating": 1320.44
         },
         {
           "month": "2024-11",
-          "rating": 1366.56
-        },
-        {
-          "month": "2024-12",
-          "rating": 1386.25
+          "rating": 1340.22
         },
         {
           "month": "2025-01",
-          "rating": 1393.63
+          "rating": 1348.93
         },
         {
           "month": "2025-02",
-          "rating": 1403.38
+          "rating": 1362.17
         },
         {
           "month": "2025-03",
-          "rating": 1396.18
+          "rating": 1355.42
         },
         {
           "month": "2025-04",
-          "rating": 1372.96
+          "rating": 1337.49
         },
         {
           "month": "2025-05",
-          "rating": 1394.66
+          "rating": 1359.61
         },
         {
           "month": "2025-06",
-          "rating": 1364.93
+          "rating": 1333.38
         },
         {
           "month": "2025-07",
-          "rating": 1404.19
+          "rating": 1373.43
         },
         {
           "month": "2025-08",
-          "rating": 1413.27
+          "rating": 1382.51
         },
         {
           "month": "2025-09",
-          "rating": 1420.28
+          "rating": 1392.48
         },
         {
           "month": "2025-10",
-          "rating": 1455.14
+          "rating": 1428.23
         },
         {
           "month": "2025-11",
-          "rating": 1458.88
+          "rating": 1433.24
         },
         {
           "month": "2025-12",
-          "rating": 1457.22
+          "rating": 1432.23
         },
         {
           "month": "2026-01",
-          "rating": 1461.24
+          "rating": 1436.81
         },
         {
           "month": "2026-02",
-          "rating": 1409.36
+          "rating": 1386.71
         },
         {
           "month": "2026-03",
-          "rating": 1412.18
+          "rating": 1398.89
         },
         {
           "month": "2026-04",
-          "rating": 1398.79
+          "rating": 1385.71
         },
         {
           "month": "2026-05",
-          "rating": 1393.94
+          "rating": 1380.32
         },
         {
           "month": "2026-06",
-          "rating": 1374.68
+          "rating": 1370.7
         },
         {
           "month": "2026-07",
-          "rating": 1376.41
+          "rating": 1380.79
         },
         {
           "month": "2026-08",
-          "rating": 1440.92
+          "rating": 1440.3
         },
         {
           "month": "2026-09",
-          "rating": 1417.13
+          "rating": 1428.12
         },
         {
           "month": "2026-10",
-          "rating": 1395.3
+          "rating": 1403.87
         },
         {
           "month": "2026-11",
-          "rating": 1409.47
+          "rating": 1413.85
         },
         {
           "month": "2026-12",
-          "rating": 1417.26
+          "rating": 1420.27
         }
       ],
-      "lastRated": "2026-12-16",
-      "division": "Championship"
+      "division": "Championship",
+      "firstRated": "2021-04-07",
+      "lastRated": "2026-12-16"
     },
     {
       "id": "clapham-clipcloppers",
       "name": "Clapham Clipcloppers",
       "aliases": [],
-      "elo": 1417.07,
-      "matches": 18,
-      "peak": 1546.01,
+      "elo": 1392.21,
+      "matches": 16,
+      "peak": 1526.32,
       "active": false,
-      "firstRated": "2025-02-26",
       "history": [
         {
           "month": "2025-02",
-          "rating": 1512.19
+          "rating": 1510.38
         },
         {
           "month": "2025-03",
-          "rating": 1536.26
+          "rating": 1520.48
         },
         {
           "month": "2025-04",
-          "rating": 1546.01
+          "rating": 1520.33
         },
         {
           "month": "2025-05",
-          "rating": 1502.71
+          "rating": 1478.22
         },
         {
           "month": "2025-06",
-          "rating": 1464.76
+          "rating": 1440.72
         },
         {
           "month": "2025-07",
-          "rating": 1417.07
+          "rating": 1392.21
         }
       ],
-      "peakDate": "2025-04-23",
+      "division": "Championship",
+      "firstRated": "2025-02-26",
       "lastRated": "2025-07-23",
-      "division": "Championship"
-    },
-    {
-      "id": "tpaynefc",
-      "name": "TPAYNEFC",
-      "aliases": [],
-      "elo": 1414.96,
-      "matches": 24,
-      "peak": 1527.93,
-      "active": false,
-      "firstRated": "2024-05-22",
-      "history": [
-        {
-          "month": "2024-05",
-          "rating": 1501.8
-        },
-        {
-          "month": "2024-06",
-          "rating": 1525.83
-        },
-        {
-          "month": "2024-07",
-          "rating": 1489.91
-        },
-        {
-          "month": "2024-08",
-          "rating": 1474.9
-        },
-        {
-          "month": "2024-09",
-          "rating": 1461.3
-        },
-        {
-          "month": "2024-10",
-          "rating": 1468.41
-        },
-        {
-          "month": "2024-11",
-          "rating": 1427.81
-        },
-        {
-          "month": "2024-12",
-          "rating": 1414.96
-        }
-      ],
-      "peakDate": "2024-06-19",
-      "lastRated": "2024-12-11",
-      "division": "Championship"
+      "peakDate": "2025-03-12"
     },
     {
       "id": "bq-fc",
       "name": "BQ FC",
       "aliases": [],
-      "elo": 1375.05,
-      "matches": 14,
+      "elo": 1377.67,
+      "matches": 13,
       "peak": 1500,
       "active": false,
-      "firstRated": "2023-04-26",
       "history": [
         {
           "month": "2023-04",
-          "rating": 1493.07
+          "rating": 1491.89
         },
         {
           "month": "2023-05",
-          "rating": 1459.04
+          "rating": 1455.32
         },
         {
           "month": "2023-06",
-          "rating": 1428.26
+          "rating": 1433.79
         },
         {
           "month": "2023-07",
-          "rating": 1388.6
+          "rating": 1391.95
         },
         {
           "month": "2023-08",
-          "rating": 1375.05
+          "rating": 1377.67
         }
       ],
-      "lastRated": "2023-08-09",
-      "division": "Championship"
-    },
-    {
-      "id": "fc-santacruzense",
-      "name": "FC Santacruzense",
-      "aliases": [],
-      "elo": 1370.14,
-      "matches": 98,
-      "peak": 1565.83,
-      "active": true,
-      "firstRated": "2024-05-22",
-      "history": [
-        {
-          "month": "2024-05",
-          "rating": 1527.86
-        },
-        {
-          "month": "2024-06",
-          "rating": 1541.39
-        },
-        {
-          "month": "2024-07",
-          "rating": 1559.65
-        },
-        {
-          "month": "2024-08",
-          "rating": 1561.58
-        },
-        {
-          "month": "2024-09",
-          "rating": 1546.55
-        },
-        {
-          "month": "2024-10",
-          "rating": 1544.75
-        },
-        {
-          "month": "2024-11",
-          "rating": 1518.22
-        },
-        {
-          "month": "2024-12",
-          "rating": 1498.52
-        },
-        {
-          "month": "2025-01",
-          "rating": 1509.2
-        },
-        {
-          "month": "2025-02",
-          "rating": 1530.88
-        },
-        {
-          "month": "2025-03",
-          "rating": 1542.98
-        },
-        {
-          "month": "2025-04",
-          "rating": 1523.34
-        },
-        {
-          "month": "2025-05",
-          "rating": 1515.77
-        },
-        {
-          "month": "2025-06",
-          "rating": 1485.47
-        },
-        {
-          "month": "2025-07",
-          "rating": 1497.65
-        },
-        {
-          "month": "2025-08",
-          "rating": 1489.18
-        },
-        {
-          "month": "2025-09",
-          "rating": 1488.54
-        },
-        {
-          "month": "2025-10",
-          "rating": 1499.16
-        },
-        {
-          "month": "2025-11",
-          "rating": 1458.78
-        },
-        {
-          "month": "2025-12",
-          "rating": 1470.58
-        },
-        {
-          "month": "2026-01",
-          "rating": 1438.68
-        },
-        {
-          "month": "2026-02",
-          "rating": 1420.87
-        },
-        {
-          "month": "2026-03",
-          "rating": 1440.86
-        },
-        {
-          "month": "2026-04",
-          "rating": 1429.04
-        },
-        {
-          "month": "2026-05",
-          "rating": 1456.22
-        },
-        {
-          "month": "2026-06",
-          "rating": 1437.31
-        },
-        {
-          "month": "2026-07",
-          "rating": 1422.5
-        },
-        {
-          "month": "2026-08",
-          "rating": 1400.91
-        },
-        {
-          "month": "2026-09",
-          "rating": 1378.58
-        },
-        {
-          "month": "2026-10",
-          "rating": 1387.33
-        },
-        {
-          "month": "2026-11",
-          "rating": 1331.26
-        },
-        {
-          "month": "2026-12",
-          "rating": 1370.14
-        }
-      ],
-      "peakDate": "2024-08-14",
-      "lastRated": "2026-12-16",
-      "division": "Championship"
+      "division": "Championship",
+      "firstRated": "2023-04-26",
+      "lastRated": "2023-08-09"
     },
     {
       "id": "between-two-ferndales",
       "name": "Between Two Ferndales.",
       "aliases": [],
-      "elo": 1317.75,
-      "matches": 24,
+      "elo": 1370.41,
+      "matches": 18,
       "peak": 1500,
       "active": false,
-      "firstRated": "2023-10-25",
       "history": [
         {
-          "month": "2023-10",
-          "rating": 1483.09
-        },
-        {
           "month": "2023-11",
-          "rating": 1428.57
+          "rating": 1454.57
         },
         {
           "month": "2023-12",
-          "rating": 1419.32
+          "rating": 1446.69
         },
         {
           "month": "2024-01",
-          "rating": 1416.96
+          "rating": 1437.85
         },
         {
           "month": "2024-02",
-          "rating": 1377.38
+          "rating": 1396.93
         },
         {
           "month": "2024-03",
-          "rating": 1349.72
+          "rating": 1376.93
         },
         {
           "month": "2024-04",
-          "rating": 1335.86
-        },
-        {
-          "month": "2024-05",
-          "rating": 1317.75
+          "rating": 1370.41
         }
       ],
-      "lastRated": "2024-05-15",
-      "division": "Championship"
+      "division": "Championship",
+      "firstRated": "2023-11-08",
+      "lastRated": "2024-04-24"
+    },
+    {
+      "id": "fc-santacruzense",
+      "name": "FC Santacruzense",
+      "aliases": [],
+      "elo": 1365.9,
+      "matches": 94,
+      "peak": 1546.73,
+      "active": true,
+      "history": [
+        {
+          "month": "2024-05",
+          "rating": 1525.96
+        },
+        {
+          "month": "2024-06",
+          "rating": 1524.61
+        },
+        {
+          "month": "2024-07",
+          "rating": 1540.39
+        },
+        {
+          "month": "2024-08",
+          "rating": 1542.54
+        },
+        {
+          "month": "2024-09",
+          "rating": 1527.6
+        },
+        {
+          "month": "2024-10",
+          "rating": 1527.22
+        },
+        {
+          "month": "2024-11",
+          "rating": 1502.19
+        },
+        {
+          "month": "2024-12",
+          "rating": 1482.52
+        },
+        {
+          "month": "2025-01",
+          "rating": 1490.15
+        },
+        {
+          "month": "2025-02",
+          "rating": 1509.17
+        },
+        {
+          "month": "2025-03",
+          "rating": 1521.23
+        },
+        {
+          "month": "2025-04",
+          "rating": 1501.4
+        },
+        {
+          "month": "2025-05",
+          "rating": 1494.66
+        },
+        {
+          "month": "2025-06",
+          "rating": 1464.44
+        },
+        {
+          "month": "2025-07",
+          "rating": 1477.22
+        },
+        {
+          "month": "2025-08",
+          "rating": 1469.33
+        },
+        {
+          "month": "2025-09",
+          "rating": 1467.63
+        },
+        {
+          "month": "2025-10",
+          "rating": 1478.11
+        },
+        {
+          "month": "2025-11",
+          "rating": 1438.15
+        },
+        {
+          "month": "2025-12",
+          "rating": 1451.2
+        },
+        {
+          "month": "2026-01",
+          "rating": 1420.94
+        },
+        {
+          "month": "2026-02",
+          "rating": 1402.53
+        },
+        {
+          "month": "2026-03",
+          "rating": 1423.63
+        },
+        {
+          "month": "2026-04",
+          "rating": 1410.79
+        },
+        {
+          "month": "2026-05",
+          "rating": 1440.16
+        },
+        {
+          "month": "2026-07",
+          "rating": 1424.78
+        },
+        {
+          "month": "2026-08",
+          "rating": 1402.97
+        },
+        {
+          "month": "2026-09",
+          "rating": 1377.63
+        },
+        {
+          "month": "2026-10",
+          "rating": 1385.76
+        },
+        {
+          "month": "2026-11",
+          "rating": 1328.42
+        },
+        {
+          "month": "2026-12",
+          "rating": 1365.9
+        }
+      ],
+      "division": "Championship",
+      "firstRated": "2024-05-22",
+      "lastRated": "2026-12-16",
+      "peakDate": "2024-08-14"
+    },
+    {
+      "id": "fc-banterlona",
+      "name": "FC Banterlona",
+      "aliases": [],
+      "elo": 1338.28,
+      "matches": 43,
+      "peak": 1500,
+      "active": false,
+      "history": [
+        {
+          "month": "2021-03",
+          "rating": 1484
+        },
+        {
+          "month": "2021-04",
+          "rating": 1483.51
+        },
+        {
+          "month": "2021-05",
+          "rating": 1469.14
+        },
+        {
+          "month": "2021-06",
+          "rating": 1427.92
+        },
+        {
+          "month": "2021-07",
+          "rating": 1428.93
+        },
+        {
+          "month": "2021-08",
+          "rating": 1421.09
+        },
+        {
+          "month": "2021-09",
+          "rating": 1409.1
+        },
+        {
+          "month": "2021-10",
+          "rating": 1416.93
+        },
+        {
+          "month": "2021-11",
+          "rating": 1451.55
+        },
+        {
+          "month": "2021-12",
+          "rating": 1431.14
+        },
+        {
+          "month": "2022-01",
+          "rating": 1405.2
+        },
+        {
+          "month": "2022-02",
+          "rating": 1421.39
+        },
+        {
+          "month": "2022-03",
+          "rating": 1478.09
+        },
+        {
+          "month": "2022-04",
+          "rating": 1461.65
+        },
+        {
+          "month": "2022-05",
+          "rating": 1412.86
+        },
+        {
+          "month": "2022-06",
+          "rating": 1359.22
+        },
+        {
+          "month": "2022-07",
+          "rating": 1338.28
+        }
+      ],
+      "division": "Championship",
+      "firstRated": "2021-03-31",
+      "lastRated": "2022-07-27"
     },
     {
       "id": "london-blades",
       "name": "London Blades",
       "aliases": [],
-      "elo": 1313.29,
-      "matches": 25,
+      "elo": 1295.33,
+      "matches": 20,
       "peak": 1500,
       "active": false,
-      "firstRated": "2022-09-21",
       "history": [
         {
           "month": "2022-09",
-          "rating": 1473.15
+          "rating": 1471.47
         },
         {
           "month": "2022-10",
-          "rating": 1417.45
+          "rating": 1416.43
         },
         {
           "month": "2022-11",
-          "rating": 1371.26
+          "rating": 1369.75
         },
         {
           "month": "2022-12",
-          "rating": 1360.98
+          "rating": 1358.41
         },
         {
           "month": "2023-01",
-          "rating": 1331.37
+          "rating": 1328.52
         },
         {
           "month": "2023-02",
-          "rating": 1322.85
+          "rating": 1294.6
         },
         {
           "month": "2023-03",
-          "rating": 1347.64
+          "rating": 1315.46
         },
         {
           "month": "2023-04",
-          "rating": 1313.29
+          "rating": 1295.33
         }
       ],
-      "lastRated": "2023-04-19",
-      "division": "Championship"
+      "division": "Championship",
+      "firstRated": "2022-09-21",
+      "lastRated": "2023-04-12"
     },
     {
       "id": "bh-fc",
       "name": "BH FC",
       "aliases": [],
-      "elo": 1255.72,
-      "matches": 233,
-      "peak": 1538.95,
+      "elo": 1234.53,
+      "matches": 216,
+      "peak": 1538.94,
       "active": true,
-      "firstRated": "2021-04-07",
       "history": [
         {
           "month": "2021-04",
@@ -3829,278 +3806,278 @@
         },
         {
           "month": "2021-06",
-          "rating": 1494.14
+          "rating": 1493.72
         },
         {
           "month": "2021-07",
-          "rating": 1497.39
+          "rating": 1496.99
         },
         {
           "month": "2021-08",
-          "rating": 1477.76
+          "rating": 1459.31
         },
         {
           "month": "2021-09",
-          "rating": 1432.09
+          "rating": 1416.2
         },
         {
           "month": "2021-10",
-          "rating": 1389.46
+          "rating": 1376.44
         },
         {
           "month": "2021-11",
-          "rating": 1364.01
+          "rating": 1353.37
         },
         {
           "month": "2021-12",
-          "rating": 1393.31
+          "rating": 1384.13
         },
         {
           "month": "2022-01",
-          "rating": 1411.74
+          "rating": 1406.5
         },
         {
           "month": "2022-02",
-          "rating": 1427.18
+          "rating": 1421.57
         },
         {
           "month": "2022-03",
-          "rating": 1408.78
+          "rating": 1405.34
         },
         {
           "month": "2022-04",
-          "rating": 1383.57
+          "rating": 1379.98
         },
         {
           "month": "2022-05",
-          "rating": 1401.3
+          "rating": 1400.21
         },
         {
           "month": "2022-06",
-          "rating": 1402.07
+          "rating": 1416.6
         },
         {
           "month": "2022-07",
-          "rating": 1408.69
+          "rating": 1409.56
         },
         {
           "month": "2022-08",
-          "rating": 1394.92
+          "rating": 1386.39
         },
         {
           "month": "2022-09",
-          "rating": 1363.1
+          "rating": 1365.67
         },
         {
           "month": "2022-10",
-          "rating": 1347.32
+          "rating": 1349.16
         },
         {
           "month": "2022-11",
-          "rating": 1359.28
+          "rating": 1359.35
         },
         {
           "month": "2023-01",
-          "rating": 1362.99
+          "rating": 1362.03
         },
         {
           "month": "2023-02",
-          "rating": 1369.08
+          "rating": 1366.92
         },
         {
           "month": "2023-03",
-          "rating": 1393.39
+          "rating": 1391.14
         },
         {
           "month": "2023-04",
-          "rating": 1437.1
+          "rating": 1401.22
         },
         {
           "month": "2023-05",
-          "rating": 1436.43
+          "rating": 1388.68
         },
         {
           "month": "2023-06",
-          "rating": 1422.1
+          "rating": 1379.82
         },
         {
           "month": "2023-07",
-          "rating": 1451.43
+          "rating": 1415.38
         },
         {
           "month": "2023-08",
-          "rating": 1499.7
+          "rating": 1426.27
         },
         {
           "month": "2023-09",
-          "rating": 1471.56
+          "rating": 1404.34
         },
         {
           "month": "2023-10",
-          "rating": 1472.39
+          "rating": 1391.46
         },
         {
           "month": "2023-11",
-          "rating": 1432.61
+          "rating": 1362.13
         },
         {
           "month": "2023-12",
-          "rating": 1422.64
+          "rating": 1354.42
         },
         {
           "month": "2024-01",
-          "rating": 1429.6
+          "rating": 1367.79
         },
         {
           "month": "2024-02",
-          "rating": 1400.09
+          "rating": 1343.92
         },
         {
           "month": "2024-03",
-          "rating": 1448.22
+          "rating": 1402.47
         },
         {
           "month": "2024-04",
-          "rating": 1451.42
+          "rating": 1412.37
         },
         {
           "month": "2024-05",
-          "rating": 1487.77
+          "rating": 1453.62
         },
         {
           "month": "2024-06",
-          "rating": 1484.12
+          "rating": 1451.16
         },
         {
           "month": "2024-07",
-          "rating": 1467.52
+          "rating": 1420.75
         },
         {
           "month": "2024-08",
-          "rating": 1439.36
+          "rating": 1396.67
         },
         {
           "month": "2024-09",
-          "rating": 1431.34
+          "rating": 1392
         },
         {
           "month": "2024-10",
-          "rating": 1459.6
+          "rating": 1408.3
         },
         {
           "month": "2024-11",
-          "rating": 1458.95
+          "rating": 1396.27
         },
         {
           "month": "2025-01",
-          "rating": 1459.87
+          "rating": 1401.34
         },
         {
           "month": "2025-02",
-          "rating": 1433.03
+          "rating": 1379.05
         },
         {
           "month": "2025-03",
-          "rating": 1437.88
+          "rating": 1388.02
         },
         {
           "month": "2025-04",
-          "rating": 1444.67
+          "rating": 1386.2
         },
         {
           "month": "2025-05",
-          "rating": 1422.53
+          "rating": 1368.68
         },
         {
           "month": "2025-06",
-          "rating": 1425.39
+          "rating": 1376.4
         },
         {
           "month": "2025-07",
-          "rating": 1392.38
+          "rating": 1347.49
         },
         {
           "month": "2025-08",
-          "rating": 1385.22
+          "rating": 1343.13
         },
         {
           "month": "2025-09",
-          "rating": 1435.89
+          "rating": 1398.49
         },
         {
           "month": "2025-10",
-          "rating": 1416.67
+          "rating": 1381.81
         },
         {
           "month": "2025-11",
-          "rating": 1376.86
+          "rating": 1345.04
         },
         {
           "month": "2025-12",
-          "rating": 1343.34
+          "rating": 1313.19
         },
         {
           "month": "2026-01",
-          "rating": 1326.94
+          "rating": 1299.35
         },
         {
           "month": "2026-02",
-          "rating": 1306.76
+          "rating": 1280.37
         },
         {
           "month": "2026-03",
-          "rating": 1296.19
+          "rating": 1270.94
         },
         {
           "month": "2026-04",
-          "rating": 1359.3
+          "rating": 1314.76
         },
         {
           "month": "2026-05",
-          "rating": 1358.89
+          "rating": 1326.92
         },
         {
           "month": "2026-06",
-          "rating": 1334.49
+          "rating": 1305.86
         },
         {
           "month": "2026-07",
-          "rating": 1336.75
+          "rating": 1309.6
         },
         {
           "month": "2026-08",
-          "rating": 1321.06
+          "rating": 1295.96
         },
         {
           "month": "2026-09",
-          "rating": 1302.66
+          "rating": 1279.36
         },
         {
           "month": "2026-10",
-          "rating": 1280.61
+          "rating": 1258.45
         },
         {
           "month": "2026-11",
-          "rating": 1276.59
+          "rating": 1254.87
         },
         {
           "month": "2026-12",
-          "rating": 1255.72
+          "rating": 1234.53
         }
       ],
-      "peakDate": "2021-06-09",
+      "division": "Championship",
+      "firstRated": "2021-04-07",
       "lastRated": "2026-12-16",
-      "division": "Championship"
+      "peakDate": "2021-06-09"
     },
     {
       "id": "fc-twenty-somthings",
       "name": "FC Twenty Somthings",
       "aliases": [],
-      "elo": 1251.88,
-      "matches": 62,
+      "elo": 1228.2,
+      "matches": 56,
       "peak": 1500,
       "active": false,
-      "firstRated": "2020-12-09",
       "history": [
         {
           "month": "2020-12",
@@ -4124,159 +4101,73 @@
         },
         {
           "month": "2021-07",
-          "rating": 1433.32
+          "rating": 1448.81
         },
         {
           "month": "2021-08",
-          "rating": 1409.51
+          "rating": 1421.69
         },
         {
           "month": "2021-09",
-          "rating": 1417.05
+          "rating": 1428.07
         },
         {
           "month": "2021-10",
-          "rating": 1393.15
+          "rating": 1403.06
         },
         {
           "month": "2021-11",
-          "rating": 1380.26
+          "rating": 1373.4
         },
         {
           "month": "2021-12",
-          "rating": 1390.13
+          "rating": 1365.17
         },
         {
           "month": "2022-01",
-          "rating": 1346.47
+          "rating": 1325.87
         },
         {
           "month": "2022-02",
-          "rating": 1309.59
+          "rating": 1291.13
         },
         {
           "month": "2022-03",
-          "rating": 1264
+          "rating": 1251.23
         },
         {
           "month": "2022-04",
-          "rating": 1268.04
+          "rating": 1255.1
         },
         {
           "month": "2022-05",
-          "rating": 1271.37
+          "rating": 1241.41
         },
         {
           "month": "2022-06",
-          "rating": 1249.44
+          "rating": 1238.82
         },
         {
           "month": "2022-07",
-          "rating": 1252.01
+          "rating": 1226.01
         },
         {
           "month": "2022-08",
-          "rating": 1251.88
+          "rating": 1228.2
         }
       ],
-      "lastRated": "2022-08-31",
-      "division": "Championship"
-    },
-    {
-      "id": "fc-banterlona",
-      "name": "FC Banterlona",
-      "aliases": [],
-      "elo": 1241.25,
-      "matches": 60,
-      "peak": 1500,
-      "active": false,
-      "firstRated": "2021-03-31",
-      "history": [
-        {
-          "month": "2021-03",
-          "rating": 1484
-        },
-        {
-          "month": "2021-04",
-          "rating": 1483.51
-        },
-        {
-          "month": "2021-05",
-          "rating": 1469.14
-        },
-        {
-          "month": "2021-06",
-          "rating": 1418.14
-        },
-        {
-          "month": "2021-07",
-          "rating": 1418.88
-        },
-        {
-          "month": "2021-08",
-          "rating": 1412.31
-        },
-        {
-          "month": "2021-09",
-          "rating": 1402.63
-        },
-        {
-          "month": "2021-10",
-          "rating": 1406.82
-        },
-        {
-          "month": "2021-11",
-          "rating": 1427.73
-        },
-        {
-          "month": "2021-12",
-          "rating": 1404.99
-        },
-        {
-          "month": "2022-01",
-          "rating": 1384.01
-        },
-        {
-          "month": "2022-02",
-          "rating": 1413.98
-        },
-        {
-          "month": "2022-03",
-          "rating": 1461.39
-        },
-        {
-          "month": "2022-04",
-          "rating": 1457.17
-        },
-        {
-          "month": "2022-05",
-          "rating": 1388.45
-        },
-        {
-          "month": "2022-06",
-          "rating": 1331.32
-        },
-        {
-          "month": "2022-07",
-          "rating": 1280.21
-        },
-        {
-          "month": "2022-08",
-          "rating": 1241.25
-        }
-      ],
-      "lastRated": "2022-08-24",
-      "division": "Championship"
+      "division": "Championship",
+      "firstRated": "2020-12-09",
+      "lastRated": "2022-08-31"
     },
     {
       "id": "spoffenheim",
       "name": "Spoffenheim",
       "aliases": [],
-      "elo": 1219.75,
-      "matches": 231,
-      "peak": 1563.81,
+      "elo": 1202.85,
+      "matches": 222,
+      "peak": 1574.04,
       "active": true,
-      "firstRated": "2021-03-31",
       "history": [
         {
           "month": "2021-03",
@@ -4296,272 +4187,274 @@
         },
         {
           "month": "2021-07",
-          "rating": 1555.91
+          "rating": 1574.04
         },
         {
           "month": "2021-08",
-          "rating": 1499.25
+          "rating": 1515.4
         },
         {
           "month": "2021-09",
-          "rating": 1499.36
+          "rating": 1512.79
         },
         {
           "month": "2021-10",
-          "rating": 1498.64
+          "rating": 1510.06
         },
         {
           "month": "2021-11",
-          "rating": 1453.63
+          "rating": 1463.9
         },
         {
           "month": "2021-12",
-          "rating": 1425.59
+          "rating": 1434.14
         },
         {
           "month": "2022-01",
-          "rating": 1456.74
+          "rating": 1463.66
         },
         {
           "month": "2022-02",
-          "rating": 1418.4
+          "rating": 1425.35
         },
         {
           "month": "2022-03",
-          "rating": 1386.38
+          "rating": 1393.99
         },
         {
           "month": "2022-04",
-          "rating": 1372.38
+          "rating": 1381.29
         },
         {
           "month": "2022-05",
-          "rating": 1395.29
+          "rating": 1402.39
         },
         {
           "month": "2022-06",
-          "rating": 1460.15
+          "rating": 1456.14
         },
         {
           "month": "2022-07",
-          "rating": 1429.02
+          "rating": 1425.06
         },
         {
           "month": "2022-08",
-          "rating": 1434.52
+          "rating": 1423.52
         },
         {
           "month": "2022-09",
-          "rating": 1405.14
+          "rating": 1393.81
         },
         {
           "month": "2022-10",
-          "rating": 1388.65
+          "rating": 1376.41
         },
         {
           "month": "2022-11",
-          "rating": 1367.14
+          "rating": 1354.56
         },
         {
           "month": "2022-12",
-          "rating": 1392.08
+          "rating": 1379.23
         },
         {
           "month": "2023-01",
-          "rating": 1378.59
+          "rating": 1366.27
         },
         {
           "month": "2023-02",
-          "rating": 1424.28
+          "rating": 1413.47
         },
         {
           "month": "2023-03",
-          "rating": 1376.55
+          "rating": 1365.68
         },
         {
           "month": "2023-04",
-          "rating": 1380.16
+          "rating": 1372.45
         },
         {
           "month": "2023-05",
-          "rating": 1397.86
+          "rating": 1392.35
         },
         {
           "month": "2023-06",
-          "rating": 1411.22
+          "rating": 1405.67
         },
         {
           "month": "2023-07",
-          "rating": 1393.55
+          "rating": 1388.25
         },
         {
           "month": "2023-08",
-          "rating": 1384.09
+          "rating": 1389.14
         },
         {
           "month": "2023-09",
-          "rating": 1364.71
+          "rating": 1367.29
         },
         {
           "month": "2023-10",
-          "rating": 1370.57
+          "rating": 1346.14
         },
         {
           "month": "2023-11",
-          "rating": 1387.14
+          "rating": 1368.21
         },
         {
           "month": "2023-12",
-          "rating": 1400.95
+          "rating": 1382.63
         },
         {
           "month": "2024-01",
-          "rating": 1415.89
+          "rating": 1402.85
         },
         {
           "month": "2024-02",
-          "rating": 1434.78
+          "rating": 1420.25
         },
         {
           "month": "2024-03",
-          "rating": 1395.6
+          "rating": 1384.75
         },
         {
           "month": "2024-04",
-          "rating": 1440.13
+          "rating": 1397.21
         },
         {
           "month": "2024-05",
-          "rating": 1428.33
+          "rating": 1388.07
         },
         {
           "month": "2024-06",
-          "rating": 1465.87
+          "rating": 1428.88
         },
         {
           "month": "2024-07",
-          "rating": 1489.24
+          "rating": 1456.02
         },
         {
           "month": "2024-08",
-          "rating": 1475.45
+          "rating": 1457.94
         },
         {
           "month": "2024-09",
-          "rating": 1446.92
+          "rating": 1431.03
         },
         {
           "month": "2024-10",
-          "rating": 1418.19
+          "rating": 1403.2
         },
         {
           "month": "2024-11",
-          "rating": 1436.36
+          "rating": 1421.21
         },
         {
           "month": "2024-12",
-          "rating": 1456.07
+          "rating": 1440.87
         },
         {
           "month": "2025-01",
-          "rating": 1410.24
+          "rating": 1392.6
         },
         {
           "month": "2025-02",
-          "rating": 1384.3
+          "rating": 1364.44
         },
         {
           "month": "2025-03",
-          "rating": 1378.75
+          "rating": 1356.23
         },
         {
           "month": "2025-04",
-          "rating": 1357.76
+          "rating": 1343.07
         },
         {
           "month": "2025-05",
-          "rating": 1352.77
+          "rating": 1337.28
         },
         {
           "month": "2025-06",
-          "rating": 1358.21
+          "rating": 1340.7
         },
         {
           "month": "2025-07",
-          "rating": 1377.63
+          "rating": 1360.35
         },
         {
           "month": "2025-08",
-          "rating": 1369.37
+          "rating": 1351.02
         },
         {
           "month": "2025-09",
-          "rating": 1337.62
+          "rating": 1319.18
         },
         {
           "month": "2025-10",
-          "rating": 1353.57
+          "rating": 1334.49
         },
         {
           "month": "2025-11",
-          "rating": 1355.89
+          "rating": 1337.16
         },
         {
           "month": "2025-12",
-          "rating": 1337.39
+          "rating": 1319.65
         },
         {
           "month": "2026-01",
-          "rating": 1316.67
+          "rating": 1298.81
         },
         {
           "month": "2026-02",
-          "rating": 1337.84
+          "rating": 1319.97
         },
         {
           "month": "2026-03",
-          "rating": 1314.35
+          "rating": 1296.39
         },
         {
           "month": "2026-04",
-          "rating": 1292.49
+          "rating": 1275.84
         },
         {
           "month": "2026-05",
-          "rating": 1264.73
+          "rating": 1248.45
         },
         {
           "month": "2026-06",
-          "rating": 1271.44
+          "rating": 1254.42
         },
         {
           "month": "2026-07",
-          "rating": 1243.23
+          "rating": 1226.05
         },
         {
           "month": "2026-08",
-          "rating": 1234.69
+          "rating": 1216.88
         },
         {
           "month": "2026-09",
-          "rating": 1212.51
+          "rating": 1194.23
         },
         {
           "month": "2026-10",
-          "rating": 1208.47
+          "rating": 1191.6
         },
         {
           "month": "2026-11",
-          "rating": 1235.32
+          "rating": 1217.96
         },
         {
           "month": "2026-12",
-          "rating": 1219.75
+          "rating": 1202.85
         }
       ],
-      "lastRated": "2026-12-09",
       "division": "Championship",
-      "peakDate": "2021-06-30"
+      "firstRated": "2021-03-31",
+      "lastRated": "2026-12-09",
+      "peakDate": "2021-07-28"
     }
-  ]
+  ],
+  "excludedEightNil": 151
 }

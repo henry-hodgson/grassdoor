@@ -1,6 +1,6 @@
 # Grassfloor team rankings
 
-The Oval Wednesday 7-a-side snapshot covers 9 December 2020 to 16 December 2026. It contains 1,612 rated matches in 21 seasons, 41 teams and 14 current members. The first season is partial (five Premier League results). Both divisions are represented from 2021. The 2026 season 3 snapshot is in progress.
+The Oval Wednesday 7-a-side snapshot covers 9 December 2020 to 16 December 2026. It contains 1,461 rated matches in 21 seasons, 39 teams and 14 current members. The first season is partial (five Premier League results including 15 March 2021). Both divisions are represented from 2021. The 2026 season 3 snapshot is in progress.
 
 ## Reproduction
 
@@ -16,18 +16,17 @@ Use PlayFootball league 3786 and the [standings](https://portal.playfootball.net
 2026   190/15486/15487 191/16660/16661 192/16866/16867
 ```
 
-Use scored matches only. Deduplicate by scoreboard fixture ID. Of 1,660 scored rows, six were duplicates and 41 additional matches involved advertised vacancies. Preserve the pilot exclusion of apparent forfeit 680638. Retain other numeric results between named teams, including 8–0 scores that might be administrative. Check these if confirmed forfeit data becomes available.
+Use scored matches only. Deduplicate by scoreboard fixture ID. Of 1,660 scored rows, six were duplicates and 41 additional matches involved advertised vacancies. Preserve the pilot exclusion of apparent forfeit 680638. Exclude 151 exact 8–0 or 0–8 results from the 1,612 otherwise eligible matches.
 
 Use provider team IDs for identity and retain West Jam as an alias of AFC Jest Wam. Replay by date and kickoff from 1500 with K=32, standard 400-point Elo scale and win/draw/loss only. Keep full precision until display or export. Peak includes the starting value. Record the first date of a new peak and the last rating of each played month. Teams with fewer than ten matches are provisional. Use membership of season 192 for active status and last rated division for former teams.
 
-The three 2026 seasons alone reproduce the old 200-match snapshot's final and peak ratings to two decimals. With earlier seasons included, Ball Bashers FC (45719) have 81 matches, peak 1761.64 on 12 November 2025 and last match 4 March 2026.
+Ball Bashers FC (45719) have 79 rated matches with a peak of 1746.84 on 12 November 2025.
 
+## Walkover rule for every league
 
-## Open task for all leagues
+Before updating either team, skip the entire fixture if (homeGoals === 8 && awayGoals === 0) || (homeGoals === 0 && awayGoals === 8). Parse numeric goals first. This is a scoring convention, not a provider-confirmed forfeit. Do not exclude 8–1, 9–0, 9–1 or 0–0 on this basis. Keep other exclusions in place. Never count a skipped fixture toward games played, provisional status, first/last dates, monthly history, or peak ratings. Omit teams without rated matches. Always replay from the beginning. Keep raw source scores intact.
 
-- [ ] Review awarded scores and walkovers in Oval, Marlborough and Clapham Junction. Match confirmed forfeits to fixture IDs using league records. An 8–0 score alone is insufficient evidence. Decide how confirmed walkovers should affect Elo and any future goal-margin adjustment, then replay the affected histories and check changes to ranks and peak dates.
-
-Until that review, keep the existing exclusions and treat other scored fixtures as recorded.
+Count these skips once per otherwise eligible fixture in excludedEightNil. The four snapshots total 2,852 rated games after 287 exclusions. Oval and Elephant & Castle each have two former teams with no remaining games. Recheck other administrative scores when evidence becomes available.
 
 ## Future updates
 
@@ -47,7 +46,7 @@ The separate snapshot in `data/marlborough-ratings.json` covers 3 November 2025 
 | 191 | 16704 | 16621 |
 | 192 | 16880 | 16766 |
 
-Of 269 unique scored fixtures, four involved advertised vacancies. Replay the remaining 265 chronologically with the same Elo method as Oval. Retain numeric results between named teams including possible administrative scores. Do not import other venues from team profiles. Use the first rated match date as the entry date when the starting rating remains the peak.
+Of 269 unique scored fixtures, four involved advertised vacancies. Of the remaining 265 games, exclude 32 under the 8–0 rule and rate 233 chronologically. Do not import other venues from team profiles. Use the first rated match date as the entry date when the starting rating remains the peak.
 
 ## Clapham Junction Tuesday 6-a-side
 
@@ -63,11 +62,11 @@ Of 269 unique scored fixtures, four involved advertised vacancies. Replay the re
 | 1517 | 2026-07-28 | 96 |
 | 1532 | 2026-12-08 | 5 |
 
-Season labels can differ from calendar years. Check the weekday and month across year boundaries. Spring 2026 has 15 scored games each for Wet Ass Pukki and Average Joes. No additional score was inferred. Older season records are partial and excluded pending reconciliation. The 580-game snapshot includes 20 teams. Guance di Clapham reached 1736.38 on 27 October 2026. Whelans Wanderers led on 8 December at 1721.44.
+Season labels can differ from calendar years. Check the weekday and month across year boundaries. Spring 2026 has 15 scored games each for Wet Ass Pukki and Average Joes. No additional score was inferred. Older season records are partial and excluded pending reconciliation. The season counts above precede filtering. One 8–0 result on 14 October 2025 was excluded, leaving 579 rated matches across 20 teams. Guance di Clapham reached 1733.85 on 27 October 2026.
 
 ## Elephant & Castle Thursday archive
 
-The public snapshot in `data/elephant-ratings.json` covers 22 April 2021 to 17 October 2024. All 42 teams are archived. Last Elo ranks each team's final recorded rating, even when their last games were in different seasons. League ratings remain independent. The user identified West Jam FC (44810) and AFC Jest Wam (46397) as the same team. Link the profiles without combining results or transferring Elo between competitions.
+The public snapshot in `data/elephant-ratings.json` covers 22 April 2021 to 17 October 2024. All 40 rated teams are archived. Last Elo ranks each team's final recorded rating, even when their last games were in different seasons. League ratings remain independent. The user identified West Jam FC (44810) and AFC Jest Wam (46397) as the same team. Link the profiles without combining results or transferring Elo between competitions.
 
 PlayFootball league 3792 uses the following season/division IDs. Use its [standings](https://portal.playfootball.net/Leagues/Standings?LeagueId=3792&SeasonId=180&DivisionId=13909) and team profile links.
 
@@ -78,6 +77,6 @@ PlayFootball league 3792 uses the following season/division IDs. Use its [standi
 | 2023 | 174/13291, 175/13541, 175/0, 176/13684, 177/13758 |
 | 2024 | 180/13909, 181/14175, 182/0, 183/14434 |
 
-Of 768 scored rows, 28 repeated a match ID. Exclude 58 unique games with advertised vacancies or Market Road placeholder slots. Replay 682 games by date, kickoff and ID. Season 176 has four rated games and season 183 just one. Other seasons may also be partial. Keep the original scores for named teams pending walkover review.
+Of 768 scored rows, 28 repeated a match ID. Exclude 58 unique games with advertised vacancies or Market Road placeholder slots. Exclude 103 exact 8–0 or 0–8 results from 682 games, leaving 579 rated matches. Replay by date, kickoff and ID. Some seasons are partial.
 
-West Jam FC played 44 rated games, peaking at 1731.45 on 13 June 2024. Review the five 8–0 losses beginning on 25 July 2024 when tackling walkovers. The Oval profile first appears on 24 July 2024. The overlap alone does not establish which games were played.
+West Jam FC played 34 rated games, peaking at 1683.37 on 13 June 2024. Their final rated match was 18 July 2024. All ten 8–0 or 0–8 results, including the last five losses, are excluded.
