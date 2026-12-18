@@ -14,7 +14,7 @@ async function json(url){
   return response.json()
 }
 async function load(){
-  const [pf,cj]=await Promise.allSettled([json('data/playfootball/comparison.json?v=opp1'),json('data/clapham-ratings.json')])
+  const [pf,cj]=await Promise.allSettled([json('data/playfootball/comparison.json?v=strength1'),json('data/clapham-ratings.json')])
   const {teams,leagues}=pf.value||{teams:{},leagues:{}}
   if(cj.value){
     const c=cj.value
@@ -36,20 +36,21 @@ async function load(){
     const list=[...teams[id]].sort((a,b)=>b.elo-a.elo||a.name.localeCompare(b.name))
     const href=id==='clapham'?'rankings.html?league=clapham':'compare.html?league='+id
     el('openLeague').href=href
-    el('homeRankCoverage').textContent=[id==='clapham'?'Football567':'PlayFootball',date(l.first)+' – '+date(l.last),fmt(l.games)+' rated games',list.length+' teams','8–0 excluded','Partial history'].join(' · ')+(pf.value&&cj.value?'':' · Some leagues unavailable')
+    el('homeRankCoverage').textContent=[id==='clapham'?'Football567':'PlayFootball',date(l.first)+' – '+date(l.last),fmt(l.games)+' rated games',list.length+' teams','8–0 excluded',id==='clapham'?'Strength unavailable without individual opponent records':'Partial history'].join(' · ')+(pf.value&&cj.value?'':' · Some leagues unavailable')
     el('homeRankings').replaceChildren()
     el('homeRows').replaceChildren()
     el('homeAll').hidden=false
-    el('homeAll').querySelector('summary').textContent='See all '+list.length+' teams and peak ratings'
+    el('homeAll').querySelector('summary').textContent='See all '+list.length+' teams, strength and peaks'
     list.forEach((t,i)=>{
       if(i<3){
         const card=node('a','','card')
         card.href=href+'&team='+encodeURIComponent(t.id||t.name)
         card.append(node('p','#'+(1+list.findIndex(r=>r.elo===t.elo))+' · '+t.games+' games'+(t.games<10?' · Provisional':''),'eyebrow'),node('h3',t.name),node('strong',fmt(t.elo)),node('span','Last game · '+date(t.last),'muted'))
+        if(t.strength)card.append(node('p','Est. strength '+fmt(t.strength)+' · '+t.confidence.toLowerCase()+' confidence'))
         el('homeRankings').append(card)
       }
       const row=el('homeRows').insertRow()
-      for(const value of [t.name,t.games,fmt(t.elo),fmt(t.peak),date(t.date),date(t.last)])row.insertCell().textContent=value
+      for(const value of [t.name,t.games,fmt(t.elo),t.strength?fmt(t.strength):"Unavailable",t.confidence||"—",fmt(t.peak),date(t.date),date(t.last)])row.insertCell().textContent=value
     })
   }
   select.onchange=render

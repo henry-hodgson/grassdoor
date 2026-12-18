@@ -1,5 +1,5 @@
 import unittest
-from compare import calculate,form
+from compare import calculate,form,strength
 from import_results import extract,parse,standings
 
 class Tests(unittest.TestCase):
@@ -55,3 +55,25 @@ class Tests(unittest.TestCase):
         self.assertGreater(before['aboveExpected'],0)
         self.assertEqual(after['aboveExpected'],0)
         self.assertEqual(after['provisional'],1)
+
+    def test_strength(self):
+        def estimate(n,elo=1500,prior=20):
+            return strength([('2025-01-01',z,elo,prior) for z in [1,1,1,1,-1]*n])
+        self.assertEqual(estimate(1)['confidence'],'Low')
+        self.assertEqual(estimate(20)['confidence'],'High')
+        self.assertLess(estimate(1)['strength'],estimate(20)['strength'])
+        self.assertAlmostEqual(estimate(200)['strength'],1741,delta=2)
+        self.assertGreater(estimate(3,1600)['strength'],estimate(3)['strength'])
+        self.assertLess(estimate(3,prior=0)['strength'],estimate(3)['strength'])
+        self.assertEqual(strength([('2025-01-01',0,1500,10)])['strength'],1500)
+        self.assertLess(strength([('2025-01-01',1,1500,10)])['strength'],1800)
+
+    def test_equal_windows(self):
+        games=[[l*100+i,f'2025-0{l}-{i:02}','12:00',l,1,1,1,'Club',l+10,'Opp'+str(l),1 if i<=12 else -1]
+               for l,n in [(1,12),(2,24)] for i in range(1,n+1)]
+        data=dict(games=games,titles={'1/1/1':"Cup 7's",'2/1/1':"League 7's"},status={})
+        rows=calculate(data)['teams']
+        self.assertEqual(rows[1][0]['matched'][2]['w'],12)
+        self.assertEqual(rows[2][0]['matched'][1]['last'],'2025-02-12')
+        self.assertEqual(rows[1][0]['matched'][2]['strength'],rows[2][0]['matched'][1]['strength'])
+        self.assertLess(rows[2][0]['strength'],rows[2][0]['matched'][1]['strength'])

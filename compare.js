@@ -2,12 +2,12 @@
 const el=id=>document.getElementById(id)
 const write=(id,value)=>{el(id).textContent=value}
 const when=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
-const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/comparison.json?v=opp1'
+const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/comparison.json?v=strength1'
 async function get(path){
   const response=await fetch(path,{signal:AbortSignal.timeout(12000)})
   if(!response.ok)throw Error('Archive unavailable')
   const d=await response.json()
-  if(!d.teams?.[3786]?.length || !d.status?.rated || !d.teams[3786].some(t=>Number.isFinite(t.opening?.aboveExpected)))throw Error('Incomplete archive')
+  if(!d.teams?.[3786]?.length || !d.status?.rated || d.strengthVersion!==1)throw Error('Incomplete archive')
   return d
 }
 function show({leagues:L,teams:T,status:s},backup){
@@ -37,6 +37,7 @@ function show({leagues:L,teams:T,status:s},backup){
       cell(t.name,[...names.slice(1),t.match+' · '+t.ids.join(', ')].join(' · '))
       cell(t.games,t.games<10?'Provisional':'')
       cell(t.elo)
+      cell(t.strength,t.confidence+' confidence')
       cell(t.peak,when(t.date))
       cell(t.start,when(t.first))
       cell(t.travel)
@@ -60,7 +61,7 @@ function show({leagues:L,teams:T,status:s},backup){
     const pairs=T[one.value].map(t=>[t,T[two.value].find(r=>r.club===t.club)]).filter(([t,r])=>r)
     const changes=[]
     const form=f=>f.w+'W '+f.d+'D '+f.l+'L'
-    const score=f=>f.aboveExpected
+    const score=f=>f.strength
     const signed=n=>(n>0?'+':'')+n.toFixed(2)
     for(const [t,r] of pairs){
       const [old,next,from,to]=t.first<=r.first?[t,r,a,b]:[r,t,b,a]
@@ -71,10 +72,12 @@ function show({leagues:L,teams:T,status:s},backup){
         p.textContent=label+' · Overlapping dates, excluded from comparison.'
         continue
       }
-      const x=old.closing,y=next.opening
+      const short=el('shortWindow').checked
+      const x=short?old.closing:old.matched?.[t===old?two.value:one.value]
+      const y=short?next.opening:next.matched?.[t===old?one.value:two.value]
       if(!x||!y){p.textContent=label+' · Transfer results unavailable.';continue}
       const reason=old.match==='Name inferred'?'Inferred identity':Math.min(old.games,next.games)<10?'Fewer than ten games on one side':Date.parse(next.first)-Date.parse(old.last)>180*86400000?'More than 180 days between leagues':''
-      p.textContent=label+(reason?' · '+reason+' (excluded)':'')
+      p.textContent=label+' · '+(x.w+x.d+x.l)+' games each'+(reason?' · '+reason+' (excluded)':'')
       for(const [league,f] of [[from,x],[to,y]]){
         const line=document.createElement('small')
         line.textContent=league.name+' · '+form(f)+' · '+when(f.first)+' – '+when(f.last)
@@ -84,7 +87,9 @@ function show({leagues:L,teams:T,status:s},backup){
         const opponents=document.createElement('small')
         opponents.textContent='Average opponent Elo '+f.opponentElo.toLocaleString('en-GB')+(f.provisional?' · '+f.provisional+' of '+n+' games against provisional opposition':'')
         line.className='fixture-period'
-        p.append(line,detail,opponents)
+        const strength=document.createElement('strong')
+        strength.textContent='Estimated strength '+f.strength.toLocaleString('en-GB')+' · '+f.confidence.toLowerCase()+' confidence'
+        p.append(line,strength,detail,opponents)
       }
       if(!reason)changes.push(t===old?score(x)-score(y):score(y)-score(x))
     }
@@ -95,7 +100,7 @@ function show({leagues:L,teams:T,status:s},backup){
     changes.sort((x,y)=>x-y)
     const mid=Math.floor(changes.length/2)
     const diff=Number(((changes[mid]+changes[changes.length-1-mid])/2).toFixed(1))
-    write('gap',changes.length+' qualifying teams · '+(diff?'Median performance relative to expectation was '+Math.abs(diff)+' percentage points higher in '+(diff>0?a.name:b.name)+'.':'Median difference after adjusting for opponents was zero.')+' This describes team performance around moves. Squads can change and opponent ratings may be provisional.')
+    write('gap',changes.length+' qualifying teams · '+(diff?'Median estimated team strength was '+Math.abs(diff)+' Elo points higher in '+(diff>0?a.name:b.name)+'.':'Median difference in estimated team strength was zero.')+' This describes team performance around moves. Squads can change and opponent ratings may be provisional.')
   }
   function choose(preferred){
     const a=L[one.value]
@@ -125,9 +130,10 @@ function show({leagues:L,teams:T,status:s},backup){
   }
   one.onchange=()=>choose()
   two.onchange=compare
+  el('shortWindow').onchange=compare
   query.oninput=render
   choose(one.value==='3786'?'3792':undefined)
   if(params.has('team')){query.value=params.get('team');render()}
   el('panel').hidden=false
 }
-get(remote).then(d=>show(d,false)).catch(()=>get('data/playfootball/comparison.json?v=opp1').then(d=>show(d,true))).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))
+get(remote).then(d=>show(d,false)).catch(()=>get('data/playfootball/comparison.json?v=strength1').then(d=>show(d,true))).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))

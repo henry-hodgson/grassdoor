@@ -39,6 +39,24 @@ function chart(history){
  return svg;
 }
 function home(d){const h=$('homeRankings');if(!h)return;h.replaceChildren();sort(d.teams.filter(t=>t.active),'elo').slice(0,3).forEach((t,i)=>{const a=node('a',undefined,'card');a.href=profileLink(t.id);a.append(node('p','#'+(i+1)+' · '+t.division,'eyebrow'),node('h3',t.name),node('strong',fmt(t.elo)),node('span','Current Elo','muted'));h.append(a);});$('homeRankCoverage').textContent=date(d.from)+' – '+date(d.through)+' · '+fmt(d.ratedMatches)+' rated matches · 8–0 results excluded · Partial coverage in 2020.';}
+async function addStrength(d){
+  const ids={oval:[3786],elephant:[3792],marlborough:[4003,4004]}[leagueId]
+  if(!ids){$('strengthHeading').hidden=true;return}
+  try{
+    const res=await fetch('data/playfootball/comparison.json?v=strength1')
+    if(!res.ok)return
+    const {teams}=await res.json()
+    const records=ids.flatMap(i=>teams[i])
+    for(const t of d.teams){
+      const row=records.find(r=>t.providerId?r.ids.includes(Number(t.providerId)):r.name===t.name)
+      const estimate=leagueId==='marlborough'?row?.combinedMonday:row
+      if(estimate?.games===t.matches && Number.isFinite(estimate.strength)){
+        t.strength=estimate.strength
+        t.confidence=estimate.confidence
+      }
+    }
+  }catch(e){console.warn('Strength data unavailable',e)}
+}
 function page(d){
  if(!$('rankRows'))return;
  const league=config.name;
@@ -73,7 +91,7 @@ function page(d){
    card.append(link,node('p','Each league has its own Elo history.','muted'));
    if(d.archived)card.append(node('p','The final five results from 25 July to 29 August 2024 were recorded as 8–0 losses. All ten 8–0 or 0–8 results and two games against vacant slots are excluded from this team’s ratings.','muted'));
   }
-  const m=node('div',undefined,'rank-profile-metrics');m.append(metric(d.archived?'Last Elo rank':'Current rank',d.archived?'#'+rank(d.teams,'elo',t.id):''+(t.active?'#'+rank(active,'elo',t.id):'—')),metric('Last Elo',fmt(t.elo)),metric('Recorded peak',fmt(t.peak)),metric('Peak rank','#'+rank(d.teams,'peak',t.id)),metric('Rated games',String(t.matches)),metric('Change from 1500',(t.elo>=1500?'+':'')+fmt(t.elo-1500)));card.append(m,node('p',t.peakDate?'Peak reached on '+date(t.peakDate):'Peak at entry on '+date(t.firstRated),'muted'),node('p','Last rated: '+date(t.lastRated)+(t.matches<10?' · Provisional':''),'muted'),node('h3','Rating history'),node('p','Last rated match in each recorded month; not the monthly peak.','muted'),chart(t.history));
+  const m=node('div',undefined,'rank-profile-metrics');m.append(metric(d.archived?'Last Elo rank':'Current rank',d.archived?'#'+rank(d.teams,'elo',t.id):''+(t.active?'#'+rank(active,'elo',t.id):'—')),metric('Last Elo',fmt(t.elo)),metric('Recorded peak',fmt(t.peak)),metric('Peak rank','#'+rank(d.teams,'peak',t.id)),metric('Rated games',String(t.matches)),metric('Change from 1500',(t.elo>=1500?'+':'')+fmt(t.elo-1500)));if(t.strength)m.append(metric('Est. strength',fmt(t.strength)),metric('Confidence',t.confidence));card.append(m,node('p',t.peakDate?'Peak reached on '+date(t.peakDate):'Peak at entry on '+date(t.firstRated),'muted'),node('p','Last rated: '+date(t.lastRated)+(t.matches<10?' · Provisional':''),'muted'),node('h3','Rating history'),node('p','Last rated match in each recorded month; not the monthly peak.','muted'),chart(t.history));
   const details=node('details',undefined,'rank-history');details.append(node('summary','View monthly ratings'));const table=node('table',undefined,'rank-table');const body=node('tbody');t.history.forEach(p=>{const tr=node('tr');const th=node('th',p.month);th.scope='row';tr.append(th,node('td',fmt(p.rating)));body.append(tr);});table.append(body);details.append(table);card.append(details,node('p','Ratings carry across seasons and divisions.','muted'));$('teamProfile').replaceChildren(card);
  }
  function render(){
@@ -90,8 +108,13 @@ function page(d){
     if(!t.peakDate)score.append(node('span','At entry','peak-entry'));
    }
    tr.append(node('td',String(rank(base,key,t.id))),td,node('td',String(t.matches)),score);
+   if(leagueId!=='clapham'){
+     const estimate=node('td',t.strength?fmt(t.strength):'—','rank-number')
+     if(t.confidence)estimate.append(node('span',t.confidence+' confidence','peak-entry'))
+     tr.append(estimate)
+   }
    $('rankRows').append(tr);});
-  if(!filtered.length){const tr=node('tr'),td=node('td','No matching teams. Try a different search.');td.colSpan=4;tr.append(td);$('rankRows').append(tr);}
+  if(!filtered.length){const tr=node('tr'),td=node('td','No matching teams. Try a different search.');td.colSpan=5;tr.append(td);$('rankRows').append(tr);}
  }
  function setMode(next){
   key=next;
@@ -133,5 +156,5 @@ function page(d){
  setMode(d.archived?(params.get('mode')==='last'?'elo':'peak'):(params.get('mode')==='peak'||formerSelected?'peak':'elo'));
  showProfile();
 }
-async function main(){try{const response=await fetch('data/'+leagueId+'-ratings.json?v='+config.version);if(!response.ok)throw Error('Snapshot not available');const d=await response.json();if(!valid(d))throw Error('Invalid snapshot');home(d);page(d);}catch(e){console.error(e);if($('rankRows')){$('rankRows').replaceChildren();const tr=node('tr'),td=node('td','Rankings are temporarily unavailable. Please reload or try again later.');td.colSpan=4;tr.append(td);$('rankRows').append(tr);}if($('homeRankCoverage'))$('homeRankCoverage').textContent='Ranking snapshot unavailable; please try again later.';}}
+async function main(){try{const response=await fetch('data/'+leagueId+'-ratings.json?v='+config.version);if(!response.ok)throw Error('Snapshot not available');const d=await response.json();if(!valid(d))throw Error('Invalid snapshot');await addStrength(d);home(d);page(d);}catch(e){console.error(e);if($('rankRows')){$('rankRows').replaceChildren();const tr=node('tr'),td=node('td','Rankings are temporarily unavailable. Please reload or try again later.');td.colSpan=5;tr.append(td);$('rankRows').append(tr);}if($('homeRankCoverage'))$('homeRankCoverage').textContent='Ranking snapshot unavailable; please try again later.';}}
 main();

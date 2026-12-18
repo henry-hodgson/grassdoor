@@ -54,8 +54,8 @@
       <select id="homeLeague" disabled><option>Loading leagues…</option></select>
       <p class="data-note" id="homeRankCoverage" role="status"></p>
       <div id="homeRankings" class="rank-home-grid"></div>
-      <details id="homeAll" hidden><summary>See every team</summary>
-        <div style="overflow-x:auto"><table><thead><tr><th>Team</th><th>Games</th><th>Latest Elo</th><th>Peak Elo</th><th>Peak date</th><th>Last game</th></tr></thead><tbody id="homeRows"></tbody></table></div>
+      <details id="homeAll" hidden><summary>See every team</summary><p class="data-note">Estimated strength uses results against each opponent’s pre-match Elo. Short records stay closer to 1,500. Confidence reflects game count, how evenly matched the teams were and how established the opponents were. Recorded Elo still determines the ranking.</p>
+        <div style="overflow-x:auto"><table><thead><tr><th>Team</th><th>Games</th><th>Latest Elo</th><th>Est. strength</th><th>Confidence</th><th>Peak Elo</th><th>Peak date</th><th>Last game</th></tr></thead><tbody id="homeRows"></tbody></table></div>
       </details>
       <div class="button-row"><a href="rankings.html" class="button">Oval Wednesday rankings</a><a href="rankings.html?league=marlborough" class="button">Marlborough Monday rankings</a><a href="rankings.html?league=clapham" class="button">Clapham Junction Tuesday rankings</a><a href="rankings.html?league=elephant" class="button button-secondary">Elephant &amp; Castle Thursday archive</a></div>
     </section>
@@ -74,6 +74,6 @@
     <section class="container section"><div class="feature-banner feature-banner-upgraded"><div><p class="eyebrow">Played somewhere recently?</p><h2>Turn one match into better decisions for everyone.</h2><p>A useful review takes less than a minute and feeds directly into Grassfloor's pitch ratings.</p></div><a href="review.html" class="button button-bright">Review a pitch</a></div></section>
   </main>
   <footer class="site-footer"><div class="container footer-inner"><a href="index.html" class="logo"><span class="logo-mark">G</span><span>Grassfloor</span></a><p>Independent football pitch reviews and team rankings for London.</p><p>© 2026 Grassfloor</p></div></footer>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="script.js"></script><script type="module" src="home-leagues.js?v=1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="script.js"></script><script type="module" src="home-leagues.js?v=strength1"></script>
 </body>
 </html>
