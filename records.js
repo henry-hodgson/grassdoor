@@ -1,0 +1,123 @@
+/* Source-separated historical records. Null is unknown, never zero. */
+(function () {
+  'use strict';
+  const numeric = ['p','w','d','l','gf','ga'];
+  function decode(data) {
+    if(data.version!==1) throw new Error('Unknown record version');
+    return data.rows.map(values=>Object.fromEntries(data.fields.map((field,i)=>[
+      field, field==='source'?data.sources[values[i]]:data.dictionaries[field]?data.dictionaries[field][values[i]]:values[i]
+    ])));
+  }
+  function combine(rows, view='club') {
+    const map=new Map();
+    for(const r of rows) {
+      const id=view==='team'?r.id:r.clubId;
+      const key=JSON.stringify([r.provider,r.format,id]);
+      let t=map.get(key);
+      if(!t) {
+        const name=view==='team'?r.team:r.club;
+        t={name,provider:r.provider,format:r.format, p:0,w:0,d:0,l:0,gf:0,ga:0, outcomeP:0,goalP:0,names:new Set(),sources:new Set()};
+        map.set(key,t);
+      }
+      t.names.add(r.team);t.names.add(r.club);t.sources.add(r.source);
+      for(const field of numeric) {
+        if(r[field]==null)t[field]=null;
+        else if(t[field]!=null)t[field]+=r[field];
+      }
+      if(r.w!=null)t.outcomeP+=r.p;
+      if(r.gf!=null)t.goalP+=r.p;
+    }
+    return [...map.values()].map(t=>({
+      ...t,gd:t.gf==null||t.ga==null?null:t.gf-t.ga,
+      win:t.w==null||!t.p?null:100*t.w/t.p,
+      gpg:t.gf==null||!t.p?null:t.gf/t.p,
+      gapg:t.ga==null||!t.p?null:t.ga/t.p
+    }));
+  }
+  function sortRecords(rows, field='p', direction=-1) {
+    return [...rows].sort((a,b)=>{
+      const x=a[field],y=b[field];
+      if(x==null&&y!=null)return 1;
+      if(y==null&&x!=null)return -1;
+      const primary=x==null?0:typeof x==='string'?x.localeCompare(y):x-y;
+      return direction*primary || b.p-a.p || a.name.localeCompare(b.name) || a.provider.localeCompare(b.provider);
+    });
+  }
+  if(typeof module!=='undefined'&&module.exports)module.exports={decode,combine,sortRecords};
+  if(typeof document==='undefined')return;
+  const $=id=>document.getElementById(id), fmt=new Intl.NumberFormat('en-GB'), frac=new Intl.NumberFormat('en-GB',{maximumFractionDigits:2,minimumFractionDigits:2});
+  const controls=['view','provider','format','division','season','kind','search','minimum','coverage'];
+  let rows=[], selected=[], page=0, field='p', direction=-1;
+  const limit=100;
+  function options(id,items,all) {
+    const el=$(id), preserved=el.value;el.replaceChildren(new Option(all,''));
+    for(const [value,label] of items)el.add(new Option(label,value));
+    if([...el.options].some(o=>o.value===preserved))el.value=preserved;
+  }
+  function formatLabel(n){return n==null?'Format unknown':n+'-a-side';}
+  function divisionKey(r){return JSON.stringify([r.provider,r.division]);}
+  function available() {
+    let provider=$('provider').value;
+    let scope=rows.filter(r=>!provider||r.provider===provider);
+    options('format',[...new Set(scope.map(r=>r.format))].sort((a,b)=>(a??99)-(b??99)).map(f=>[String(f),formatLabel(f)]),'All formats');
+    const format=$('format').value;scope=scope.filter(r=>!format||String(r.format)===format);
+    options('division',[...new Map(scope.map(r=>[divisionKey(r),r.division+(provider?'':' · '+r.provider)])).entries()].sort((a,b)=>a[1].localeCompare(b[1])),'All competitions');
+    const division=$('division').value;scope=scope.filter(r=>!division||divisionKey(r)===division);
+    options('season',[...new Set(scope.map(r=>r.season))].sort((a,b)=>(b||'').localeCompare(a||'')).map(s=>[String(s),s||'Archive total (season unknown)']),'All recorded seasons');
+  }
+  function filter() {
+    const provider=$('provider').value, format=$('format').value, division=$('division').value, season=$('season').value, kind=$('kind').value;
+    const term=$('search').value.trim().toLocaleLowerCase(), min=Math.max(0,Number($('minimum').value)||0), coverage=$('coverage').value;
+    const scope=rows.filter(r=>(!provider||r.provider===provider)&&(!format||String(r.format)===format)&&(!division||divisionKey(r)===division)&&(!season||String(r.season)===season)&&(!kind||r.kind===kind));
+    selected=sortRecords(combine(scope,$('view').value).filter(t=>t.p>=min&&(!term||[...t.names,t.name].some(n=>n.toLocaleLowerCase().includes(term)))&&(!coverage||(coverage==='wdl'?t.w!=null:t.gf!=null))),field,direction);
+    page=0;render();
+  }
+  function td(tr,value,cls) {
+    const cell=tr.insertCell();cell.textContent=value;if(cls)cell.className=cls;return cell;
+  }
+  function render() {
+    const from=page*limit, to=Math.min(from+limit,selected.length);
+    const totals=selected.reduce((a,t)=>[a[0]+t.p,a[1]+t.outcomeP,a[2]+t.goalP],[0,0,0]);
+    $('count').textContent=fmt.format(selected.length);
+    $('countLabel').textContent=$('view').value==='club'?'Club records':'Team records';
+    ['appearances','outcomes','goalsCoverage'].forEach((id,i)=>$(id).textContent=fmt.format(totals[i]));
+    $('status').textContent=selected.length?fmt.format(selected.length)+' records match your filters.':'No records match your filters.';
+    $('rows').replaceChildren();
+    for(const [i,t] of selected.slice(from,to).entries()) {
+      const tr=$('rows').insertRow();td(tr,fmt.format(from+i+1));const name=td(tr,t.name);name.title=[...t.names].sort().join(', ');
+      td(tr,t.provider+' · '+formatLabel(t.format));
+      for(const k of ['p','w','d','l','gf','ga','gd','win','gpg','gapg']) {
+        const n=t[k], s=n==null?'—':k==='win'?frac.format(n)+'%':k==='gpg'||k==='gapg'?frac.format(n):k==='gd'&&n>0?'+'+fmt.format(n):fmt.format(n);
+        td(tr,s,n==null?'record-unknown':k==='gd'?n>0?'record-positive':n<0?'record-negative':'':'');
+      }
+    }
+    $('pageInfo').textContent=selected.length?'Showing '+fmt.format(from+1)+'–'+fmt.format(to)+' of '+fmt.format(selected.length):'0 records';
+    $('prev').disabled=!page;$('next').disabled=to>=selected.length;$('download').disabled=!selected.length;
+    for(const button of document.querySelectorAll('[data-sort]')) {
+      const th=button.closest('th');if(button.dataset.sort===field)th.setAttribute('aria-sort',direction===1?'ascending':'descending');else th.removeAttribute('aria-sort');
+    }
+    const sourceLinks=$('sourceLinks');sourceLinks.replaceChildren();
+    for(const url of [...new Set(selected.flatMap(t=>[...t.sources]))].sort()) {
+      const li=document.createElement('li'),a=document.createElement('a');a.href=url;a.textContent=url;a.style.overflowWrap='anywhere';li.append(a);sourceLinks.append(li);
+    }
+  }
+  function csv() {
+    const cols=['name','provider','format','p','w','d','l','gf','ga','gd','win','gpg','gapg'];
+    const quote=v=>{if(v==null)return '';let s=String(v);if(typeof v==='string'&&/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
+    const contents=[cols.join(','),...selected.map(t=>cols.map(c=>quote(typeof t[c]==='number'&&!Number.isInteger(t[c])?Number(t[c].toFixed(2)):t[c])).join(','))].join('\r\n');
+    const url=URL.createObjectURL(new Blob([contents],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='grassfloor-club-records.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  for(const id of controls)$(id).disabled=true;
+  fetch('data/club-records.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(data=>{
+    rows=decode(data);
+    const providers=[...new Set(rows.map(r=>r.provider))].sort();
+    options('provider',providers.map(p=>[p,p]),'All providers');available();
+    $('updated').textContent='Archive snapshot: '+new Date(data.updated+'T12:00:00Z').toLocaleDateString('en-GB',{dateStyle:'long'});
+    for(const id of controls){$(id).disabled=false;$(id).addEventListener(id==='search'||id==='minimum'?'input':'change',()=>{if(['provider','format','division'].includes(id))available();filter();});}
+    document.querySelectorAll('[data-sort]').forEach(b=>b.addEventListener('click',()=>{const next=b.dataset.sort;direction=field===next?-direction:next==='name'?1:-1;field=next;filter();}));
+    $('prev').addEventListener('click',()=>{if(page){page--;render();}});
+    $('next').addEventListener('click',()=>{if((page+1)*limit<selected.length){page++;render();}});
+    $('download').addEventListener('click',csv);
+    filter();
+  }).catch(e=>{$('status').textContent='Club records could not be loaded. Please refresh or try again later.';console.error(e);});
+})();

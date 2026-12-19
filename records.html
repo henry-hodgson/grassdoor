@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All-time club records | Grassfloor</title><meta name="description" content="Historical football club and team appearances, wins, draws, losses, goals for and against.">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="rankings.css">
+<style>
+.records{padding:32px 0 60px}.records h2{margin:1.4rem 0 .65rem}.records p{line-height:1.55}.records-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin:22px 0}.records-controls label{display:flex;flex-direction:column;font-weight:700;gap:5px;color:#173e27}.records-controls select,.records-controls input{width:100%;padding:10px;border:1px solid #8da99a;border-radius:9px;background:#fff;color:#102c1b;font:inherit;min-width:0}.records-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:20px 0}.records-stat{background:#f1f7f0;border:1px solid #cfdfd4;border-radius:12px;padding:16px;color:#143823}.records-stat strong{font-size:1.7rem;display:block;font-variant-numeric:tabular-nums}.records-stat span{font-size:.9rem}.records-note{padding:15px 18px;background:#eef5ec;border:1px solid #d5e4d8;border-radius:10px}.records-toolbar{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:12px 0}.records-toolbar p{margin:0}.records-wrap{overflow-x:auto;border:1px solid #dce8df;border-radius:10px}.records-table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.92rem}.records-table th,.records-table td{text-align:right;padding:12px 11px;border-bottom:1px solid #dce8df}.records-table th{background:#eff6ed;color:#173e27}.records-table th:nth-child(2),.records-table td:nth-child(2),.records-table th:nth-child(3),.records-table td:nth-child(3){text-align:left}.records-table th button{background:none;border:0;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:2px 0}.records-table th[aria-sort="descending"] button::after{content:" ↓"}.records-table th[aria-sort="ascending"] button::after{content:" ↑"}.records-table td:nth-child(2){white-space:normal;min-width:170px;font-weight:700}.records-table td:nth-child(3){font-size:.83rem;color:#455d4c;white-space:normal;min-width:110px}.records-table tbody tr:hover{background:#f8fbf7}.record-positive{color:#0c733a}.record-negative{color:#a1372c}.record-unknown{color:#667a6a}.records-small{font-size:.9rem;color:#455d4c}.records-actions{display:flex;gap:8px;align-items:center}.records-actions button{background:white;border:1px solid #8da99a;padding:8px 12px;border-radius:8px;color:#173e27;font:inherit;font-weight:700;cursor:pointer}.records-actions button:disabled{opacity:.45;cursor:default}.records details{margin:18px 0}.records summary{font-weight:700;color:#173e27;cursor:pointer}.records a:focus-visible,.records input:focus-visible,.records select:focus-visible,.records button:focus-visible{outline:3px solid #68bb7e;outline-offset:2px}.records [hidden]{display:none!important}
+</style></head>
+<body>
+<header class="site-header"><div class="container nav"><a href="index.html" class="logo"><span class="logo-mark">G</span><span>Grassfloor</span></a><nav aria-label="Primary navigation"><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="rankings.html">Rankings</a></li><li><a href="amateur.html">11-a-side</a></li><li><a href="records.html" class="active" aria-current="page">Club records</a></li></ul></nav></div></header>
+<main>
+<section class="rank-hero"><div class="container rank-hero-inner"><h1>All-time club records</h1><p class="lead">Compare recorded wins, draws, losses and goals across the Grassfloor football archives. Explore individual teams or combine a club’s XIs.</p></div></section>
+<section class="container records">
+<div class="records-controls" id="controls">
+<label>View<select id="view"><option value="club">Clubs (combined XIs)</option><option value="team">Individual teams</option></select></label>
+<label>League / provider<select id="provider"><option value="">All providers</option></select></label>
+<label>Format<select id="format"><option value="">All formats</option></select></label>
+<label>Competition / division<select id="division"><option value="">All competitions</option></select></label>
+<label>Season<select id="season"><option value="">All recorded seasons</option></select></label>
+<label>Competition type<select id="kind"><option value="">League and cup</option><option>League</option><option>Cup</option></select></label>
+<label>Find a club or team<input id="search" type="search" placeholder="e.g. Old Carthusians"></label>
+<label>Minimum played<input id="minimum" type="number" min="0" step="1" value="1" inputmode="numeric"></label>
+<label>Data coverage<select id="coverage"><option value="">All records</option><option value="wdl">Win/draw/loss available</option><option value="goals">Goals available</option></select></label>
+</div>
+<div class="records-summary" aria-label="Records in this selection">
+<div class="records-stat"><strong id="count">—</strong><span id="countLabel">Clubs / teams</span></div>
+<div class="records-stat"><strong id="appearances">—</strong><span>Team appearances</span></div>
+<div class="records-stat"><strong id="outcomes">—</strong><span>Appearances with W/D/L</span></div>
+<div class="records-stat"><strong id="goalsCoverage">—</strong><span>Appearances with goals</span></div>
+</div>
+<p class="records-note"><strong>All-time recorded, not full club histories.</strong> Coverage varies by league. A dash means the figure is unavailable; it does not mean zero. Select a provider, season or division to compare like with like. Club totals count each XI’s appearance, including when two XIs from the same club play each other.</p>
+<div class="records-toolbar"><p id="status" role="status" aria-live="polite" class="records-small">Loading club records…</p><div class="records-actions"><button id="download" type="button" disabled>Export CSV</button></div></div>
+<div class="records-wrap" tabindex="0" aria-label="Scrollable all-time club records"><table class="records-table"><thead><tr>
+<th scope="col">#</th><th scope="col"><button type="button" data-sort="name">Club / team</button></th><th scope="col">Provider / format</th>
+<th scope="col" aria-sort="descending"><button type="button" data-sort="p" title="Played">P</button></th>
+<th scope="col"><button type="button" data-sort="w" title="Wins">W</button></th>
+<th scope="col"><button type="button" data-sort="d" title="Draws">D</button></th>
+<th scope="col"><button type="button" data-sort="l" title="Losses">L</button></th>
+<th scope="col"><button type="button" data-sort="gf" title="Goals scored">GF</button></th>
+<th scope="col"><button type="button" data-sort="ga" title="Goals conceded">GA</button></th>
+<th scope="col"><button type="button" data-sort="gd" title="Goal difference">GD</button></th>
+<th scope="col"><button type="button" data-sort="win" title="Win percentage">Win %</button></th>
+<th scope="col"><button type="button" data-sort="gpg" title="Goals scored per game">GF/P</button></th>
+<th scope="col"><button type="button" data-sort="gapg" title="Goals conceded per game">GA/P</button></th>
+</tr></thead><tbody id="rows"></tbody></table></div>
+<p class="records-small">P = played · W = won · D = drawn · L = lost · GF = goals scored · GA = goals conceded · GD = goal difference · GF/P and GA/P = goals per appearance. Click a column heading to sort.</p>
+<div class="records-toolbar"><div class="records-actions"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></div><span id="pageInfo" class="records-small"></span></div>
+<h2>Coverage and methods</h2>
+<ul>
+<li><strong>Southern Amateur League:</strong> published league tables, 2020/21–2024/25; recorded cups from 2023/24. <a href="https://www.southernamateurleague.co.uk/archives.html">League archive</a>.</li>
+<li><strong>Arthurian League:</strong> league tables 2020/21–2022/23 and recorded Arthur Dunn Cup results 2020/21–2026/27 to 19 December 2026. <a href="https://www.fchd.info/lghist/arthur2023.htm">Football Club History Database</a> and <a href="https://www.arthurianleague.co.uk/">Arthurian League</a>.</li>
+<li><strong>PlayFootball:</strong> archived opponent-pair results, W/D/L only; scores and season breakdowns were not retained in that snapshot.</li>
+<li><strong>PlayFiveASide:</strong> 100 scored games in the archived Vauxhall Thursday 6-a-side league, 2021–2023.</li>
+<li><strong>London 5-a-side and Football567:</strong> existing ratings snapshots supply appearance counts but not full outcomes or goals. Season breakdowns are unavailable.</li>
+</ul>
+<p class="records-small">Published league table totals are used as published (including any awarded or expunged results reflected in them). Cup results are separate; league grids are not counted again. Small-sided scored archives exclude presumed 8–0 walkovers. Penalty shoot-out scores are not counted as goals. In the club view explicit XI, reserve and veterans suffixes are combined in the two amateur leagues; otherwise provider IDs or exact source names are used. The confirmed West Jam/AFC Jest Wam rename is combined. Different providers and formats are kept separate; appearances across providers are not asserted to be unique fixtures.</p>
+<details><summary>Source pages for the selected records</summary><ul id="sourceLinks"></ul></details>
+<p class="records-small" id="updated"></p>
+</section></main>
+<footer class="site-footer"><div class="container footer-inner"><a href="index.html" class="logo"><span class="logo-mark">G</span><span>Grassfloor</span></a><p>Independent football rankings for London.</p></div></footer>
+<script src="records.js" defer></script></body></html>
