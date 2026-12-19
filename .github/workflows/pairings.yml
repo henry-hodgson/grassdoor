@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 85
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache@v4
         with:
           path: .grassfloor-cache
           key: pf1-${{ github.run_id }}-audit
@@ -21,6 +21,6 @@ jobs:
           git config user.name "Grassfloor rankings"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           python3 tools/pairings.py
-          git add data/playfootball/pairs.json data/playfootball/audited.json
+          git add data/playfootball/pairs.json data/playfootball/audited.json data/playfootball/check.json tools/playfootball/archive-links.json
           git diff --cached --quiet || git commit -m "Update pairings results"
           git push origin HEAD:refs/heads/grassfloor/playfootball-archive
