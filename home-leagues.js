@@ -14,8 +14,9 @@ async function json(url){
   return response.json()
 }
 async function load(){
-  const [pf,cj,five,vx]=await Promise.allSettled([json('data/playfootball/comparison.json?v=strength1'),json('data/clapham-ratings.json'),json('data/london5/comparison.json?v=l5a'),json('data/vauxhall/comparison.json?v=vx1')])
+  const [pf,cj,five,vx,power]=await Promise.allSettled([json('data/playfootball/comparison.json?v=strength1'),json('data/clapham-ratings.json'),json('data/london5/comparison.json?v=l5a'),json('data/vauxhall/comparison.json?v=vx1'),json('data/powerleague/comparison.json?v=power1')])
   const {teams,leagues}=pf.value||{teams:{},leagues:{}}
+  if(power.value){Object.assign(teams,power.value.teams);Object.assign(leagues,power.value.leagues)}
   if(vx.value){
     Object.assign(teams,vx.value.teams)
     Object.assign(leagues,vx.value.leagues)
@@ -35,7 +36,7 @@ async function load(){
   for(const id of ids){
     const name=leagues[id].name
     const duplicate=ids.some(i=>i!==id&&leagues[i].name===name)
-    select.add(new Option(name+(id==='2000001'?' · PlayFiveASide':Number(id)>=1000000?' · 5aside.org':'')+(duplicate?' · '+id:'')+(id==='3792'?' · Archive':''),id))
+    select.add(new Option(name+(Number(id)>=3000000?' · Powerleague':id==='2000001'?' · PlayFiveASide':Number(id)>=1000000?' · 5aside.org':'')+(duplicate?' · '+id:'')+(id==='3792'?' · Archive':''),id))
   }
   select.value=ids.includes('3786')?'3786':ids[0]
   select.disabled=false
@@ -44,7 +45,7 @@ async function load(){
     const list=[...teams[id]].sort((a,b)=>b.elo-a.elo||a.name.localeCompare(b.name))
     const href=id==='clapham'?'rankings.html?league=clapham':'compare.html?league='+id
     el('openLeague').href=href
-    el('homeRankCoverage').textContent=[id==='clapham'?'Football567':id==='2000001'?'PlayFiveASide':Number(id)>=1000000?'5aside.org':'PlayFootball',date(l.first)+' – '+date(l.last),fmt(l.games)+' rated games',list.length+' teams','8–0 excluded',id==='clapham'?'Strength unavailable without individual opponent records':'Partial history'].join(' · ')+(pf.value&&cj.value&&five.value&&vx.value?'':' · Some leagues unavailable')
+    el('homeRankCoverage').textContent=[id==='clapham'?'Football567':Number(id)>=3000000?'Powerleague':id==='2000001'?'PlayFiveASide':Number(id)>=1000000?'5aside.org':'PlayFootball',date(l.first)+' – '+date(l.last),fmt(l.games)+' rated games',list.length+' teams',Number(id)>=3000000?'Vacancies and presumed administrative scores excluded':'8–0 excluded',id==='clapham'?'Strength unavailable without individual opponent records':'Partial history'].join(' · ')+(pf.value&&cj.value&&five.value&&vx.value&&power.value?'':' · Some leagues unavailable')
     el('homeRankings').replaceChildren()
     el('homeRows').replaceChildren()
     el('homeAll').hidden=false
