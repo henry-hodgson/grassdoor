@@ -108,7 +108,7 @@
     const url=URL.createObjectURL(new Blob([contents],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='grassfloor-club-records.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   for(const id of controls)$(id).disabled=true;
-  Promise.all([fetch('data/club-records.json?v=recent20261219').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}),fetch('data/powerleague/comparison.json?v=power1').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([data,power])=>{
+  Promise.all([fetch('data/club-records.json?v=recent20261219').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}),fetch('data/powerleague/comparison.json?v=power2').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([data,power])=>{
     rows=[...decode(data),...(power?.records||[])];
     const providers=[...new Set(rows.map(r=>r.provider))].sort();
     options('provider',providers.map(p=>[p,p]),'All providers');available();

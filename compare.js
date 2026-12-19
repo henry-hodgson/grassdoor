@@ -31,7 +31,7 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power){
   const total=s.rated+(vx?.status.rated||0)+(five?.status.rated||0)+(power?.status.rated||0)
   write('coverage',(backup?'Saved copy · ':'')+when(s.date)+' · '+total.toLocaleString('en-GB')+' rated matches · '+ids.length+' leagues. Partial historical coverage.'+(five?' '+five.status.rated.toLocaleString('en-GB')+' matches from 5aside.org.':' 5aside.org data unavailable.'))
   if(vx)el('coverage').textContent+=' '+vx.status.rated+' from PlayFiveASide.'
-  if(power)el('coverage').textContent+=' '+power.status.rated+' rated Powerleague matches (partial 2026 archive).'
+  if(power)el('coverage').textContent+=' '+power.status.rated+' rated Powerleague matches (partial historical archive).'
   const names=new Map(), moves=[],clubs=[]
   function add(i,team,format){
     clubs.push({i,team})
@@ -250,5 +250,5 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power){
 async function optional(url){
   try{const r=await fetch(url);if(r.ok)return await r.json()}catch{}
 }
-Promise.all([get(remote).then(data=>[data,false]).catch(async()=>[await get('data/playfootball/comparison.json?v=strength1'),true]),optional('data/london5/comparison.json?v=l5a'),optional('data/clapham-ratings.json'),optional('data/vauxhall/comparison.json?v=vx1'),optional('data/powerleague/comparison.json?v=power1')])
+Promise.all([get(remote).then(data=>[data,false]).catch(async()=>[await get('data/playfootball/comparison.json?v=strength1'),true]),optional('data/london5/comparison.json?v=l5a'),optional('data/clapham-ratings.json'),optional('data/vauxhall/comparison.json?v=vx1'),optional('data/powerleague/comparison.json?v=power2')])
   .then(([[data,backup],five,cj,vx,power])=>show(data,backup,five,cj,vx,power)).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))
