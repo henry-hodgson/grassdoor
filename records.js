@@ -108,7 +108,7 @@
     const url=URL.createObjectURL(new Blob([contents],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='grassfloor-club-records.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   for(const id of controls)$(id).disabled=true;
-  fetch('data/club-records.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(data=>{
+  fetch('data/club-records.json?v=recent20261219').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(data=>{
     rows=decode(data);
     const providers=[...new Set(rows.map(r=>r.provider))].sort();
     options('provider',providers.map(p=>[p,p]),'All providers');available();
@@ -121,3 +121,4 @@
     filter();
   }).catch(e=>{$('status').textContent='Club records could not be loaded. Please refresh or try again later.';console.error(e);});
 })();
+

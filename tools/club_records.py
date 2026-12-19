@@ -1,5 +1,5 @@
 """Build club records from local, permitted archive standings and existing scored/WD-L snapshots.
-Usage: python tools/club_records.py ARCHIVE_DIR RECORD_INPUT_DIR OUTPUT_JSON
+Usage: python tools/club_records.py ARCHIVE_DIR RECORD_INPUT_DIR OUTPUT_JSON [RECENT_CSV]
 No network requests; inputs are the same local HTML used by amateur_archive.py,
 FCHD's Arthurian 2020/21–2022/23 standings, PlayFootball's derived audited.json
 and pairs.json from the same checkpoint, and data/vauxhall/fixtures.json.
@@ -136,7 +136,7 @@ def count_only(london,clapham):
            'https://github.com/henry-hodgson/grassdoor/blob/main/data/clapham-ratings.json',size=6,id=t['id']) for t in clapham['teams']]
     assert sum(r['p'] for r in c)==2*clapham['ratedMatches']
     return out+c
-def build(archive,inputs):
+def build(archive,inputs,recent=None):
     out=[]
     for y in range(2020,2025):out+=sal_standings(archive/f'sal-{y}-{y+1}.html',y)
     for y in range(2020,2023):
@@ -150,12 +150,19 @@ def build(archive,inputs):
         year=slug[:7].replace('-','/')
         out+=match_summaries([m for m in cup if m[1]==year],ARTH,'Cup','https://www.arthurianleague.co.uk/'+slug+'.html')
     assert sum(r['p'] for r in out if r['provider']==ARTH and r['kind']=='Cup')==2*len(cup)
+    if recent:
+        from arthurian_recent import load, LEAGUE
+        grouped=defaultdict(list)
+        for m,url in load(recent):
+            grouped['League' if m[2] in LEAGUE else 'Cup',url].append(m)
+        for (kind,url),matches in sorted(grouped.items()):
+            out+=match_summaries(matches,ARTH,kind,url)
     out+=pf_records(json.loads((inputs/'pairs.json').read_text()),json.loads((inputs/'playfootball.json').read_text()))
     out+=vauxhall_records(json.loads((inputs/'vauxhall.json').read_text()))
     out+=count_only(json.loads((inputs/'london5.json').read_text()),json.loads((inputs/'clapham.json').read_text()))
     return out
-def main(archives,inputs,out):
-    rows=build(Path(archives),Path(inputs))
+def main(archives,inputs,out,recent=None):
+    rows=build(Path(archives),Path(inputs),recent)
     providers=defaultdict(list)
     for r in rows:providers[r['provider']].append(r)
     for provider,rs in providers.items():
@@ -174,3 +181,4 @@ def main(archives,inputs,out):
     data=dict(version=1,updated='2026-12-19',fields=fields,sources=sources,dictionaries=dictionaries,rows=[[r[f] for f in fields] for r in rows])
     Path(out).write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
 if __name__=='__main__':main(*sys.argv[1:])
+

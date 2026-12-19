@@ -1,6 +1,6 @@
 """Build derived 11-a-side rankings from locally saved, permissioned archive pages.
 
-Usage: python tools/amateur_archive.py PATH_TO_SOURCES OUTPUT_JSON
+Usage: python tools/amateur_archive.py PATH_TO_SOURCES OUTPUT_JSON [RECENT_CSV]
 Requires lxml and pdftotext -layout to prepare the Arthurian annual's .txt.
 No download/client code; source pages are not redistributed. Dates are never imputed.
 """
@@ -197,7 +197,7 @@ def linked_pool(label,matches,dated):
         out.append(dict(season=matches[0][1],division=f'Connected pool {i+1}',games=len(sub),first=min(days) if dated else None,last=max(days) if dated else None,teams=summarize(sub,dated)))
     return dict(label=label,dated=dated,games=len(matches),groups=out)
 
-def main(src,out):
+def main(src,out,recent=None):
     p=Path(src)
     sal='https://www.southernamateurleague.co.uk/2020-2040/'
     au='https://www.arthurianleague.co.uk/'
@@ -212,7 +212,22 @@ def main(src,out):
     arth_cup=[m for m in arthur_cup([p/'arthurian-cup-2022-23.html'])[0]]
     pools=[linked_pool('SAL 2023/24 · open-age league + cups',sal_open,True),
            linked_pool('Arthurian 2022/23 · league + Arthur Dunn Cup',arth_league+arth_cup,False)]
+    if recent:
+        from arthurian_recent import load, split, sources, LEAGUE, CUPS
+        rows=load(recent)
+        league,cups=split(rows)
+        for label,comps,matches in [('Arthurian recent league results',LEAGUE,league),('Arthurian recent cups',CUPS,cups)]:
+            d=group_data(label,'Arthurian League',sources(rows,comps),(matches,0,0),True)
+            d['partial']=True
+            datasets.append(d)
+        dunn=arthur_cup([p/f'arthurian-cup-{s[:7]}.html' for s in cup_slugs])[0]
+        recent_open=league+[m for m in cups if 'Veterans' not in m[2]]+[m for m in dunn if m[0]>='2023-07-01']
+        pool=linked_pool('Arthurian recent connected league + cups',recent_open,True)
+        pool['partial']=True
+        for g in pool['groups']:g['season']='2023/24–2026/27'
+        pools.append(pool)
     obj={'version':1,'scope':'2020/21 onwards','dataThrough':'2026-12-19','datasets':datasets,'pools':pools}
     for d in datasets:print(d['label'],d['games'],len(d['groups']),'walkovers',d['walkovers'],'unparsed',d['unparsed'])
     Path(out).write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':'))+'\n')
 if __name__=='__main__':main(*sys.argv[1:])
+
