@@ -153,7 +153,7 @@ else {
     }catch{ /* Use the activity window if a local team list is unavailable. */ }
   }
   Promise.all([roster('3786','oval'),roster('4004','marlborough'),
-    Promise.all(providers.map(p=>fetch('data/'+p+'/comparison.json?v=jam1').then(r=>r.json()))) ]).then(([,,d])=>{
+    Promise.all(providers.map(p=>fetch('data/'+p+'/comparison.json?v=london01').then(r=>r.json()))) ]).then(([,,d])=>{
     data=d;
     const latest=Math.max(...d.map(p=>Date.parse(p.status.date)||0));
     cutoff=latest-28*86400000;

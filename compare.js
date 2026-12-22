@@ -2,7 +2,7 @@
 const el=id=>document.getElementById(id)
 const write=(id,value)=>{el(id).textContent=value}
 const when=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
-const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/audited.json?v=jam1'
+const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/audited.json?v=london01'
 async function get(path){
   const response=await fetch(path,{signal:AbortSignal.timeout(12000)})
   if(!response.ok)throw Error('Archive unavailable')
@@ -105,6 +105,22 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power){
   }
   for(const i of ids)one.add(new Option(label(i),i))
   const params=new URLSearchParams(location.search)
+  const expanded=ids.filter(i=>L[i].archive?.length)
+  const recovered=i=>L[i].archive.reduce((n,r)=>n+r[1],0)
+  if(expanded.length){
+    el('london').hidden=false
+    el('london').open=location.hash==='#london'
+    const n=expanded.reduce((sum,i)=>sum+recovered(i),0)
+    write('archiveSummary','London archive · '+n.toLocaleString('en-GB')+' matches added across '+expanded.length+' leagues')
+    for(const i of expanded.sort((a,b)=>recovered(b)-recovered(a))){
+      const tr=el('archiveRows').insertRow(),link=document.createElement('a')
+      link.className='text-link'
+      link.href='compare.html?league='+i+'#title'
+      link.textContent=L[i].name
+      tr.insertCell().append(link)
+      for(const value of [recovered(i),L[i].games,when(L[i].first),when(L[i].last)])tr.insertCell().textContent=value
+    }
+  }
   one.value=ids.includes(params.get('league'))?params.get('league'):'3786'
   function aliases(t){
     if(t.club===44810||t.ids?.includes(2000014)&&t.name==='West Jam')
@@ -226,6 +242,13 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power){
     if(options.includes(String(preferred)))two.value=preferred
     else if(!counts.get(options[0])&&a.direct.length)two.value=a.direct[0]
     two.disabled=!options.length
+    el('historySources').hidden=!a.archive?.length
+    el('sourceList').replaceChildren()
+    for(const [season,n,url] of (a.archive||[]).slice().sort((x,y)=>y[0]-x[0])){
+      const li=document.createElement('li'),link=document.createElement('a')
+      link.href=url;link.className='text-link';link.textContent='PlayFootball season ID '+season
+      li.append(link,document.createTextNode(' · '+n+' added'));el('sourceList').append(li)
+    }
     el('ovalMonday').hidden=one.value!=='3784'
     el('vauxhall').hidden=one.value!=='2000001'
     write('title',a.name+' · '+provider(one.value))
@@ -254,11 +277,12 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power){
   if(params.has('team')){query.value=params.get('team');render()}
   if(params.has('club')){el('clubSearch').value=params.get('club');el('clubSearch').oninput()}
   el('panel').hidden=false
+  if(['#title','#london'].includes(location.hash))el(location.hash.slice(1)).scrollIntoView()
   if(location.hash==='#vauxhall'&&one.value==='2000001')el('title').scrollIntoView()
   if(location.hash==='#moves'){el('moves').open=true;el('moves').scrollIntoView()}
 }
 async function optional(url){
   try{const r=await fetch(url);if(r.ok)return await r.json()}catch{}
 }
-Promise.all([get('data/playfootball/comparison.json?v=jam1').then(data=>[data,false]).catch(async()=>[await get(remote),true]),optional('data/london5/comparison.json?v=unified1'),optional('data/clapham-ratings.json'),optional('data/vauxhall/comparison.json?v=vx1'),optional('data/powerleague/comparison.json?v=power2')])
+Promise.all([get('data/playfootball/comparison.json?v=london01').then(data=>[data,false]).catch(async()=>[await get(remote),true]),optional('data/london5/comparison.json?v=unified1'),optional('data/clapham-ratings.json'),optional('data/vauxhall/comparison.json?v=vx1'),optional('data/powerleague/comparison.json?v=power2')])
   .then(([[data,backup],five,cj,vx,power])=>show(data,backup,five,cj,vx,power)).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))
