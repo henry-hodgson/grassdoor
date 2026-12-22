@@ -9,7 +9,7 @@
       field, field==='source'?data.sources[values[i]]:data.dictionaries[field]?data.dictionaries[field][values[i]]:values[i]
     ])));
   }
-  const isJam=r=>(r.provider==='Rocks Lane'&&r.clubId==='west jam')||(r.provider==='PlayFootball'&&r.clubId==='44810')||
+  const isJam=r=>(r.provider==='Powerleague'&&r.clubId==='3102005')||(r.provider==='Rocks Lane'&&r.clubId==='west jam')||(r.provider==='PlayFootball'&&r.clubId==='44810')||
     (r.provider==='PlayFiveASide'&&r.clubId==='west jam'&&r.division==='Vauxhall Thursday 6-a-side');
   function combine(rows, view='club') {
     const map=new Map();
@@ -111,7 +111,7 @@
   async function loadHistory(){
     const note=$('jamNote');
     try{
-      historyData??=fetch('data/west-jam.json?v=london01').then(r=>r.json());
+      historyData??=fetch('data/west-jam.json?v=vaux5').then(r=>r.json());
       const {games,leagues,skipped}=await historyData;
       const body=$('jamGames');body.replaceChildren();
       note.textContent='Full club history across all filters · '+games.length+' verified results. Coverage starts in August 2019 and has gaps. Presumed 8–0 walkovers are excluded. Each format keeps its own ratings.';
@@ -174,7 +174,7 @@
   const sources=['club-records','playfootball/comparison','london5/comparison','vauxhall/comparison','powerleague/comparison','clapham-ratings','arthurian','amateur-ratings','west-jam'];
   Promise.all(sources.map(async name=>{
     try{
-      const res=await fetch('data/'+name+'.json?v=london01');
+      const res=await fetch('data/'+name+'.json?v=vaux5');
       if(!res.ok)throw Error(name);
       return await res.json();
     }catch(e){if(name==='club-records')throw e;return null;}
