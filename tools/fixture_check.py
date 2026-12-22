@@ -15,13 +15,25 @@ vx='https://playfiveaside.com/active-leagues/vauxhall-thursday/'
 def index(pattern):
     q=urlencode(dict(url=pattern,output='json',filter='statuscode:200',fl='timestamp,original',limit=5000))
     return json.loads(get('https://web.archive.org','/cdx/search/cdx?'+q))[1:]
-# Check alternative public result and table pages for archived Vauxhall Thursday seasons.
-report={}
-for pattern in ['playfiveaside.com/active-leagues/vauxhall-thursday*','playfiveaside.com/active-leagues/oval-thursday*','playfiveaside.com/active-leagues/*']:
+# Verify early Vauxhall archive captures for West Jam without collecting scorer names.
+log={}
+for stamp,url in json.loads((out/'captures.json').read_text()):
+    if stamp[:4] not in ('2021','2022') or (stamp[:6]>='202107' and 'league-tables' not in url):continue
     try:
-        rows=index(pattern)
-        report[pattern]=[[stamp,url] for stamp,url in rows if '2021'<=stamp[:4]<='2023' and re.search('vauxhall|oval|lollard|west-jam',url,re.I) and re.search('results|fixtures|tables|standings|west-jam',url,re.I) and '?' not in url]
+        doc=page('https://web.archive.org/web/'+stamp+'id_/'+url)
+        data=[]
+        day=None
+        for node in doc.select('h3,tr'):
+            if node.name=='h3':
+                try:day=dt.datetime.strptime(clean(node.get_text(' ',strip=True)),'%A, %B %d, %Y').date()
+                except ValueError:day=None
+                continue
+            cells=[clean(c.get_text(' ',strip=True)) for c in node.find_all('td',recursive=False)]
+            if len(cells)<4 or not re.search(r'west\s*jam|jest\s*wam',' '.join(cells[:4]),re.I):continue
+            if 'league-tables' in url:data.append(cells[:7])
+            elif day and day.strftime('%Y%m%d')<stamp[:8] and 'pitch' in cells[0].lower():data.append([day.isoformat(),*cells[1:4]])
+        log[stamp]=data
     except Exception as e:
-        report[pattern]=str(e)[:80]
+        log[stamp]=str(e)[:70]
         if getattr(e,'code',None) in (403,429) or isinstance(e,PermissionError):break
-save(out/'vauxhall-index.json',report)
+save(out/'early-vauxhall.json',log)
