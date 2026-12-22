@@ -10,11 +10,25 @@ def page(url):
     host='https://'+urlsplit(url).hostname
     return BeautifulSoup(get(host,url[len(host):]),'html.parser')
 
-root='https://playfiveaside.com'
-report={}
-for url in [root+'/active-leagues',root+'/',root+'/active-leagues/stockwell-wednesday/fixtures-and-results','https://www.football567.com/','https://www.football567.com/league/1009/Clapham-Junction-4G-6-a-side-Football-on-Tuesdays/fixtures','https://www.powerleague.com/location/vauxhall']:
+
+archive='https://web.archive.org'
+log={}
+for stamp,url in sorted(json.loads((out/'captures.json').read_text()),key=lambda r:r[0][:4]!='2022'):
+    if not ('2022'==stamp[:4] or 'fixtures-and-results' in url and stamp[:4]>='2023'):continue
     try:
-        doc=page(url)
-        report[url]=dict(links=list(dict.fromkeys((a['href'],clean(a.get_text(' ',strip=True))[:90]) for a in doc.select('a[href]') if 'league' in a['href'].lower() or 'result' in a['href'].lower()))[:350],headings=[clean(n.get_text(' ',strip=True))[:80] for n in doc.select('h1,h2,h3')][:15],rows=[[clean(c.get_text(' ',strip=True))[:60] for c in n.select('td')[:4]] for n in doc.select('tr')[:4]])
-    except Exception as e:report[url]=str(e)[:150]
-save(out/'sites.json',report)
+        doc=page(archive+'/web/'+stamp+'id_/'+url)
+        rows=[];day=None
+        for n in doc.select('h3,tr'):
+            if n.name=='h3':
+                try:day=str(dt.datetime.strptime(clean(n.get_text(' ',strip=True)),'%A, %B %d, %Y').date())
+                except ValueError:day=None
+                continue
+            cells=[clean(c.get_text(' ',strip=True))[:65] for c in n.find_all('td',recursive=False)[:4]]
+            if len(cells)<4:continue
+            if day and 'pitch' in cells[0].lower():rows.append([day,*cells[1:]])
+            elif 'league-tables' in url and cells[0].isdigit():rows.append(cells)
+        log[stamp]=rows
+    except Exception as e:
+        log[stamp]=str(e)[:120]
+        if getattr(e,'code',None) in (403,429) or isinstance(e,PermissionError):break
+save(out/'lollard-check.json',log)
