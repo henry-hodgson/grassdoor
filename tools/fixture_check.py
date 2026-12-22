@@ -10,24 +10,27 @@ def page(url):
     host='https://'+urlsplit(url).hostname
     return BeautifulSoup(get(host,url[len(host):]),'html.parser')
 
-
 archive='https://web.archive.org'
-q=urlencode(dict(url='playfiveaside.com/active-leagues/*',output='json',filter='statuscode:200',fl='timestamp,original',limit=20000))
-rows=json.loads(get(archive,'/cdx/search/cdx?'+q))[1:]
-captures=[[s,u] for s,u in rows if re.fullmatch(r'https?://(?:www\.)?playfiveaside\.com/active-leagues/[\w-]+/(?:fixtures-and-results|results-and-scorers)/?',u)]
-save(out/'inner-list.json',captures)
+captures=json.loads((out/'inner-list.json').read_text())
+previous=json.loads((out/'inner-results.json').read_text())
+import signal
+def timeout(*args):raise TimeoutError('archive timeout')
+signal.signal(signal.SIGALRM,timeout)
+eligible=["acton-tuesday-7-aside-football","bermondsey-wednesday-6-aside-4g","euston-monday-4g","euston-thursday-5-aside","euston-tuesday-early-4g","fulham-premiership","kings-cross-wednesday-4g","london-bridge-mixed-league-champ","london-bridge-mixed-prem","london-bridge-thursday-prem","old-street-monday","shoreditch-tuesday-4g","stockwell--vauxhall-6aside","stockwell-tuesday","stockwell-wednesday","camden-tuesday-5-a-side","camden-tuesday-5aside","waterloo-fiveaside-tuesday","waterloo-fiveaside-thursday","liverpool-st-corporate-5aside","vauxhall-monday-5-a-side","old-street-monday-fiveaside","vauxhall--waterloo-sixaside","euston-tuesday-4g","london-bridge-thursday-5-aside-champ","shoreditch-monday-4g","brixton-monday-4g","brixton-thursday","hackney-tuesday-premiership-7-a-side-5","borough-wednesday-4g","russell-square-wednesday"]
 import time
 start=time.monotonic()
 found={}
 used=set()
-for stamp,url in sorted(captures,reverse=True):
+for stamp,url in sorted(captures,key=lambda x:(x[1].endswith("fixtures-and-results"),x[0]),reverse=True):
     if time.monotonic()-start>160 or len(found)>=42:break
     name=url.split('/')[4]
-    if not re.search('stockwell|fulham|euston|bermondsey|london-bridge|kings-cross|old-street|shoreditch|waterloo|camden|brixton|pimlico|paddington|haggerston|clapham|islington|marylebone|victoria|whitechapel|canada-water|battersea|stratford',name):continue
+    if name not in eligible or stamp in previous:continue
     if name in used:continue
     used.add(name)
     try:
+        signal.alarm(7)
         doc=page(archive+'/web/'+stamp+'id_/'+url)
+        signal.alarm(0)
         data=[];day=None
         for node in doc.select('h3,tr'):
             if node.name=='h3':
@@ -41,6 +44,7 @@ for stamp,url in sorted(captures,reverse=True):
             if m:data.append([str(day),c[1],int(m[1]),int(m[2]),c[3]])
         found[stamp]=[url,data]
     except Exception as e:
+        signal.alarm(0)
         found[stamp]=[url,str(e)[:80]]
         if getattr(e,'code',None) in (403,429) or isinstance(e,PermissionError):break
-save(out/'inner-results.json',found)
+save(out/'inner-more.json',found)
