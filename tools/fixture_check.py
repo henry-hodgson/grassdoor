@@ -14,7 +14,7 @@ def page(url):
 archive='https://web.archive.org'
 log={}
 for stamp,url in sorted(json.loads((out/'captures.json').read_text()),key=lambda r:r[0][:4]!='2022'):
-    if not ('2022'==stamp[:4] or 'fixtures-and-results' in url and stamp[:4]>='2023'):continue
+    if stamp[:4]<'2022' or 'league-tables' in url or stamp in ['20220522194321','20230127041552','20231202181237','20240615102435']:continue
     try:
         doc=page(archive+'/web/'+stamp+'id_/'+url)
         rows=[];day=None
@@ -28,7 +28,8 @@ for stamp,url in sorted(json.loads((out/'captures.json').read_text()),key=lambda
             if day and 'pitch' in cells[0].lower():rows.append([day,*cells[1:]])
             elif 'league-tables' in url and cells[0].isdigit():rows.append(cells)
         log[stamp]=rows
+        save(out/'lollard-scores.json',log)
     except Exception as e:
         log[stamp]=str(e)[:120]
         if getattr(e,'code',None) in (403,429) or isinstance(e,PermissionError):break
-save(out/'lollard-check.json',log)
+save(out/'lollard-scores.json',log)
