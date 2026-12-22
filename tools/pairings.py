@@ -31,9 +31,11 @@ if __name__=='__main__':
     queue=deque(k for k in current if k[0]==3784)
     for div in (15396,15397):
         links[f'3784/190/{div}']=f'https://www.playfootball.net/venues/oval/players-lounge/3784/{div}/190'
+    # Season 190 is fully covered by the two individual tables.
+    links.pop('3784/190/0',None)
     queue.extend(tuple(map(int,k.split('/'))) for k in links if k.startswith('3784/'))
     # League-wide standings for historical season identifiers used at Oval.
-    queue.extend((3784,s,0) for s in sorted({s for l,s,d in seeds() if l==3786 and s<192},reverse=True))
+    queue.extend((3784,s,0) for s in (177,178,179))
     seen=set()
     log=[]
     while queue and len(seen)<85:
@@ -41,6 +43,12 @@ if __name__=='__main__':
         if k in seen:continue
         seen.add(k)
         url=address(k)
+        cached=CACHE/'tables'/('-'.join(map(str,k))+'.json')
+        if k[1]!=192 and cached.exists():
+            title,rows,skips,_=json.loads(cached.read_text())
+            dates=sorted(r[1] for r in rows)
+            log.append([k,title,len(rows),skips,dates[:1],dates[-1:]])
+            continue
         if not client.rules.can_fetch('GrassfloorResults/1.0',url):break
         try:
             body=client.download(url)
@@ -59,7 +67,7 @@ if __name__=='__main__':
             links.setdefault('/'.join(map(str,f)),url)
             queue.append(f)
         if 'oval monday' not in title.lower() or 'standing' not in title.lower() or not rows:continue
-        if not k[2] and (any(f[1]!=k[1] for f in found) or not all(k[1]==pk[1] for _,_,pk in profiles(t))):continue
+        if not k[2] and not all(k[1]==pk[1] for _,_,pk in profiles(t)):continue
         links.setdefault('/'.join(map(str,k)),url)
         save(CACHE/'tables'/('-'.join(map(str,k))+'.json'),[title,rows,skips,sorted(set(i for i,n,_ in profiles(t)))])
     print(log,flush=True)
