@@ -142,7 +142,7 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power,city){
   async function scoreData(id){
     const file=id==='2000001'?'vauxhall/fixtures':city?.leagues[id]?'london-extra/fixtures':
       id==='3000008'?'powerleague/vauxhall-wednesday-fixtures':id==='3000009'?'powerleague/vauxhall-thursday-fixtures':'powerleague/fixtures'
-    if(!cache.has(file))cache.set(file,optional('data/'+file+'.json?v=city1'))
+    if(!cache.has(file))cache.set(file,optional('data/'+file+'.json?v=zones1'))
     const raw=await cache.get(file)
     if(!raw){cache.delete(file);return}
     if(city?.leagues[id])return raw[id]
@@ -342,5 +342,5 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power,city){
 async function optional(url){
   try{const r=await fetch(url);if(r.ok)return await r.json()}catch{}
 }
-Promise.all([get('data/playfootball/comparison.json?v=london01').then(data=>[data,false]).catch(async()=>[await get(remote),true]),optional('data/london5/comparison.json?v=unified1'),optional('data/clapham-ratings.json'),optional('data/vauxhall/comparison.json?v=city1'),optional('data/powerleague/comparison.json?v=vaux5'),optional('data/london-extra/comparison.json?v=city1')])
+Promise.all([get('data/playfootball/comparison.json?v=london01').then(data=>[data,false]).catch(async()=>[await get(remote),true]),optional('data/london5/comparison.json?v=unified1'),optional('data/clapham-ratings.json'),optional('data/vauxhall/comparison.json?v=zones1'),optional('data/powerleague/comparison.json?v=vaux5'),optional('data/london-extra/comparison.json?v=zones1')])
   .then(([[data,backup],five,cj,vx,power,city])=>show(data,backup,five,cj,vx,power,city)).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))

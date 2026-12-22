@@ -49,7 +49,7 @@ for(const [id,l] of Object.entries(city.leagues)){
   for(const r of records){
     assert.equal(r.p,r.w+r.d+r.l);
     assert.equal(r.rating.games,r.p);
-    assert(Number.isFinite(r.rating.power));
+    if(l.format)assert(Number.isFinite(r.rating.power));else assert.equal(r.rating.power,null);
   }
   games+=l.games;
 }

@@ -24,7 +24,7 @@ for key,league in fixtures.items():
             sides.extend([tid,name])
             rec=records.setdefault(tid,dict(provider=league['provider'],division=title,
                 season='Recorded games',team=name,club=name,id=str(tid),clubId=str(tid),
-                format=league['format'],kind=league['kind'],p=0,w=0,d=0,l=0,gf=0,ga=0,
+                format=league['format'] or None,kind=league['kind'],p=0,w=0,d=0,l=0,gf=0,ga=0,
                 source=league['sources'][src]))
             rec['p']+=1
             rec['w' if gf>ga else 'l' if gf<ga else 'd']+=1
