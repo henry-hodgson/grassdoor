@@ -27,51 +27,43 @@ if __name__=='__main__':
     path=Path('tools/playfootball/archive-links.json')
     links=json.loads(path.read_text())
     client=Client()
-    current=dict(standings(client.page(ROOT)))
-    queue=deque(k for k in current if k[0]==3784)
-    for div in (15396,15397):
-        links[f'3784/190/{div}']=f'https://www.playfootball.net/venues/oval/players-lounge/3784/{div}/190'
-    # Season 190 is fully covered by the two individual tables.
-    links.pop('3784/190/0',None)
-    queue.extend(tuple(map(int,k.split('/'))) for k in links if k.startswith('3784/'))
-    # League-wide standings for historical season identifiers used at Oval.
-    queue.extend((3784,s,0) for s in (177,178,179))
-    seen=set()
-    log=[]
-    while queue and len(seen)<85:
-        k=queue.popleft()
-        if k in seen:continue
-        seen.add(k)
-        url=address(k)
-        cached=CACHE/'tables'/('-'.join(map(str,k))+'.json')
-        if k[1]!=192 and cached.exists():
-            title,rows,skips,_=json.loads(cached.read_text())
-            dates=sorted(r[1] for r in rows)
-            log.append([k,title,len(rows),skips,dates[:1],dates[-1:]])
-            continue
-        if not client.rules.can_fetch('GrassfloorResults/1.0',url):break
-        try:
-            body=client.download(url)
-        except OSError as ex:
-            log.append([k,str(ex)[:60]])
-            if getattr(ex,'code',None) in (403,429):raise
-            continue
-        t=parse(body)
-        title=' '.join(t.title.split())
-        rows,skips=extract(t,k)
-        dates=sorted(r[1] for r in rows)
-        found=[key for key,label in standings(t) if key[0]==3784]
-        options=[(o.get('value','')[:30],o.get_text(strip=True)[:40]) for o in BeautifulSoup(body,'html.parser').select("select option") if re.search('Season|Premier|Championship',o.get_text())]
-        log.append([k,title,len(rows),skips,dates[:1],dates[-1:],found[:8],options[:30] if len(log)<6 else []])
-        for f in found:
-            links.setdefault('/'.join(map(str,f)),url)
-            queue.append(f)
-        if 'oval monday' not in title.lower() or 'standing' not in title.lower() or not rows:continue
-        if not k[2] and not all(k[1]==pk[1] for _,_,pk in profiles(t)):continue
-        links.setdefault('/'.join(map(str,k)),url)
-        save(CACHE/'tables'/('-'.join(map(str,k))+'.json'),[title,rows,skips,sorted(set(i for i,n,_ in profiles(t)))])
-    print(log,flush=True)
+    from import_results import UA,team,EMPTY
+    old=json.loads((CACHE/'input.json').read_text())
+    known={row[0] for row in old['games']}
+    checks=[];matches={};new={}
+    for league,seasonids in [(3792,[164,166,167,169,170,171,172,174,175,176,177,180,181,182,183]),(3786,[180,181,182,183,185,186,187,190,191,192])]:
+        for season in seasonids:
+            k=(league,season,0)
+            try:t=client.page(address(k))
+            except OSError as ex:
+                if getattr(ex,'code',0) in (403,429) or isinstance(ex,PermissionError):raise
+                checks.append([k,str(ex)[:60]])
+                continue
+            title=' '.join(t.title.split())
+            if ('elephant' if league==3792 else 'oval wednesday') not in title.lower():continue
+            rows,skip=extract(t,k)
+            rated={r[0]:r for r in rows}
+            extra=[r for r in rows if r[0] not in known]
+            if extra and not (CACHE/'tables'/('-'.join(map(str,k))+'.json')).exists() and all(pk[1]==season for _,_,pk in profiles(t)):
+                key='/'.join(map(str,k))
+                links[key]=address(k)
+                save(CACHE/'tables'/('-'.join(map(str,k))+'.json'),[title,extra,{},sorted(set(i for i,n,_ in profiles(t)))])
+                new[key]=len(extra)
+            checks.append([k,title,len(rows),len(extra),skip])
+            for r in t.rows:
+                if len(r)!=5:continue
+                a,b=team(r[2]),team(r[4])
+                if not a or not b:continue
+                if not any(i in (44810,46397) or re.search(r'west\s*jam|jest\s*wam',n,re.I) for i,n in [a,b]):continue
+                score=re.fullmatch(r'(\d+)\s*[-–]\s*(\d+)\s*(?:LIVE)?',r[3][0])
+                mid=next((int(m[1]) for u,_ in r[3][1] if (m:=re.search(r'/football/(\d+)',u))),None)
+                if not score or not mid:continue
+                x,y=map(int,score.groups())
+                if mid in rated:matches[mid]=[rated[mid][1],league,season,*a,x,y,*b,mid in known]
+                elif sorted((x,y))==[0,8]:matches[mid]=['excluded',league,season]
+                else:matches[mid]=['other',league,season]
+    save(Path('data/playfootball/check.json'),dict(checks=checks,matches=matches,extra=new))
     save(path,links)
-    save(Path('data/playfootball/check.json'),log)
-    collect(15,0)
-    export()
+    if new:
+        collect(15,0)
+        export()
