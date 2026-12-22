@@ -16,7 +16,7 @@ def pairs(data):
     return [[*k,*r] for k,r in grouped.items()]
 
 # Increment this number to request the next bounded batch on the archive branch.
-BATCH=1
+BATCH=2
 LIMIT=48
 import datetime as dt,re,subprocess
 from import_results import Client,address,extract,profiles,clean
@@ -137,6 +137,11 @@ def run():
     summary=dict(batch=BATCH,added=added,changed=sorted(changed),errors=errors)
     summary['remaining']=sum('/'.join(map(str,k)) not in history for k in pending)
     print(summary,flush=True)
+    for ref,section in history.items():
+        if not section['added']:continue
+        i,season,division=map(int,ref.split('/'))
+        lg=rating['leagues'][i]
+        lg.setdefault('archive',[]).append([season,section['added'],address((i,season,division))])
     if added:
         club_records(data,rating,changed)
         save(OUT/'pairs.json',pairs(data))
