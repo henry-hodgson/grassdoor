@@ -84,7 +84,13 @@ function groupsFor(data,format,infer){
 if(typeof document==='undefined')module.exports=groupsFor;
 else {
   const el=id=>document.getElementById(id);
-  let groups,data;
+  let groups,data,cutoff;
+  const rosters=new Map();
+  function current(t){
+    if(['3792','4003','2000001'].includes(t.id)||/\(ended\)/i.test(t.league))return false;
+    if(rosters.has(t.id))return rosters.get(t.id).has(t.name);
+    return Date.parse(t.last)>=cutoff;
+  }
   function row(id,values,head=false){
     const tr=el(id).insertRow();
     values.forEach(v=>{
@@ -125,14 +131,33 @@ else {
     const q=el('find').value.trim().toLowerCase();
     el('teams').replaceChildren();
     row('teams',['Rank','Team','Power','Local strength','League','Games','Last played'],true);
-    groups[el('group').value].rows.forEach((t,i)=>{
+    const all=groups[el('group').value].rows;
+    const only=el('currentOnly').checked;
+    const pool=only?all.filter(current):all;
+    pool.forEach((t,i)=>{
       if(!t.names.some(n=>n.toLowerCase().includes(q)))return;
       row('teams',[i+1,link(t.id,t.names.join(' / '),t.name),Math.round(t.power),t.strength,t.league,t.games+(t.games<10?' · provisional':''),t.last]);
     });
-    el('empty').hidden=el('teams').rows.length>1;
+    const visible=el('teams').rows.length-1;
+    el('shown').textContent='Showing '+visible+' of '+pool.length+(only?' current teams.':' teams including former members.');
+    el('empty').hidden=visible>0;
+    el('empty').textContent=pool.length?'No teams match this search.':'No current teams in this group. Untick “Current teams only” to see historical teams.';
   }
-  Promise.all(providers.map(p=>fetch('data/'+p+'/comparison.json?v=unified1').then(r=>r.json()))).then(d=>{
-    data=d;rebuild();
+  async function roster(id,name){
+    try{
+      const res=await fetch('data/'+name+'-ratings.json?v=exclude8v1');
+      if(!res.ok)return;
+      const d=await res.json();
+      rosters.set(id,new Set(d.teams.filter(t=>t.active).map(t=>t.name)));
+    }catch{ /* Use the activity window if a local team list is unavailable. */ }
+  }
+  Promise.all([roster('3786','oval'),roster('4004','marlborough'),
+    Promise.all(providers.map(p=>fetch('data/'+p+'/comparison.json?v=unified1').then(r=>r.json()))) ]).then(([,,d])=>{
+    data=d;
+    const latest=Math.max(...d.map(p=>Date.parse(p.status.date)||0));
+    cutoff=latest-28*86400000;
+    rebuild();
+    el('currentOnly').onchange=filter;
     el('find').oninput=filter;el('group').onchange=show;
     el('format').onchange=el('mode').onchange=rebuild;
   }).catch(e=>{console.error(e);el('title').textContent='Could not load results. Please refresh.';});
