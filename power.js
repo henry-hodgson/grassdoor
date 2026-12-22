@@ -1,5 +1,5 @@
 'use strict';
-const providers=['playfootball','london5','vauxhall','powerleague'];
+const providers=['playfootball','london5','vauxhall','powerleague','london-extra'];
 const london=/^(Islington|Brixton|Mile End|Archbishops|Whitechapel|Gunnersbury|Old Street|Oval|Elephant & Castle|South Kensington|Bermondsey|Battersea|Kennington|London Bridge|Blackfriars|Euston|Shoreditch|Aldgate|Kentish Town|Waterloo|Marlborough)/;
 function groupsFor(data,format,infer){
   const L={},people=[],byKey=new Map(),edges=[];
@@ -153,8 +153,11 @@ else if(document.getElementById('currentOnly')){
     }catch{ /* Use the activity window if a local team list is unavailable. */ }
   }
   Promise.all([roster('3786','oval'),roster('4004','marlborough'),
-    Promise.all(providers.map(p=>fetch('data/'+p+'/comparison.json?v=vaux5').then(r=>r.json()))) ]).then(([,,d])=>{
+    Promise.all(providers.map(p=>fetch('data/'+p+'/comparison.json?v=city1').then(r=>r.json()))) ]).then(([,,d])=>{
     data=d;
+    const requested=new URLSearchParams(location.search).get('league');
+    const format=d.find(p=>p.leagues[requested])?.leagues[requested]?.format;
+    if([5,6,7,9,11].includes(format))el('format').value=String(format);
     const latest=Math.max(...d.map(p=>Date.parse(p.status.date)||0));
     cutoff=latest-28*86400000;
     rebuild();

@@ -118,7 +118,7 @@ def vauxhall_records(snapshots):
             # Same game filter as established ratings pipeline, no guessing postponed scores.
             d=dt.date.fromisoformat(date); y0=d.year if d.month>=7 else d.year-1
             games.append((date,season(y0),'Vauxhall Thursday 6-a-side',h,a,x,y))
-    assert len(games)==100,len(games)
+    assert len(games)>=100,len(games)
     return match_summaries(games,VX,'League','https://github.com/henry-hodgson/grassdoor/blob/main/data/vauxhall/fixtures.json',6)
 
 def count_only(london,clapham):

@@ -4,11 +4,11 @@
   const metrics=['elo','strength','power'];
   const key=(...parts)=>JSON.stringify(parts);
   const norm=s=>s.trim().normalize('NFKC').toLowerCase();
-  const providers=['PlayFootball','London 5-a-side','PlayFiveASide','Powerleague'];
+  const providers=['PlayFootball','London 5-a-side','PlayFiveASide','Powerleague','Leisure Leagues'];
   function attach(rows,feeds,cj,arthur,amateur,west,groupsFor){
     const idx=new Map(), offsets=new Map(), byGames=new Map();
     const leagues=feeds.map(d=>d||{leagues:{},teams:{}});
-    for(const f of [5,6,7]){
+    for(const f of [5,6,7,9,11]){
       for(const g of groupsFor(leagues,f,true))for(const l of g.levels)offsets.set(l.id,l.offset);
     }
     for(const [j,d] of leagues.entries()){
@@ -18,7 +18,7 @@
           const rating={...t,power:offsets.has(league)?t.strength+offsets.get(league):null,covered:0};
           if(j===2)idx.set(key(providers[j],norm(t.name)),rating);
           else for(const id of [...t.ids,t.ids.slice().sort((a,b)=>a-b).join(',')]){
-            const ref=key(providers[j],div,String(id));
+            const ref=key(d.leagues[league].provider||providers[j],div,String(id));
             idx.set(ref,rating);
             const exact=key(ref,t.games);
             if(!byGames.has(exact))byGames.set(exact,new Set());
@@ -39,7 +39,7 @@
     }
     for(const r of rows){
       let rating;
-      if(r.provider==='Arthurian League'&&r.kind==='League'||r.provider==='PlayFiveASide'){
+      if(r.provider==='Arthurian League'&&r.kind==='League'||r.provider==='PlayFiveASide'&&r.division==='Vauxhall Thursday 6-a-side'){
         rating=idx.get(key(r.provider,norm(r.team)));
       }else if(r.provider==='Football567'){
         rating=idx.get(key(r.provider,r.id));

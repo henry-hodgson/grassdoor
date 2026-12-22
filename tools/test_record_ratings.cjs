@@ -2,8 +2,8 @@ const assert=require('node:assert/strict');
 const {combine,sortRecords,decode}=require('../records.js');
 const ratings=require('../record-ratings.js');
 const groupsFor=require('../power.js');
-const feeds=['playfootball','london5','vauxhall','powerleague'].map(n=>require('../data/'+n+'/comparison.json'));
-const rows=[...decode(require('../data/club-records.json')),...feeds[3].records];
+const feeds=['playfootball','london5','vauxhall','powerleague','london-extra'].map(n=>require('../data/'+n+'/comparison.json'));
+const rows=[...decode(require('../data/club-records.json')),...feeds[3].records,...feeds[4].records];
 ratings.attach(rows,feeds,...['clapham-ratings','arthurian','amateur-ratings','west-jam'].map(n=>require('../data/'+n+'.json')),groupsFor);
 const jam=rows.filter(r=>r.provider==='PlayFootball'?r.clubId==='44810':r.id==='west jam'||r.provider==='Powerleague'&&r.id==='3102005');
 const [all]=combine(jam);
@@ -38,3 +38,27 @@ for(const t of combine(rows)){
   }
 }
 console.log('Club rating and format checks passed');
+const scores=require('../data/london-extra/fixtures.json');
+const city=feeds[4];
+let games=0;
+for(const [id,l] of Object.entries(city.leagues)){
+  const records=city.records.filter(r=>r.division===l.name&&r.provider===l.provider);
+  assert.equal(records.reduce((n,r)=>n+r.p,0),2*l.games);
+  assert.equal(records.reduce((n,r)=>n+r.gf-r.ga,0),0);
+  assert.equal(scores[id].matches.length,l.games);
+  for(const r of records){
+    assert.equal(r.p,r.w+r.d+r.l);
+    assert.equal(r.rating.games,r.p);
+    assert(Number.isFinite(r.rating.power));
+  }
+  games+=l.games;
+}
+assert.equal(games,city.status.rated);
+console.log('London results and ratings passed',games);
+const vx=feeds[2];
+assert.equal(vx.scheduled.length,4);
+assert(vx.scheduled.every(([date,h,a])=>[h,a].includes('West Jam')&&!vx.jam.some(g=>g[0]===date)));
+assert.equal(vx.jam.length,5);
+const vauxRows=rows.filter(r=>r.provider==='PlayFiveASide'&&r.division==='Vauxhall Thursday 6-a-side');
+assert.equal(vauxRows.reduce((n,r)=>n+r.p,0),vx.status.rated*2);
+for(const r of vauxRows)assert.equal(r.rating.covered,r.rating.games);

@@ -111,7 +111,7 @@
   async function loadHistory(){
     const note=$('jamNote');
     try{
-      historyData??=fetch('data/west-jam.json?v=vaux5').then(r=>r.json());
+      historyData??=fetch('data/west-jam.json?v=city1').then(r=>r.json());
       const {games,leagues,skipped}=await historyData;
       const body=$('jamGames');body.replaceChildren();
       note.textContent='Full club history across all filters · '+games.length+' verified results. Coverage starts in August 2019 and has gaps. Presumed 8–0 walkovers are excluded. Each format keeps its own ratings.';
@@ -171,16 +171,16 @@
     const url=URL.createObjectURL(new Blob([contents],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='grassfloor-club-records.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   for(const id of controls)$(id).disabled=true;
-  const sources=['club-records','playfootball/comparison','london5/comparison','vauxhall/comparison','powerleague/comparison','clapham-ratings','arthurian','amateur-ratings','west-jam'];
+  const sources=['club-records','playfootball/comparison','london5/comparison','vauxhall/comparison','powerleague/comparison','clapham-ratings','arthurian','amateur-ratings','west-jam','london-extra/comparison'];
   Promise.all(sources.map(async name=>{
     try{
-      const res=await fetch('data/'+name+'.json?v=vaux5');
+      const res=await fetch('data/'+name+'.json?v=city1');
       if(!res.ok)throw Error(name);
       return await res.json();
     }catch(e){if(name==='club-records')throw e;return null;}
-  })).then(([data,pf,l5,vx,power,cj,arthur,amateur,west])=>{
-    rows=[...decode(data),...(power?.records||[])];
-    const feeds=[pf,l5,vx,power];
+  })).then(([data,pf,l5,vx,power,cj,arthur,amateur,west,city])=>{
+    rows=[...decode(data),...(power?.records||[]),...(city?.records||[])];
+    const feeds=[pf,l5,vx,power,city];
     ratings.attach(rows,feeds,cj,arthur,amateur,west,groupsFor);
     if([...feeds,cj,arthur,amateur,west].some(d=>!d))$('ratingWarning').hidden=false;
     const providers=[...new Set(rows.map(r=>r.provider))].sort();

@@ -10,11 +10,16 @@ async function get(path){
   if(!d.teams?.[3786]?.length || !d.status?.rated || d.strengthVersion!==1)throw Error('Incomplete archive')
   return d
 }
-function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power){
+function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power,city){
+  if(city){Object.assign(L,city.leagues);Object.assign(T,city.teams)}
   if(power){Object.assign(L,power.leagues);Object.assign(T,power.teams)}
   if(vx){
     Object.assign(L,vx.leagues)
     Object.assign(T,vx.teams)
+    for(const [date,home,away] of vx.scheduled||[]){
+      const row=el('unscored').insertRow()
+      for(const value of [when(date),home,'Score unknown',away])row.insertCell().textContent=value
+    }
     for(const [date,home,x,y,away] of vx.jam){
       const row=el('jamRows').insertRow()
       for(const value of [when(date),home,x+'–'+y,away])row.insertCell().textContent=value
@@ -24,13 +29,16 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power){
     Object.assign(L,five.leagues)
     Object.assign(T,five.teams)
   }
-  const provider=i=>i==='clapham'?'Football567':Number(i)>=3000000?'Powerleague':Number(i)===2000001?'PlayFiveASide':Number(i)>=1000000?'5aside.org':'PlayFootball'
+  const provider=i=>L[i]?.provider||(i==='clapham'?'Football567':Number(i)>=3000000?'Powerleague':Number(i)===2000001?'PlayFiveASide':Number(i)>=1000000?'5aside.org':'PlayFootball')
   const one=el('one'),two=el('two'),query=el('query')
   const ids=Object.keys(L).sort((i,j)=>L[i].name.localeCompare(L[j].name))
   const label=i=>L[i].name+' · '+provider(i)+' · '+(Number(i)%1000000)
-  const total=s.rated+(vx?.status.rated||0)+(five?.status.rated||0)+(power?.status.rated||0)
-  write('coverage',(backup?'Saved copy · ':'')+when(s.date)+' · '+total.toLocaleString('en-GB')+' rated matches · '+ids.length+' leagues. Partial historical coverage.'+(five?' '+five.status.rated.toLocaleString('en-GB')+' matches from 5aside.org.':' 5aside.org data unavailable.'))
-  if(vx)el('coverage').textContent+=' '+vx.status.rated+' from PlayFiveASide.'
+  const total=s.rated+(city?.status.rated||0)+(vx?.status.rated||0)+(five?.status.rated||0)+(power?.status.rated||0)
+  write('coverage',(backup?'Saved copy · ':'')+when(s.date)+' · '+total.toLocaleString('en-GB')+' rated matches in the full comparison archive, including non-London venues · '+ids.length+' leagues. Partial historical coverage.'+(five?' '+five.status.rated.toLocaleString('en-GB')+' matches from 5aside.org.':' 5aside.org data unavailable.'))
+  for(const name of ['PlayFiveASide','Leisure Leagues']){
+    const count=ids.reduce((n,i)=>n+(provider(i)===name?L[i].games:0),0)
+    if(count)el('coverage').textContent+=' '+count+' from '+name+'.'
+  }
   if(power)el('coverage').textContent+=' '+power.status.rated+' rated Powerleague matches (partial historical archive).'
   const names=new Map(), moves=[],clubs=[]
   function add(i,team,format){
@@ -105,22 +113,69 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power){
   }
   for(const i of ids)one.add(new Option(label(i),i))
   const params=new URLSearchParams(location.search)
-  const expanded=ids.filter(i=>L[i].archive?.length)
-  const recovered=i=>L[i].archive.reduce((n,r)=>n+r[1],0)
-  if(expanded.length){
-    el('london').hidden=false
-    el('london').open=location.hash==='#london'
-    const n=expanded.reduce((sum,i)=>sum+recovered(i),0)
-    write('archiveSummary','London archive · '+n.toLocaleString('en-GB')+' matches added across '+expanded.length+' leagues')
-    for(const i of expanded.sort((a,b)=>recovered(b)-recovered(a))){
+  const london=/^(Islington|Brixton|Mile End|Archbishops|Whitechapel|Gunnersbury|Old Street|Oval|Elephant & Castle|South Kensington|Bermondsey|Battersea|Kennington|London Bridge|Blackfriars|Euston|Shoreditch|Aldgate|Kentish Town|Waterloo|Marlborough)/;
+  const cityIds=ids.filter(i=>provider(i)!=='PlayFootball'||london.test(L[i].name))
+  const directory=cityIds.map(i=>({...L[i],i,provider:provider(i),href:'compare.html?league='+i+'#title'}))
+  if(cj)directory.push({name:'Clapham Junction Tuesday',format:6,provider:'Football567',games:cj.ratedMatches,first:cj.from,last:cj.through,href:'rankings.html?league=clapham'})
+  directory.sort((a,b)=>a.name.localeCompare(b.name))
+  const summary=list=>list.reduce((sum,l)=>sum+l.games,0).toLocaleString('en-GB')+' rated games across '+list.length+' competitions'
+  el('london').hidden=false
+  el('london').open=location.hash==='#london'
+  write('archiveSummary','London directory · '+summary(directory))
+  el('citySearch').oninput=()=>{
+    const words=el('citySearch').value.trim().toLowerCase().split(/\s+/)
+    const list=directory.filter(l=>words.every(w=>(l.name+' '+l.provider+' '+(l.format?l.format+'-a-side':'')).toLowerCase().includes(w)))
+    el('archiveRows').replaceChildren()
+    write('cityCount',summary(list))
+    for(const l of list){
       const tr=el('archiveRows').insertRow(),link=document.createElement('a')
       link.className='text-link'
-      link.href='compare.html?league='+i+'#title'
-      link.textContent=L[i].name
+      link.href=l.href
+      link.textContent=l.name
       tr.insertCell().append(link)
-      for(const value of [recovered(i),L[i].games,when(L[i].first),when(L[i].last)])tr.insertCell().textContent=value
+      for(const value of [l.provider,l.format?l.format+'s':'Unknown',l.games,when(l.first),when(l.last)])tr.insertCell().textContent=value
     }
   }
+  el('citySearch').oninput()
+  const cache=new Map()
+  function canList(id){return city?.leagues[id]||power?.leagues[id]||id==='2000001'}
+  async function scoreData(id){
+    const file=id==='2000001'?'vauxhall/fixtures':city?.leagues[id]?'london-extra/fixtures':
+      id==='3000008'?'powerleague/vauxhall-wednesday-fixtures':id==='3000009'?'powerleague/vauxhall-thursday-fixtures':'powerleague/fixtures'
+    if(!cache.has(file))cache.set(file,optional('data/'+file+'.json?v=city1'))
+    const raw=await cache.get(file)
+    if(!raw){cache.delete(file);return}
+    if(city?.leagues[id])return raw[id]
+    if(id==='2000001')return {sources:raw.map(s=>s.source),matches:raw.flatMap((s,i)=>s.matches.map(m=>[...m,i]))}
+    const sources=L[id].sources
+    const matches=raw.fixtures?raw.fixtures.map(m=>[...m,0]):raw.matches.filter(m=>sources.includes(m.source))
+      .map(m=>[m.date,m.home,m.homeGoals,m.awayGoals,m.away,sources.indexOf(m.source)])
+    return {sources,matches:matches.filter(([,h,x,y,a])=>!/vacancy/i.test(h+a)&&
+      !(Math.min(x,y)===0&&[0,5,8,10].includes(Math.max(x,y))))}
+  }
+  let renderId=0
+  async function showScores(){
+    const id=one.value,version=++renderId
+    const body=el('cityGames')
+    body.replaceChildren()
+    if(!canList(id)||!el('cityScores').open)return
+    write('scoreCount','Loading results…')
+    const source=await scoreData(id)
+    if(version!==renderId)return
+    if(!source||source.matches.length!==L[id].games){write('scoreCount','Score list unavailable. Reopen to retry.');return}
+    const term=el('scoreSearch').value.toLowerCase().trim()
+    const matches=source.matches.filter(([day,h,x,y,a])=>(day+' '+h+' '+a).toLowerCase().includes(term)).sort((a,b)=>b[0].localeCompare(a[0]))
+    write('scoreCount',matches.length+' of '+source.matches.length+' rated results')
+    for(const [day,h,x,y,a,ref] of matches){
+      const tr=body.insertRow()
+      for(const value of [when(day),h,x+'–'+y,a])tr.insertCell().textContent=value
+      const link=document.createElement('a')
+      link.href=source.sources[ref];link.textContent='Results ↗';link.className='text-link'
+      tr.insertCell().append(link)
+    }
+  }
+  el('scoreSearch').oninput=showScores
+  el('cityScores').ontoggle=showScores
   one.value=ids.includes(params.get('league'))?params.get('league'):'3786'
   function aliases(t){
     if(t.club===3102005||t.club===44810||t.ids?.includes(2000014)&&t.name==='West Jam')
@@ -249,6 +304,9 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power){
       link.href=url;link.className='text-link';link.textContent='PlayFootball season ID '+season
       li.append(link,document.createTextNode(' · '+n+' added'));el('sourceList').append(li)
     }
+    el('cityScores').hidden=!canList(one.value)
+    el('scoreSearch').value=''
+    showScores()
     el('ovalMonday').hidden=one.value!=='3784'
     el('vauxhall').hidden=one.value!=='2000001'
     write('title',a.name+' · '+provider(one.value))
@@ -284,5 +342,5 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power){
 async function optional(url){
   try{const r=await fetch(url);if(r.ok)return await r.json()}catch{}
 }
-Promise.all([get('data/playfootball/comparison.json?v=london01').then(data=>[data,false]).catch(async()=>[await get(remote),true]),optional('data/london5/comparison.json?v=unified1'),optional('data/clapham-ratings.json'),optional('data/vauxhall/comparison.json?v=vx1'),optional('data/powerleague/comparison.json?v=vaux5')])
-  .then(([[data,backup],five,cj,vx,power])=>show(data,backup,five,cj,vx,power)).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))
+Promise.all([get('data/playfootball/comparison.json?v=london01').then(data=>[data,false]).catch(async()=>[await get(remote),true]),optional('data/london5/comparison.json?v=unified1'),optional('data/clapham-ratings.json'),optional('data/vauxhall/comparison.json?v=city1'),optional('data/powerleague/comparison.json?v=vaux5'),optional('data/london-extra/comparison.json?v=city1')])
+  .then(([[data,backup],five,cj,vx,power,city])=>show(data,backup,five,cj,vx,power,city)).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))
