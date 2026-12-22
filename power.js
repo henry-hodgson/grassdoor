@@ -82,7 +82,7 @@ function groupsFor(data,format,infer){
   return groups.sort((a,b)=>Number(b.ids.has('3786'))-Number(a.ids.has('3786'))||b.ids.size-a.ids.size||b.rows.length-a.rows.length);
 }
 if(typeof document==='undefined')module.exports=groupsFor;
-else {
+else if(document.getElementById('currentOnly')){
   const el=id=>document.getElementById(id);
   let groups,data,cutoff;
   const rosters=new Map();

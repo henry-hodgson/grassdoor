@@ -1,0 +1,33 @@
+const assert=require('node:assert/strict');
+const {combine,sortRecords,decode}=require('../records.js');
+const ratings=require('../record-ratings.js');
+const groupsFor=require('../power.js');
+const feeds=['playfootball','london5','vauxhall','powerleague'].map(n=>require('../data/'+n+'/comparison.json'));
+const rows=[...decode(require('../data/club-records.json')),...feeds[3].records];
+ratings.attach(rows,feeds,...['clapham-ratings','arthurian','amateur-ratings','west-jam'].map(n=>require('../data/'+n+'.json')),groupsFor);
+const jam=rows.filter(r=>r.provider==='PlayFootball'?r.clubId==='44810':r.id==='west jam');
+const [all]=combine(jam);
+const formats=[5,6,7].map(f=>combine(jam.filter(r=>r.format===f))[0]);
+assert.equal(all.p,formats.reduce((s,r)=>s+r.p,0));
+assert.equal(all.peak,Math.max(...formats.map(r=>r.peak)));
+assert.equal(combine(jam,'team').length,3);
+for(const metric of ['elo','strength','power']){
+  assert.equal(all[metric+'Games'],all.p);
+  const average=formats.reduce((sum,t)=>sum+t[metric]*t.p,0)/all.p;
+  assert(Math.abs(all[metric]-average)<=1);
+  assert.equal(sortRecords([{[metric]:null},all],metric,1)[0],all);
+}
+const [oval]=combine(jam.filter(r=>r.division==="Oval Wednesday 7's"));
+const team=feeds[0].teams[3786].find(t=>t.club===44810);
+assert.equal(oval.elo,team.elo);
+assert.equal(oval.strength,team.strength);
+assert.equal(oval.peakDate,team.date);
+const group=groupsFor(feeds,7,true).find(g=>g.ids.has('3786'));
+assert.equal(oval.power,Math.round(team.strength+group.levels.find(l=>l.id==='3786').offset));
+for(const t of combine(rows)){
+  for(const metric of ['elo','power','strength']){
+    assert(t[metric+'Games']<=t.p);
+    assert.equal(t[metric]===null,t[metric+'Games']===0);
+  }
+}
+console.log('Club rating and format checks passed');
