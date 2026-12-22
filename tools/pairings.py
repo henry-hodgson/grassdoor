@@ -31,7 +31,10 @@ if __name__=='__main__':
     old=json.loads((CACHE/'input.json').read_text())
     known={row[0] for row in old['games']}
     checks=[];matches={};new={}
-    for league,seasonids in [(3792,[164,166,167,169,170,171,172,174,175,176,177,180,181,182,183]),(3786,[180,181,182,183,185,186,187,190,191,192])]:
+    previous=json.loads(Path('data/playfootball/check.json').read_text())
+    matches={int(i):v for i,v in previous['matches'].items()}
+    checks=previous['checks']
+    for league,seasonids in [(3787,[171,170,174,175,176,169,164,166,167,172,177,180]),(3788,[170,175]),(3789,[170,175]),(3785,[170,171,174,175,176]),(3790,[170,171,174,175,176]),(3791,[170,171,174,175,176]),(3793,[170,171,174,175,176])]:
         for season in seasonids:
             k=(league,season,0)
             try:t=client.page(address(k))
@@ -40,16 +43,19 @@ if __name__=='__main__':
                 checks.append([k,str(ex)[:60]])
                 continue
             title=' '.join(t.title.split())
-            if ('elephant' if league==3792 else 'oval wednesday') not in title.lower():continue
+            if not re.search(r'oval|elephant',title,re.I):
+                checks.append([k,title[:90]])
+                break
             rows,skip=extract(t,k)
             rated={r[0]:r for r in rows}
             extra=[r for r in rows if r[0] not in known]
-            if extra and not (CACHE/'tables'/('-'.join(map(str,k))+'.json')).exists() and all(pk[1]==season for _,_,pk in profiles(t)):
+            relevant='oval thursday' in title.lower() or any(r[6] in (44810,46397) or r[8] in (44810,46397) or re.search(r'west\s*jam|jest\s*wam',r[7]+r[9],re.I) for r in rows)
+            if relevant and extra and not (CACHE/'tables'/('-'.join(map(str,k))+'.json')).exists() and all(pk[1]==season for _,_,pk in profiles(t)):
                 key='/'.join(map(str,k))
                 links[key]=address(k)
-                save(CACHE/'tables'/('-'.join(map(str,k))+'.json'),[title,extra,{},sorted(set(i for i,n,_ in profiles(t)))])
+                save(CACHE/'tables'/('-'.join(map(str,k))+'.json'),[title,extra,skip,sorted(set(i for i,n,_ in profiles(t)))])
                 new[key]=len(extra)
-            checks.append([k,title,len(rows),len(extra),skip])
+            checks.append([k,title,len(rows),len(extra),skip,sorted({r[i] for r in rows for i in (7,9)}) if relevant else []])
             for r in t.rows:
                 if len(r)!=5:continue
                 a,b=team(r[2]),team(r[4])
