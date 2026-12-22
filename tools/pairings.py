@@ -14,68 +14,136 @@ def pairs(data):
         row[1-result]+=1
         row[4]=day
     return [[*k,*r] for k,r in grouped.items()]
-if __name__=='__main__':
-    def export():
-        data=json.loads((CACHE/'input.json').read_text())
-        if data['status']['rated']<10539:raise ValueError('Incomplete cache')
-        save(Path('data/playfootball/pairs.json'),pairs(data))
-        save(Path('data/playfootball/audited.json'),calculate(data))
-    # Replaying an existing complete snapshot avoids refetching unaffected results.
-    if (CACHE/'input.json').is_file() and '--refresh' not in sys.argv:
-        snapshot=json.loads((CACHE/'input.json').read_text())
-        if snapshot['status']['rated']>=12202:
-            export()
-            sys.exit(0)
-    from import_results import Client,ROOT,standings,parse,address,extract,seeds,profiles
-    from bs4 import BeautifulSoup
-    from collections import deque
-    import re
-    path=Path('tools/playfootball/archive-links.json')
-    links=json.loads(path.read_text())
+
+# Increment this number to request the next bounded batch on the archive branch.
+BATCH=1
+LIMIT=48
+import datetime as dt,re,subprocess
+from import_results import Client,address,extract,profiles,clean
+from collections import defaultdict
+
+OUT=Path('data/playfootball')
+def read(p):return json.loads(Path(p).read_text())
+
+def club_records(data,rating,changed):
+    # Preserve other providers and the verified multi-season West Jam score records.
+    path=Path('data/club-records.json')
+    d=read(path)
+    dictionaries=d['dictionaries']
+    divisions={rating['leagues'][i]['name'] for i in changed}
+    stats=defaultdict(lambda:[0]*4)
+    names={}
+    for mid,day,tm,i,s,div,a,h,b,v,result in sorted(data['games'],key=lambda g:g[1]):
+        if i not in changed:continue
+        for tid,name,z in [(a,h,result),(b,v,-result)]:
+            if tid in (42688,44810,46397):raise ValueError('Review new West Jam appearances before merging')
+            key=i,tid
+            stats[key][0]+=1
+            stats[key][2-z]+=1
+            names[key]=name
+    fields=d['fields']
+    assert fields[:3]==['provider','division','season']
+    d['rows']=[r for r in d['rows'] if dictionaries['provider'][r[0]]!='PlayFootball' or dictionaries['division'][r[1]] not in divisions]
+    src='https://github.com/henry-hodgson/grassdoor/blob/grassfloor/playfootball-archive/data/playfootball/pairs.json'
+    if src not in d['sources']:d['sources'].append(src)
+    for (i,tid),(p,w,draw,l) in sorted(stats.items()):
+        name=names[i,tid]
+        lg=rating['leagues'][i]
+        record=dict(provider='PlayFootball',division=lg['name'],season=None,team=name,club=name,id=str(tid),clubId=str(tid),format=lg['format'],kind='League',p=p,w=w,d=draw,l=l,gf=None,ga=None,source=d['sources'].index(src))
+        row=[]
+        for field in fields:
+            v=record[field]
+            if field in dictionaries:
+                choices=dictionaries[field]
+                if v not in choices:choices.append(v)
+                v=choices.index(v)
+            row.append(v)
+        d['rows'].append(row)
+    assert sum(r[fields.index('p')] for r in d['rows'] if dictionaries['provider'][r[0]]=='PlayFootball')==2*len(data['games'])
+    d['updated']=dt.date.today().isoformat()
+    save(path,d)
+    subprocess.run(['git','add',str(path)],check=True)
+
+def run():
+    base=read(OUT/'audited.json')
+    if not (CACHE/'input.json').exists():collect(30,0)
+    data=read(CACHE/'input.json')
+    if len(data['games'])!=base['status']['rated']:
+        collect(30,0)
+        data=read(CACHE/'input.json')
+    games={g[0]:g for g in data['games']}
+    assert len(games)==base['status']['rated']
+    linksfile=Path('tools/playfootball/archive-links.json')
+    links=read(linksfile)
+    report=read(OUT/'check.json')
+    history=report.get('london',{})
+    priority=[3785,3791,3790,3793,3907,3924,3925,3926,3142,3143,3147,3958,3903,3904,3905,3882,3883,3134,3148]
+    london=re.compile(r'^(Islington|Brixton|Mile End|Archbishops|Whitechapel|Gunnersbury|Old Street|Oval|Elephant & Castle|South Kensington|Bermondsey|Battersea|Kennington|London Bridge|Blackfriars|Euston|Shoreditch|Aldgate|Kentish Town|Waterloo|Marlborough)')
+    ids=[int(i) for i,v in base['leagues'].items() if v['format'] in (5,6,7) and london.match(v['name']) and int(i) not in (3784,3786,3787,3792,4003,4004)]
+    ids.sort(key=lambda i:priority.index(i) if i in priority else len(priority)+base['leagues'][str(i)]['games'])
+    seasons=[191,190,187,186,185,183,182,181,180,177,176,175,174,172,171,170,169,167,166,164,158]
+    pending=[]
+    for block in (seasons[:12],seasons[12:]):
+        for i in ids:
+            for s in block:
+                key=f'{i}/{s}/0'
+                if key not in history and key not in links:pending.append((i,s,0))
     client=Client()
-    from import_results import UA,team,EMPTY
-    old=json.loads((CACHE/'input.json').read_text())
-    known={row[0] for row in old['games']}
-    checks=[];matches={};new={}
-    previous=json.loads(Path('data/playfootball/check.json').read_text())
-    matches={int(i):v for i,v in previous['matches'].items()}
-    checks=previous['checks']
-    for league,seasonids in [(3787,[171,170,174,175,176,169,164,166,167,172,177,180]),(3788,[170,175]),(3789,[170,175]),(3785,[170,171,174,175,176]),(3790,[170,171,174,175,176]),(3791,[170,171,174,175,176]),(3793,[170,171,174,175,176])]:
-        for season in seasonids:
-            k=(league,season,0)
-            try:t=client.page(address(k))
-            except OSError as ex:
-                if getattr(ex,'code',0) in (403,429) or isinstance(ex,PermissionError):raise
-                checks.append([k,str(ex)[:60]])
+    changed=set();errors=[];added=0
+    for k in pending[:LIMIT]:
+        i,s,_=k
+        url=address(k)
+        key='/'.join(map(str,k))
+        try:t=client.page(url)
+        except OSError as e:
+            if isinstance(e,PermissionError) or getattr(e,'code',None) in (403,429):raise
+            errors.append([key,str(e)[:80]])
+            if len(errors)>=4:break
+            continue
+        title=clean(t.title)
+        name=base['leagues'][str(i)]['name']
+        norm=lambda v:re.sub('[^a-z0-9]','',v.lower())
+        if not norm(title).startswith(norm(name)) or 'standing' not in title.lower() or 'holding' in title.lower():
+            errors.append([key,title[:90]])
+            continue
+        rows,skip=extract(t,k)
+        if any(pk[:2]!=(i,s) for _,_,pk in profiles(t)):
+            errors.append([key,'season mismatch']);continue
+        extra=[]
+        for r in rows:
+            if r[0] in games:
+                old=games[r[0]]
+                if old[1]!=r[1] or old[3]!=i or old[6::2]!=r[6::2]:raise ValueError(('conflict',r[0]))
                 continue
-            title=' '.join(t.title.split())
-            if not re.search(r'oval|elephant',title,re.I):
-                checks.append([k,title[:90]])
-                break
-            rows,skip=extract(t,k)
-            rated={r[0]:r for r in rows}
-            extra=[r for r in rows if r[0] not in known]
-            relevant='oval thursday' in title.lower() or any(r[6] in (44810,46397) or r[8] in (44810,46397) or re.search(r'west\s*jam|jest\s*wam',r[7]+r[9],re.I) for r in rows)
-            if relevant and extra and not (CACHE/'tables'/('-'.join(map(str,k))+'.json')).exists() and all(pk[1]==season for _,_,pk in profiles(t)):
-                key='/'.join(map(str,k))
-                links[key]=address(k)
-                save(CACHE/'tables'/('-'.join(map(str,k))+'.json'),[title,extra,skip,sorted(set(i for i,n,_ in profiles(t)))])
-                new[key]=len(extra)
-            checks.append([k,title,len(rows),len(extra),skip,sorted({r[i] for r in rows for i in (7,9)}) if relevant else []])
-            for r in t.rows:
-                if len(r)!=5:continue
-                a,b=team(r[2]),team(r[4])
-                if not a or not b:continue
-                if not any(i in (44810,46397) or re.search(r'west\s*jam|jest\s*wam',n,re.I) for i,n in [a,b]):continue
-                score=re.fullmatch(r'(\d+)\s*[-–]\s*(\d+)\s*(?:LIVE)?',r[3][0])
-                mid=next((int(m[1]) for u,_ in r[3][1] if (m:=re.search(r'/football/(\d+)',u))),None)
-                if not score or not mid:continue
-                x,y=map(int,score.groups())
-                if mid in rated:matches[mid]=[rated[mid][1],league,season,*a,x,y,*b,mid in known]
-                elif sorted((x,y))==[0,8]:matches[mid]=['excluded',league,season]
-                else:matches[mid]=['other',league,season]
-    save(Path('data/playfootball/check.json'),dict(checks=checks,matches=matches,extra=new))
-    save(path,links)
-    if new:
-        collect(15,0)
-        export()
+            if r[6]==r[8]:raise ValueError('same team')
+            games[r[0]]=r;extra.append(r)
+        history[key]=dict(title=title,games=len(rows),added=len(extra),excluded=dict(skip))
+        print(key,title,len(rows),len(extra),flush=True)
+        if not extra:continue
+        changed.add(i);added+=len(extra)
+        data['titles'][key]=title
+        links[key]=url
+        save(CACHE/'tables'/f'{i}-{s}-0.json',[title,extra,skip,sorted(set(a for a,n,k2 in profiles(t)))])
+        for label,n in skip.items():data['status'][label]=data['status'].get(label,0)+n
+        for label in ('tables','discovered'):data['status'][label]+=1
+    data['games']=list(games.values())
+    data['status'].update(rated=len(games),date=dt.date.today().isoformat())
+    rating=calculate(data)
+    for i,lg in rating['leagues'].items():
+        assert lg['games']>=base['leagues'][str(i)]['games']
+        assert 2*lg['games']==sum(t['games'] for t in rating['teams'][i])
+        if i not in changed:assert lg['games']==base['leagues'][str(i)]['games']
+    assert sum(lg['games'] for lg in rating['leagues'].values())==len(games)
+    summary=dict(batch=BATCH,added=added,changed=sorted(changed),errors=errors)
+    summary['remaining']=sum('/'.join(map(str,k)) not in history for k in pending)
+    print(summary,flush=True)
+    if added:
+        club_records(data,rating,changed)
+        save(OUT/'pairs.json',pairs(data))
+        save(OUT/'audited.json',rating)
+        save(CACHE/'input.json',data)
+    report.update(london=history,lastBatch=summary)
+    save(OUT/'check.json',report)
+    save(linksfile,links)
+
+if __name__=='__main__':run()
