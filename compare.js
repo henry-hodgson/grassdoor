@@ -2,7 +2,7 @@
 const el=id=>document.getElementById(id)
 const write=(id,value)=>{el(id).textContent=value}
 const when=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
-const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/audited.json?v=ovalmon1'
+const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/audited.json?v=jam1'
 async function get(path){
   const response=await fetch(path,{signal:AbortSignal.timeout(12000)})
   if(!response.ok)throw Error('Archive unavailable')
@@ -60,6 +60,13 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power){
     const total=document.createElement('p')
     total.textContent=found.length+' matching records'+(found.length>40?' · Showing the earliest 40':'')
     box.append(total)
+    if(found.some(({i,team})=>provider(i)==='PlayFootball'&&team.club===44810)){
+      const link=document.createElement('a')
+      link.className='text-link'
+      link.href='records.html?club=West%20Jam'
+      link.textContent='West Jam / AFC Jest Wam · combined record and match scores →'
+      box.append(link)
+    }
     for(const {i,team} of found.slice(0,40)){
       const p=document.createElement('p'),a=document.createElement('a'),sub=document.createElement('small')
       a.textContent=team.name+' · '+clubName(i)
@@ -100,6 +107,8 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power){
   const params=new URLSearchParams(location.search)
   one.value=ids.includes(params.get('league'))?params.get('league'):'3786'
   function aliases(t){
+    if(t.club===44810||t.ids?.includes(2000014)&&t.name==='West Jam')
+      return ['West Jam','West Jam FC','AFC Jest Wam'].filter(n=>n!==t.name)
     return t.other.map(i=>T[i].find(r=>r.club===t.club)?.name).filter(n=>n&&n!==t.name)
   }
   function render(){
@@ -251,5 +260,5 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power){
 async function optional(url){
   try{const r=await fetch(url);if(r.ok)return await r.json()}catch{}
 }
-Promise.all([get('data/playfootball/comparison.json?v=ovalmon1').then(data=>[data,false]).catch(async()=>[await get(remote),true]),optional('data/london5/comparison.json?v=unified1'),optional('data/clapham-ratings.json'),optional('data/vauxhall/comparison.json?v=vx1'),optional('data/powerleague/comparison.json?v=power2')])
+Promise.all([get('data/playfootball/comparison.json?v=jam1').then(data=>[data,false]).catch(async()=>[await get(remote),true]),optional('data/london5/comparison.json?v=unified1'),optional('data/clapham-ratings.json'),optional('data/vauxhall/comparison.json?v=vx1'),optional('data/powerleague/comparison.json?v=power2')])
   .then(([[data,backup],five,cj,vx,power])=>show(data,backup,five,cj,vx,power)).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))

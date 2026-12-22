@@ -17,7 +17,7 @@ function groupsFor(data,format,infer){
         if(t.games<5)continue;
         index('name'+t.name.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' '),p);
         for(const k of t.ids)index(source+'-'+k,p);
-        if(source===0&&t.ids.some(k=>[44810,46397].includes(k)))index('jam',p);
+        if(source===0&&t.ids.some(k=>[42688,44810,46397].includes(k)))index('jam',p);
       }
     }
   });
@@ -73,7 +73,7 @@ function groupsFor(data,format,infer){
     }
     const rows=[...clubs.values()].map(list=>{
       const t=list.sort((a,b)=>b.last.localeCompare(a.last))[0];
-      return {...t,names:[...new Set(list.map(p=>p.name))],power:t.strength+L[t.id].offset,league:L[t.id].name};
+      return {...t,linkedGames:list.reduce((sum,p)=>sum+p.games,0),names:[...new Set(list.map(p=>p.name))],power:t.strength+L[t.id].offset,league:L[t.id].name};
     }).sort((a,b)=>b.power-a.power||a.name.localeCompare(b.name));
     const levels=[...ids].map(id=>L[id]).sort((a,b)=>b.offset-a.offset);
     levels.forEach(v=>v.grouped=true);
@@ -87,7 +87,7 @@ else {
   let groups,data,cutoff;
   const rosters=new Map();
   function current(t){
-    if(['3792','4003','2000001'].includes(t.id)||/\(ended\)/i.test(t.league))return false;
+    if(['3787','3792','4003','2000001'].includes(t.id)||/\(ended\)/i.test(t.league))return false;
     if(rosters.has(t.id))return rosters.get(t.id).has(t.name);
     return Date.parse(t.last)>=cutoff;
   }
@@ -131,13 +131,13 @@ else {
   function filter(){
     const q=el('find').value.trim().toLowerCase();
     el('teams').replaceChildren();
-    row('teams',['Rank','Team','Power','Local strength','League','Games','Last played'],true);
+    row('teams',['Rank','Team','Power','Local strength','League','League games','All linked games','Last played'],true);
     const all=groups[el('group').value].rows;
     const only=el('currentOnly').checked;
     const pool=only?all.filter(current):all;
     pool.forEach((t,i)=>{
       if(!t.names.some(n=>n.toLowerCase().includes(q)))return;
-      row('teams',[i+1,link(t.id,t.names.join(' / '),t.name),Math.round(t.power),t.strength,t.league,t.games+(t.games<10?' · provisional':''),t.last]);
+      row('teams',[i+1,link(t.id,t.names.join(' / '),t.name),Math.round(t.power),t.strength,t.league,t.games+(t.games<10?' · provisional':''),t.linkedGames,t.last]);
     });
     const visible=el('teams').rows.length-1;
     el('shown').textContent='Showing '+visible+' of '+pool.length+(only?' current teams.':' teams including former members.');
@@ -153,7 +153,7 @@ else {
     }catch{ /* Use the activity window if a local team list is unavailable. */ }
   }
   Promise.all([roster('3786','oval'),roster('4004','marlborough'),
-    Promise.all(providers.map(p=>fetch('data/'+p+'/comparison.json?v=ovalmon1').then(r=>r.json()))) ]).then(([,,d])=>{
+    Promise.all(providers.map(p=>fetch('data/'+p+'/comparison.json?v=jam1').then(r=>r.json()))) ]).then(([,,d])=>{
     data=d;
     const latest=Math.max(...d.map(p=>Date.parse(p.status.date)||0));
     cutoff=latest-28*86400000;

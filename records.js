@@ -8,17 +8,26 @@
       field, field==='source'?data.sources[values[i]]:data.dictionaries[field]?data.dictionaries[field][values[i]]:values[i]
     ])));
   }
+  const isJam=r=>(r.provider==='Rocks Lane'&&r.clubId==='west jam')||(r.provider==='PlayFootball'&&r.clubId==='44810')||
+    (r.provider==='PlayFiveASide'&&r.clubId==='west jam'&&r.division==='Vauxhall Thursday 6-a-side');
   function combine(rows, view='club') {
     const map=new Map();
     for(const r of rows) {
       const id=view==='team'?r.id:r.clubId;
-      const key=JSON.stringify([r.provider,r.format,id]);
+      const linked=view==='club'&&isJam(r);
+      const key=linked?'west-jam':JSON.stringify([r.provider,r.format,id]);
       let t=map.get(key);
       if(!t) {
-        const name=view==='team'?r.team:r.club;
+        const name=linked?'AFC Jest Wam / West Jam':view==='team'?r.team:r.club;
         t={name,provider:r.provider,format:r.format, p:0,w:0,d:0,l:0,gf:0,ga:0, outcomeP:0,goalP:0,names:new Set(),sources:new Set()};
         map.set(key,t);
       }
+      if(linked){
+        t.provider=[...new Set([...t.provider.split(' + '),r.provider])].join(' + ');
+        const formats=[...new Set([...String(t.format).split(' / '),String(r.format)])].sort();
+        if(formats.length>1)t.format=formats.join(' / ');
+      }
+      if(isJam(r))['West Jam FC','West Jam','AFC Jest Wam'].forEach(n=>t.names.add(n));
       t.names.add(r.team);t.names.add(r.club);t.sources.add(r.source);
       for(const field of numeric) {
         if(r[field]==null)t[field]=null;
@@ -71,10 +80,35 @@
     const scope=rows.filter(r=>(!provider||r.provider===provider)&&(!format||String(r.format)===format)&&(!division||divisionKey(r)===division)&&(!season||String(r.season)===season)&&(!kind||r.kind===kind));
     selected=sortRecords(combine(scope,$('view').value).filter(t=>t.p>=min&&(!term||[...t.names,t.name].some(n=>n.toLocaleLowerCase().includes(term)))&&(!coverage||(coverage==='wdl'?t.w!=null:t.gf!=null))),field,direction);
     page=0;render();
+    const history=$('jamHistory');
+    history.hidden=!term||!selected.some(t=>t.names.has('AFC Jest Wam'));
+    if(!history.hidden&&history.open)loadHistory();
+
   }
   function td(tr,value,cls) {
     const cell=tr.insertCell();cell.textContent=value;if(cls)cell.className=cls;return cell;
   }
+  let historyData;
+  async function loadHistory(){
+    const note=$('jamNote');
+    try{
+      historyData??=fetch('data/west-jam.json?v=jam1').then(r=>r.json());
+      const {games,leagues,skipped}=await historyData;
+      const body=$('jamGames');body.replaceChildren();
+      note.textContent='Full club history across all filters · '+games.length+' verified results. Coverage starts in August 2019 and has gaps. Presumed 8–0 walkovers are excluded. Each format keeps its own ratings.';
+      const exclusions=$('jamSkipped');exclusions.replaceChildren();
+      for(const [day,h,x,y,a,why] of skipped){
+        const li=document.createElement('li');li.textContent=day+' · '+h+' '+x+'–'+y+' '+a+' · '+why;exclusions.append(li);
+      }
+      for(const [date,key,home,x,y,away,url] of games.slice().reverse()){
+        const tr=body.insertRow();
+        for(const value of [date,leagues[key],home,x+'–'+y,away])td(tr,value);
+        const a=document.createElement('a');a.href=url;a.className='text-link';a.textContent='Archive ↗';
+        tr.insertCell().append(a);
+      }
+    }catch{historyData=null;note.textContent='Unable to load results. Close and reopen to retry.';}
+  }
+  $('jamHistory').ontoggle=()=>{if($('jamHistory').open)loadHistory();};
   function render() {
     const from=page*limit, to=Math.min(from+limit,selected.length);
     const totals=selected.reduce((a,t)=>[a[0]+t.p,a[1]+t.outcomeP,a[2]+t.goalP],[0,0,0]);
@@ -108,7 +142,7 @@
     const url=URL.createObjectURL(new Blob([contents],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='grassfloor-club-records.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   for(const id of controls)$(id).disabled=true;
-  Promise.all([fetch('data/club-records.json?v=ovalmon1').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}),fetch('data/powerleague/comparison.json?v=power2').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([data,power])=>{
+  Promise.all([fetch('data/club-records.json?v=jam1').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}),fetch('data/powerleague/comparison.json?v=power2').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([data,power])=>{
     rows=[...decode(data),...(power?.records||[])];
     const providers=[...new Set(rows.map(r=>r.provider))].sort();
     options('provider',providers.map(p=>[p,p]),'All providers');available();
@@ -118,7 +152,10 @@
     $('prev').addEventListener('click',()=>{if(page){page--;render();}});
     $('next').addEventListener('click',()=>{if((page+1)*limit<selected.length){page++;render();}});
     $('download').addEventListener('click',csv);
+    const query=new URLSearchParams(location.search).get('club');
+    if(query)$('search').value=query;
     filter();
+    if(query&&!$('jamHistory').hidden)$('jamHistory').open=true;
   }).catch(e=>{$('status').textContent='Club records could not be loaded. Please refresh or try again later.';console.error(e);});
 })();
 

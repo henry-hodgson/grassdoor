@@ -98,7 +98,7 @@ def pf_records(pairs,audit):
     for (l,i),nums in sorted(games.items()):
         info=audit['leagues'][l]
         # Known rename confirmed by the user. Their two league spells stay individually filterable.
-        cid=44810 if i in (44810,46397) else i
+        cid=44810 if i in (42688,44810,46397) else i
         name=lookup[l,i]
         if cid==44810:name='AFC Jest Wam / West Jam'
         out.append(row(PF,info['name'],None,name,(*nums,None,None),
