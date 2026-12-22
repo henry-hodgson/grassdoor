@@ -127,7 +127,7 @@ else {
     row('teams',['Rank','Team','Power','Local strength','League','Games','Last played'],true);
     groups[el('group').value].rows.forEach((t,i)=>{
       if(!t.names.some(n=>n.toLowerCase().includes(q)))return;
-      row('teams',[i+1,link(t.id,t.names.slice(0,2).join(' / ')+(names.length>2?' and '+(names.length-2)+' more':''),t.name),Math.round(t.power),t.strength,t.league,t.games+(t.games<10?' · provisional':''),t.last]);
+      row('teams',[i+1,link(t.id,t.names.join(' / '),t.name),Math.round(t.power),t.strength,t.league,t.games+(t.games<10?' · provisional':''),t.last]);
     });
     el('empty').hidden=el('teams').rows.length>1;
   }
