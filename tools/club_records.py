@@ -62,7 +62,7 @@ def arthur_standings(path,y):
         if line.strip()=='D5 Play-offs':break
         if re.fullmatch(r'(?:Premier Division|Division (?:One|Two|Three|Four|Five)(?: North| South)?)',line.strip()):
             division=line.strip();continue
-        m=re.fullmatch(r'\s*(?:\d+\s+)?(.+?)\s{2,}(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+-?\d+(?:\s+.*)?',line)
+        m=re.fullmatch(r'\s*(?:\d+\s+)?(.+?)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+-?\d+(?:\s+.*)?',line)
         if not m:continue
         if not division:raise ValueError('No division')
         name=m[1].strip()

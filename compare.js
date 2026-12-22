@@ -2,7 +2,7 @@
 const el=id=>document.getElementById(id)
 const write=(id,value)=>{el(id).textContent=value}
 const when=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
-const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/comparison.json?v=strength1'
+const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/audited.json?v=unified1'
 async function get(path){
   const response=await fetch(path,{signal:AbortSignal.timeout(12000)})
   if(!response.ok)throw Error('Archive unavailable')
@@ -250,5 +250,5 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power){
 async function optional(url){
   try{const r=await fetch(url);if(r.ok)return await r.json()}catch{}
 }
-Promise.all([get(remote).then(data=>[data,false]).catch(async()=>[await get('data/playfootball/comparison.json?v=strength1'),true]),optional('data/london5/comparison.json?v=l5a'),optional('data/clapham-ratings.json'),optional('data/vauxhall/comparison.json?v=vx1'),optional('data/powerleague/comparison.json?v=power2')])
+Promise.all([get('data/playfootball/comparison.json?v=unified1').then(data=>[data,false]).catch(async()=>[await get(remote),true]),optional('data/london5/comparison.json?v=unified1'),optional('data/clapham-ratings.json'),optional('data/vauxhall/comparison.json?v=vx1'),optional('data/powerleague/comparison.json?v=power2')])
   .then(([[data,backup],five,cj,vx,power])=>show(data,backup,five,cj,vx,power)).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))
