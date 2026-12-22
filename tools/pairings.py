@@ -20,47 +20,50 @@ if __name__=='__main__':
         if data['status']['rated']<10539:raise ValueError('Incomplete cache')
         save(Path('data/playfootball/pairs.json'),pairs(data))
         save(Path('data/playfootball/audited.json'),calculate(data))
-    from import_results import Client,ROOT,standings,parse
-    import time
-    from urllib.request import Request,urlopen
-    from urllib.robotparser import RobotFileParser
-    from import_results import UA
-    from urllib.parse import urlencode
+    from import_results import Client,ROOT,standings,parse,address,extract,seeds,profiles
+    from bs4 import BeautifulSoup
+    from collections import deque
+    import re
     path=Path('tools/playfootball/archive-links.json')
     links=json.loads(path.read_text())
-    links.update({"3309/186/14883":"https://portal.playfootball.net/Leagues/Statistics?DivisionId=14883&LeagueId=3309&Level=Division&SeasonId=186&VenueId=0","3884/165/0":"https://portal.playfootball.net/Leagues/Fixtures?DivisionId=0&LeagueId=3884&SeasonId=165&SportId=0&VenueId=0"})
+    client=Client()
+    current=dict(standings(client.page(ROOT)))
+    queue=deque(k for k in current if k[0]==3784)
+    for div in (15396,15397):
+        links[f'3784/190/{div}']=f'https://www.playfootball.net/venues/oval/players-lounge/3784/{div}/190'
+    queue.extend(tuple(map(int,k.split('/'))) for k in links if k.startswith('3784/'))
+    # League-wide standings for historical season identifiers used at Oval.
+    queue.extend((3784,s,0) for s in sorted({s for l,s,d in seeds() if l==3786 and s<192},reverse=True))
+    seen=set()
     log=[]
-    root='https://web.archive.org'
-    robots=RobotFileParser()
-    def page(path):
-        url=root+path
-        if path!='/robots.txt' and not robots.can_fetch(UA,url):raise PermissionError(path)
-        time.sleep(max(1.5,robots.crawl_delay(UA) or 0))
-        with urlopen(Request(url,headers={'User-Agent':UA}),timeout=18) as r:
-            if not r.url.startswith(root+'/'):raise ValueError("Unexpected domain")
-            return r.read(6000000).decode('utf8','replace')
-    try:
-        from urllib.error import HTTPError
-        try:robots.parse(page('/robots.txt').splitlines())
-        except HTTPError as e:
-            if e.code!=404:raise
-            robots.parse([])
-        params=urlencode(dict(url=ROOT,output='json',fl='timestamp,original',filter='statuscode:200',collapse='timestamp:6'))
-        archived=json.loads(page('/cdx/search/cdx?'+params))[1:]
-        log.append(len(archived))
-        for stamp,url in archived[-55:]:
-            if url.split('://')[-1]!=ROOT.split('://')[-1]:continue
-            source='/web/'+stamp+'id_/'+url
-            try:
-                t=parse(page(source))
-                before=len(links)
-                for k,label in standings(t):links.setdefault('/'.join(map(str,k)),root+source)
-                log.append([stamp,len(links)-before])
-            except (OSError,ValueError) as e:
-                log.append(str(e)[:80])
-                if getattr(e,'code',None) in (403,429) or isinstance(e,PermissionError):break
-    except Exception as e:log.append(str(e)[:100])
+    while queue and len(seen)<85:
+        k=queue.popleft()
+        if k in seen:continue
+        seen.add(k)
+        url=address(k)
+        if not client.rules.can_fetch('GrassfloorResults/1.0',url):break
+        try:
+            body=client.download(url)
+        except OSError as ex:
+            log.append([k,str(ex)[:60]])
+            if getattr(ex,'code',None) in (403,429):raise
+            continue
+        t=parse(body)
+        title=' '.join(t.title.split())
+        rows,skips=extract(t,k)
+        dates=sorted(r[1] for r in rows)
+        found=[key for key,label in standings(t) if key[0]==3784]
+        options=[(o.get('value','')[:30],o.get_text(strip=True)[:40]) for o in BeautifulSoup(body,'html.parser').select("select option") if re.search('Season|Premier|Championship',o.get_text())]
+        log.append([k,title,len(rows),skips,dates[:1],dates[-1:],found[:8],options[:30] if len(log)<6 else []])
+        for f in found:
+            links.setdefault('/'.join(map(str,f)),url)
+            queue.append(f)
+        if 'oval monday' not in title.lower() or 'standing' not in title.lower() or not rows:continue
+        if not k[2] and (any(f[1]!=k[1] for f in found) or not all(k[1]==pk[1] for _,_,pk in profiles(t))):continue
+        links.setdefault('/'.join(map(str,k)),url)
+        save(CACHE/'tables'/('-'.join(map(str,k))+'.json'),[title,rows,skips,sorted(set(i for i,n,_ in profiles(t)))])
+    print(log,flush=True)
     save(path,links)
     save(Path('data/playfootball/check.json'),log)
-    collect(65,0)
+    collect(15,0)
     export()
