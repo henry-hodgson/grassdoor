@@ -104,7 +104,8 @@ else {
   const signed=x=>(Math.round(x)>0?'+':'')+Math.round(x);
   function rebuild(){
     const prev=groups?.[el('group').value];
-    const old=prev?.ids.has('3786')?'3786':prev?.levels[0]?.id;
+    const requested=new URLSearchParams(location.search).get('league');
+    const old=(!prev||prev.ids.has(requested))?requested:prev.ids.has('3786')?'3786':prev.levels[0]?.id;
     groups=groupsFor(data,+el('format').value,el('mode').value==='all');
     el('group').replaceChildren();
     groups.forEach((g,i)=>{
@@ -152,7 +153,7 @@ else {
     }catch{ /* Use the activity window if a local team list is unavailable. */ }
   }
   Promise.all([roster('3786','oval'),roster('4004','marlborough'),
-    Promise.all(providers.map(p=>fetch('data/'+p+'/comparison.json?v=unified1').then(r=>r.json()))) ]).then(([,,d])=>{
+    Promise.all(providers.map(p=>fetch('data/'+p+'/comparison.json?v=ovalmon1').then(r=>r.json()))) ]).then(([,,d])=>{
     data=d;
     const latest=Math.max(...d.map(p=>Date.parse(p.status.date)||0));
     cutoff=latest-28*86400000;

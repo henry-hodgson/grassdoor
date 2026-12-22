@@ -2,7 +2,7 @@
 const el=id=>document.getElementById(id)
 const write=(id,value)=>{el(id).textContent=value}
 const when=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
-const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/audited.json?v=unified1'
+const remote='https://raw.githubusercontent.com/henry-hodgson/grassdoor/grassfloor/playfootball-archive/data/playfootball/audited.json?v=ovalmon1'
 async function get(path){
   const response=await fetch(path,{signal:AbortSignal.timeout(12000)})
   if(!response.ok)throw Error('Archive unavailable')
@@ -217,6 +217,7 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power){
     if(options.includes(String(preferred)))two.value=preferred
     else if(!counts.get(options[0])&&a.direct.length)two.value=a.direct[0]
     two.disabled=!options.length
+    el('ovalMonday').hidden=one.value!=='3784'
     el('vauxhall').hidden=one.value!=='2000001'
     write('title',a.name+' · '+provider(one.value))
     write('dates',when(a.first)+' – '+when(a.last)+' · '+a.games+' rated matches · '+T[one.value].length+' teams including former members');
@@ -250,5 +251,5 @@ function show({leagues:L,teams:T,status:s},backup,five,cj,vx,power){
 async function optional(url){
   try{const r=await fetch(url);if(r.ok)return await r.json()}catch{}
 }
-Promise.all([get('data/playfootball/comparison.json?v=unified1').then(data=>[data,false]).catch(async()=>[await get(remote),true]),optional('data/london5/comparison.json?v=unified1'),optional('data/clapham-ratings.json'),optional('data/vauxhall/comparison.json?v=vx1'),optional('data/powerleague/comparison.json?v=power2')])
+Promise.all([get('data/playfootball/comparison.json?v=ovalmon1').then(data=>[data,false]).catch(async()=>[await get(remote),true]),optional('data/london5/comparison.json?v=unified1'),optional('data/clapham-ratings.json'),optional('data/vauxhall/comparison.json?v=vx1'),optional('data/powerleague/comparison.json?v=power2')])
   .then(([[data,backup],five,cj,vx,power])=>show(data,backup,five,cj,vx,power)).catch(()=>write('coverage','Unable to load the archive. Please try again later.'))
