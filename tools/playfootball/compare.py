@@ -52,7 +52,7 @@ def calculate(data):
     spans={}
     leagues={}
     ids=defaultdict(set)
-    def identity(i):return 44810 if i==46397 else i
+    def identity(i):return 44810 if i in (42688,46397) else i
     for mid,day,tm,l,s,d,a,x,b,y,z in games:
         title=titles[f'{l}/{s}/{d}']
         league=leagues.setdefault(l,dict(name=title,format=format_of(title),games=0,first=day))
@@ -120,7 +120,7 @@ def calculate(data):
         inferred=len({identity(i) for i in allids})>1
         for l,r in records.items():
             r.update(peak=round(r['peak']),ids=sorted(r['ids']),club=k,other=[m for m in records if m!=l],
-                     match='Name inferred' if inferred else 'Confirmed rename' if {44810,46397}<=allids else 'Overlap · separate' if any(identity(i) in uncertain for i in allids) else 'Team ID')
+                     match='Name inferred' if inferred else 'Confirmed rename' if len({42688,44810,46397}&allids)>1 else 'Overlap · separate' if any(identity(i) in uncertain for i in allids) else 'Team ID')
             series=results[l,(f,k)]
             r.update(strength(series))
             if l in (4003,4004):

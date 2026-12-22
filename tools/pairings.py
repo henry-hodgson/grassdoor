@@ -20,6 +20,12 @@ if __name__=='__main__':
         if data['status']['rated']<10539:raise ValueError('Incomplete cache')
         save(Path('data/playfootball/pairs.json'),pairs(data))
         save(Path('data/playfootball/audited.json'),calculate(data))
+    # Replaying an existing complete snapshot avoids refetching unaffected results.
+    if (CACHE/'input.json').is_file() and '--refresh' not in sys.argv:
+        snapshot=json.loads((CACHE/'input.json').read_text())
+        if snapshot['status']['rated']>=12202:
+            export()
+            sys.exit(0)
     from import_results import Client,ROOT,standings,parse,address,extract,seeds,profiles
     from bs4 import BeautifulSoup
     from collections import deque
