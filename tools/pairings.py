@@ -16,7 +16,7 @@ def pairs(data):
     return [[*k,*r] for k,r in grouped.items()]
 
 # Increment this number to request the next bounded batch on the archive branch.
-BATCH=4
+BATCH=5
 LIMIT=48
 import datetime as dt,re,subprocess
 from import_results import Client,address,extract,profiles,clean
