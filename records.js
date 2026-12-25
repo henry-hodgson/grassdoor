@@ -111,7 +111,7 @@
   async function loadHistory(){
     const note=$('jamNote');
     try{
-      historyData??=fetch('data/west-jam.json?v=pf20261224b4').then(r=>r.json());
+      historyData??=fetch('data/west-jam.json?v=pf20261225b5').then(r=>r.json());
       const {games,leagues,skipped}=await historyData;
       const body=$('jamGames');body.replaceChildren();
       note.textContent='Full club history across all filters · '+games.length+' verified results. Coverage starts in August 2019 and has gaps. Presumed 8–0 walkovers are excluded. Each format keeps its own ratings.';
@@ -174,7 +174,7 @@
   const sources=['club-records','playfootball/comparison','london5/comparison','vauxhall/comparison','powerleague/comparison','clapham-ratings','arthurian','amateur-ratings','west-jam','london-extra/comparison'];
   Promise.all(sources.map(async name=>{
     try{
-      const res=await fetch('data/'+name+'.json?v=pf20261224b4');
+      const res=await fetch('data/'+name+'.json?v=pf20261225b5');
       if(!res.ok)throw Error(name);
       return await res.json();
     }catch(e){if(name==='club-records')throw e;return null;}
