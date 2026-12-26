@@ -14,7 +14,7 @@ async function json(url){
   return response.json()
 }
 async function load(){
-  const [pf,cj,five,vx,power,city]=await Promise.allSettled([json('data/playfootball/comparison.json?v=pf20261225b5'),json('data/clapham-ratings.json'),json('data/london5/comparison.json?v=unified1'),json('data/vauxhall/comparison.json?v=pf20261225b5'),json('data/powerleague/comparison.json?v=vaux5'),json('data/london-extra/comparison.json?v=pf20261225b5')])
+  const [pf,cj,five,vx,power,city]=await Promise.allSettled([json('data/playfootball/comparison.json?v=pf20261226b6'),json('data/clapham-ratings.json'),json('data/london5/comparison.json?v=unified1'),json('data/vauxhall/comparison.json?v=pf20261226b6'),json('data/powerleague/comparison.json?v=vaux5'),json('data/london-extra/comparison.json?v=pf20261226b6')])
   const {teams,leagues}=pf.value||{teams:{},leagues:{}}
   if(city.value){Object.assign(teams,city.value.teams);Object.assign(leagues,city.value.leagues)}
   if(power.value){Object.assign(teams,power.value.teams);Object.assign(leagues,power.value.leagues)}
